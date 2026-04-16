@@ -109,7 +109,7 @@ export default function Work() {
   return (
     <div>
       {/* ─── PAGE HERO ─── */}
-      <section className="rivr-dark-section relative min-h-[50vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20">
+      <section className="relative min-h-[50vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, 4], fov: 60 }}
@@ -123,22 +123,22 @@ export default function Work() {
         <div
           className="absolute inset-0 z-1 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #0F0F14 80%)",
+            background: "radial-gradient(ellipse 90% 80% at 50% 50%, transparent 30%, rgba(248,249,250,0.6) 100%)",
           }}
         />
 
         <div className="container relative z-10 py-20">
-          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Selected Work</div>
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>Selected Work</div>
           <h1
             className="rivr-display mb-6 fade-up"
-            style={{ color: "#F0F2F8", transitionDelay: "0.1s", maxWidth: "680px" }}
+            style={{ color: "#111118", transitionDelay: "0.1s", maxWidth: "680px" }}
           >
             Work that<br />
-            <span style={{ color: "#818CF8" }}>speaks first.</span>
+            <span style={{ color: "#4F46E5" }}>speaks first.</span>
           </h1>
           <p
             className="rivr-body max-w-xl fade-up"
-            style={{ transitionDelay: "0.2s", color: "rgba(240,242,248,0.65)" }}
+            style={{ transitionDelay: "0.2s", color: "#4B5563" }}
           >
             A curated selection of projects across industries. Every one of these
             started with a conversation — and ended with results.
@@ -222,7 +222,7 @@ export default function Work() {
                       style={{
                         fontFamily: "'Space Mono', monospace",
                         fontSize: "0.7rem",
-                        color: "rgba(240,242,248,0.3)",
+                        color: "rgba(255,255,255,0.4)",
                       }}
                     >
                       {project.year}
@@ -290,7 +290,7 @@ export default function Work() {
       <section
         className="relative z-10 py-24"
         style={{
-          borderTop: "1px solid rgba(255,255,255,0.06)",
+          borderTop: "1px solid rgba(0,0,0,0.08)",
           background: "#F8F9FA",
         }}
       >

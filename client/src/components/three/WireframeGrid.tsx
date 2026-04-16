@@ -53,7 +53,7 @@ export default function WireframeGrid({
   });
 
   return (
-    <group ref={groupRef} rotation={[Math.PI * 0.08, 0, 0]} position={[0, -1.5, -5]}>
+    <group ref={groupRef} rotation={[Math.PI * 0.05, 0, 0]} position={[0, -1, -3]}>
       <primitive object={gridHelper} />
       <primitive object={gridHelper2} />
     </group>

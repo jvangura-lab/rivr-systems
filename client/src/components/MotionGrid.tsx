@@ -1,8 +1,7 @@
 /*
  * RIVR Systems — MotionGrid
  * Global animated background: subtle moving dot-grid with connecting lines
- * Renders on a fixed canvas behind all content
- * Very low opacity to keep the white background feel clean
+ * Renders on a fixed canvas behind all content — viewport-sized only
  */
 
 import { useEffect, useRef } from "react";
@@ -27,73 +26,79 @@ export default function MotionGrid() {
 
     let animId: number;
     let dots: Dot[] = [];
-    const SPACING = 48;
-    const MOUSE_RADIUS = 160;
-    const CONNECT_DIST = 110;
+    const SPACING = 52;
+    const MOUSE_RADIUS = 140;
+    const CONNECT_DIST = 100;
     let mouse = { x: -9999, y: -9999 };
 
     function buildGrid() {
       const w = canvas!.width;
       const h = canvas!.height;
       dots = [];
-      const cols = Math.ceil(w / SPACING) + 1;
-      const rows = Math.ceil(h / SPACING) + 1;
+      const cols = Math.ceil(w / SPACING) + 2;
+      const rows = Math.ceil(h / SPACING) + 2;
+      // Center the grid by offsetting start position
+      const offsetX = (w - (cols - 1) * SPACING) / 2;
+      const offsetY = (h - (rows - 1) * SPACING) / 2;
       for (let r = 0; r < rows; r++) {
         for (let c = 0; c < cols; c++) {
-          const bx = c * SPACING;
-          const by = r * SPACING;
+          const bx = offsetX + c * SPACING;
+          const by = offsetY + r * SPACING;
           dots.push({
             x: bx,
             y: by,
             baseX: bx,
             baseY: by,
-            vx: (Math.random() - 0.5) * 0.5,
-            vy: (Math.random() - 0.5) * 0.5,
+            vx: (Math.random() - 0.5) * 0.35,
+            vy: (Math.random() - 0.5) * 0.35,
           });
         }
       }
     }
 
     function resize() {
-      canvas!.width = window.innerWidth;
-      canvas!.height = document.documentElement.scrollHeight;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas!.width = window.innerWidth * dpr;
+      canvas!.height = window.innerHeight * dpr;
+      canvas!.style.width = window.innerWidth + "px";
+      canvas!.style.height = window.innerHeight + "px";
+      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
       buildGrid();
     }
 
     function onMouseMove(e: MouseEvent) {
       mouse.x = e.clientX;
-      mouse.y = e.clientY + window.scrollY;
+      mouse.y = e.clientY;
     }
 
     function draw() {
-      const w = canvas!.width;
-      const h = canvas!.height;
+      const w = window.innerWidth;
+      const h = window.innerHeight;
       ctx!.clearRect(0, 0, w, h);
 
       // Update dot positions
       for (const dot of dots) {
-        // Gentle drift
         dot.x += dot.vx;
         dot.y += dot.vy;
 
-        // Bounce back toward base with spring
+        // Spring back toward base
         const dx = dot.baseX - dot.x;
         const dy = dot.baseY - dot.y;
-        dot.vx += dx * 0.003;
-        dot.vy += dy * 0.003;
+        dot.vx += dx * 0.002;
+        dot.vy += dy * 0.002;
 
         // Damping
-        dot.vx *= 0.98;
-        dot.vy *= 0.98;
+        dot.vx *= 0.985;
+        dot.vy *= 0.985;
 
         // Mouse repulsion
         const mdx = dot.x - mouse.x;
-        const mdy = dot.y - (mouse.y - window.scrollY);
+        const mdy = dot.y - mouse.y;
         const dist = Math.sqrt(mdx * mdx + mdy * mdy);
-        if (dist < MOUSE_RADIUS) {
+        if (dist < MOUSE_RADIUS && dist > 0) {
           const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS;
-          dot.vx += (mdx / dist) * force * 1.4;
-          dot.vy += (mdy / dist) * force * 1.4;
+          dot.vx += (mdx / dist) * force * 1.2;
+          dot.vy += (mdy / dist) * force * 1.2;
         }
       }
 
@@ -107,7 +112,7 @@ export default function MotionGrid() {
           const dy = a.y - b.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < CONNECT_DIST) {
-            const alpha = (1 - dist / CONNECT_DIST) * 0.13;
+            const alpha = (1 - dist / CONNECT_DIST) * 0.1;
             ctx!.strokeStyle = `rgba(79,70,229,${alpha})`;
             ctx!.beginPath();
             ctx!.moveTo(a.x, a.y);
@@ -120,11 +125,11 @@ export default function MotionGrid() {
       // Draw dots
       for (const dot of dots) {
         const mdx = dot.x - mouse.x;
-        const mdy = dot.y - (mouse.y - window.scrollY);
+        const mdy = dot.y - mouse.y;
         const dist = Math.sqrt(mdx * mdx + mdy * mdy);
         const proximity = Math.max(0, 1 - dist / MOUSE_RADIUS);
-        const alpha = 0.18 + proximity * 0.35;
-        const radius = 1.5 + proximity * 2.2;
+        const alpha = 0.14 + proximity * 0.3;
+        const radius = 1.2 + proximity * 2;
 
         ctx!.beginPath();
         ctx!.arc(dot.x, dot.y, radius, 0, Math.PI * 2);
@@ -135,20 +140,15 @@ export default function MotionGrid() {
       animId = requestAnimationFrame(draw);
     }
 
-    // Resize observer for dynamic content
-    const resizeObs = new ResizeObserver(() => {
-      resize();
-    });
-    resizeObs.observe(document.documentElement);
-
     resize();
+    window.addEventListener("resize", resize, { passive: true });
     window.addEventListener("mousemove", onMouseMove, { passive: true });
     draw();
 
     return () => {
       cancelAnimationFrame(animId);
+      window.removeEventListener("resize", resize);
       window.removeEventListener("mousemove", onMouseMove);
-      resizeObs.disconnect();
     };
   }, []);
 
@@ -159,11 +159,8 @@ export default function MotionGrid() {
         position: "fixed",
         top: 0,
         left: 0,
-        width: "100%",
-        height: "100%",
         pointerEvents: "none",
         zIndex: 0,
-        opacity: 1,
       }}
     />
   );

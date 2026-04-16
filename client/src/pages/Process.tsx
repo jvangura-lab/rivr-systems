@@ -186,7 +186,7 @@ export default function Process() {
                     </div>
                     <p
                       className="rivr-label block"
-                      style={{ fontSize: "0.6rem", color: "rgba(240,242,248,0.25)" }}
+                      style={{ fontSize: "0.6rem", color: "#6B7280" }}
                     >
                       {step.duration}
                     </p>
@@ -205,7 +205,7 @@ export default function Process() {
 
                   {/* Activities */}
                   <div className="lg:col-span-4">
-                    <p className="rivr-label mb-4" style={{ fontSize: "0.6rem", color: "rgba(240,242,248,0.3)" }}>
+                    <p className="rivr-label mb-4" style={{ fontSize: "0.6rem", color: "#6B7280" }}>
                       Key Activities
                     </p>
                     <ul className="space-y-2">
@@ -219,7 +219,7 @@ export default function Process() {
                             style={{
                               fontFamily: "'DM Sans', sans-serif",
                               fontSize: "0.875rem",
-                              color: "rgba(240,242,248,0.55)",
+                              color: "#4B5563",
                             }}
                           >
                             {activity}
@@ -231,7 +231,7 @@ export default function Process() {
                 </div>
               </div>
             ))}
-            <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }} />
+            <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)" }} />
           </div>
         </div>
       </section>
@@ -262,7 +262,7 @@ export default function Process() {
                   className="fade-up py-6"
                   style={{
                     transitionDelay: `${i * 0.1}s`,
-                    borderTop: "1px solid rgba(255,255,255,0.07)",
+                    borderTop: "1px solid rgba(0,0,0,0.08)",
                   }}
                 >
                   <h3
@@ -274,7 +274,7 @@ export default function Process() {
                   <p className="rivr-body text-sm">{faq.a}</p>
                 </div>
               ))}
-              <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }} />
+              <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)" }} />
             </div>
           </div>
         </div>

@@ -1,14 +1,12 @@
 /*
- * RIVR Systems — Navbar v4
+ * RIVR Systems — Navbar v5
  * Design: "Signal" Light — Always white/frosted
- * Logo: 3D rotating "RIVR." via inline Canvas
+ * Logo: Clean animated text with CSS 3D perspective tilt
  */
 
-import { useEffect, useState, lazy, Suspense } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
-
-const NavLogo3D = lazy(() => import("@/components/three/NavLogo3D"));
 
 const navLinks = [
   { href: "/about", label: "About" },
@@ -19,21 +17,42 @@ const navLinks = [
   { href: "/contact", label: "Contact" },
 ];
 
-/* Flat fallback logo — shown while 3D loads or on very slow devices */
-function FlatLogo() {
+/* Animated RIVR logo with CSS 3D perspective rotation */
+function AnimatedLogo() {
   return (
-    <span
+    <div
+      className="rivr-nav-logo"
       style={{
-        fontFamily: "'Barlow Condensed', sans-serif",
-        fontWeight: 800,
-        fontSize: "1.15rem",
-        letterSpacing: "0.08em",
-        textTransform: "uppercase",
-        color: "#111118",
+        perspective: "600px",
+        display: "inline-flex",
+        alignItems: "center",
       }}
     >
-      RIVR<span style={{ color: "#4F46E5" }}>.</span>
-    </span>
+      <span
+        style={{
+          fontFamily: "'Barlow Condensed', sans-serif",
+          fontWeight: 800,
+          fontSize: "1.6rem",
+          letterSpacing: "0.06em",
+          textTransform: "uppercase",
+          color: "#111118",
+          display: "inline-block",
+          animation: "logoTilt 6s ease-in-out infinite",
+          transformStyle: "preserve-3d",
+        }}
+      >
+        RIVR
+        <span
+          style={{
+            color: "#4F46E5",
+            display: "inline-block",
+            animation: "dotPulse 3s ease-in-out infinite",
+          }}
+        >
+          .
+        </span>
+      </span>
+    </div>
   );
 }
 
@@ -62,6 +81,20 @@ export default function Navbar() {
 
   return (
     <>
+      {/* CSS keyframes for logo animation */}
+      <style>{`
+        @keyframes logoTilt {
+          0%, 100% { transform: rotateY(0deg) rotateX(0deg); }
+          25% { transform: rotateY(12deg) rotateX(2deg); }
+          50% { transform: rotateY(0deg) rotateX(-1deg); }
+          75% { transform: rotateY(-12deg) rotateX(2deg); }
+        }
+        @keyframes dotPulse {
+          0%, 100% { opacity: 1; transform: scale(1); }
+          50% { opacity: 0.5; transform: scale(1.3); }
+        }
+      `}</style>
+
       <nav
         className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
         style={{
@@ -74,12 +107,10 @@ export default function Navbar() {
         <div className="container">
           <div className="flex items-center justify-between h-14 md:h-16">
 
-            {/* 3D Logo */}
+            {/* Animated Logo */}
             <Link href="/">
-              <div className="flex items-center group" style={{ height: 36 }}>
-                <Suspense fallback={<FlatLogo />}>
-                  <NavLogo3D width={110} height={36} />
-                </Suspense>
+              <div className="flex items-center">
+                <AnimatedLogo />
               </div>
             </Link>
 
@@ -88,7 +119,7 @@ export default function Navbar() {
               {navLinks.map((link) => (
                 <Link key={link.href} href={link.href}>
                   <span
-                    className="relative text-xs transition-colors duration-200"
+                    className="relative text-xs transition-colors duration-200 hover:text-indigo-600"
                     style={{
                       fontFamily: "'DM Sans', sans-serif",
                       fontWeight: 500,
@@ -146,7 +177,18 @@ export default function Navbar() {
       >
         {/* Close button */}
         <div className="flex justify-between items-center px-5 h-14 border-b" style={{ borderColor: "rgba(0,0,0,0.07)" }}>
-          <FlatLogo />
+          <span
+            style={{
+              fontFamily: "'Barlow Condensed', sans-serif",
+              fontWeight: 800,
+              fontSize: "1.4rem",
+              letterSpacing: "0.06em",
+              textTransform: "uppercase",
+              color: "#111118",
+            }}
+          >
+            RIVR<span style={{ color: "#4F46E5" }}>.</span>
+          </span>
           <button
             onClick={() => setMenuOpen(false)}
             style={{ color: "#4B5563" }}
