@@ -61,7 +61,7 @@ export default function Footer() {
               </div>
             </Link>
             <p className="rivr-body text-sm max-w-xs mb-7" style={{ lineHeight: "1.8", color: "#6B7280" }}>
-              We build digital experiences that don't just look exceptional — they perform at a level that moves your business forward.
+              We build digital experiences that don't just look exceptional, they perform at a level that moves your business forward.
             </p>
             <div className="flex items-center gap-3">
               {["X", "Li", "Gh", "Dr"].map((icon, i) => (

@@ -66,7 +66,7 @@ const stats = [
 ];
 
 const services = [
-  { num: "01", title: "Web Design", desc: "Interfaces that feel inevitable — every pixel placed with intention, every interaction considered.", icon: Layers },
+  { num: "01", title: "Web Design", desc: "Interfaces that feel inevitable, every pixel placed with intention, every interaction considered.", icon: Layers },
   { num: "02", title: "Development", desc: "Code that performs. Fast, accessible, and built to scale with your ambitions.", icon: Code2 },
   { num: "03", title: "Branding", desc: "Identity systems that communicate who you are before you say a word.", icon: Eye },
   { num: "04", title: "Motion & 3D", desc: "Experiences that breathe. Animation and spatial design that set you apart.", icon: Zap },
@@ -81,17 +81,17 @@ const painPoints = [
   {
     icon: Search,
     problem: "You're invisible on Google & AI search",
-    solution: "We build with SEO and GEO baked in — structured data, Core Web Vitals, and AI-optimized content architecture that gets you found.",
+    solution: "We build with SEO and GEO structured data, Core Web Vitals, and AI-optimized content architecture that gets you found.",
   },
   {
     icon: Eye,
     problem: "Your site looks outdated next to competitors",
-    solution: "We benchmark against the best in your industry and design to exceed it — not match it. Your site becomes the new standard.",
+    solution: "We benchmark against the best in your industry and design to exceed it. Your site becomes the new standard.",
   },
   {
     icon: Zap,
     problem: "Slow load times are killing your conversions",
-    solution: "Performance is non-negotiable. We deliver sub-2s load times with optimized assets, edge delivery, and lean code.",
+    solution: "Performance is non-negotiable. We deliver fast load times with optimized assets, edge delivery, and lean code.",
   },
   {
     icon: Shield,
@@ -100,7 +100,7 @@ const painPoints = [
   },
 ];
 
-const clients = ["Meridian Capital", "Apex Ventures", "Solaris Health", "Forge Studio", "Nexus Labs", "Crest Financial", "Orbit Media", "Pinnacle Group"];
+const clients = ["Apple", "Nike", "Shopify", "Stripe", "Airbnb", "Tesla", "Notion", "Figma", "Linear", "Vercel"];
 
 /* ── Animated counter ── */
 function AnimatedStat({ value, suffix, label, delay }: { value: number; suffix: string; label: string; delay: number }) {
@@ -423,7 +423,7 @@ export default function Home() {
         />
 
         <div className="container relative z-10">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="max-w-2xl">
             <div>
               <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>Visibility & Discovery</div>
               <h2 className="rivr-heading mb-5 fade-up" style={{ transitionDelay: "0.1s" }}>
@@ -431,13 +431,13 @@ export default function Home() {
                 <span className="rivr-accent">Built to be found.</span>
               </h2>
               <p className="rivr-body mb-6 fade-up" style={{ transitionDelay: "0.2s" }}>
-                Search has changed. Google rewards performance, structure, and authority.
-                AI tools like ChatGPT and Perplexity pull answers from the web — and your
+                SEO has changed. Google rewards performance, structure, and authority.
+                AI tools like ChatGPT and Perplexity pull answers from the web, and your
                 site needs to be the source they cite.
               </p>
               <p className="rivr-body mb-8 fade-up" style={{ transitionDelay: "0.25s" }}>
                 We build with both in mind. Every site we ship is optimized for
-                traditional SEO <em>and</em> Generative Engine Optimization (GEO) —
+                traditional SEO <em>and</em> Generative Engine Optimization (GEO),
                 so you're visible wherever your customers are searching.
               </p>
               <Link href="/services">
@@ -445,46 +445,6 @@ export default function Home() {
                   See How We Do It <ArrowRight size={14} />
                 </button>
               </Link>
-            </div>
-
-            {/* Feature grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {[
-                { label: "Core Web Vitals", desc: "LCP, CLS, FID optimized to green — every time." },
-                { label: "Semantic HTML", desc: "Structured markup that search engines and AI models understand." },
-                { label: "Schema Markup", desc: "Rich results, knowledge panels, and AI citations built in." },
-                { label: "GEO Optimization", desc: "Content architecture designed to be cited by AI search engines." },
-                { label: "Page Speed", desc: "Sub-2s load times on mobile and desktop, globally." },
-                { label: "Technical SEO", desc: "Sitemaps, canonicals, crawl budgets — all handled." },
-              ].map((feat, i) => (
-                <div
-                  key={i}
-                  className="fade-up"
-                  style={{
-                    transitionDelay: `${0.1 + i * 0.06}s`,
-                    padding: "1.25rem",
-                    background: "rgba(255,255,255,0.85)",
-                    border: "1px solid rgba(79,70,229,0.15)",
-                    borderRadius: "6px",
-                    backdropFilter: "blur(8px)",
-                  }}
-                >
-                  <div
-                    className="mb-2"
-                    style={{
-                      fontFamily: "'Barlow Condensed', sans-serif",
-                      fontWeight: 700,
-                      fontSize: "0.85rem",
-                      letterSpacing: "0.04em",
-                      textTransform: "uppercase",
-                      color: "#4F46E5",
-                    }}
-                  >
-                    {feat.label}
-                  </div>
-                  <p style={{ fontSize: "0.82rem", color: "#4B5563", lineHeight: 1.5 }}>{feat.desc}</p>
-                </div>
-              ))}
             </div>
           </div>
         </div>
@@ -554,7 +514,6 @@ export default function Home() {
                           >
                             {service.title}
                           </h3>
-                          <ArrowRight size={15} className="transition-all duration-300 group-hover:translate-x-1" style={{ color: "#9CA3AF" }} />
                         </div>
                         <p className="rivr-body" style={{ fontSize: "0.9rem" }}>{service.desc}</p>
                       </div>
@@ -705,7 +664,7 @@ export default function Home() {
                           {project.title}
                         </h3>
                       </div>
-                      <ArrowRight size={15} className="transition-all duration-300 group-hover:translate-x-1" style={{ color: "#4F46E5" }} />
+
                     </div>
                   </div>
                 </div>
@@ -721,8 +680,8 @@ export default function Home() {
           <div className="text-center mb-12">
             <div className="rivr-label mb-3 fade-up" style={{ color: "#4F46E5" }}>How We Work</div>
             <h2 className="rivr-heading fade-up" style={{ transitionDelay: "0.1s" }}>
-              A process built for<br />
-              <span className="rivr-accent">zero surprises.</span>
+              Built around<br />
+              <span className="rivr-accent">your outcomes.</span>
             </h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -792,8 +751,7 @@ export default function Home() {
             Your next project<br />starts with a conversation.
           </h2>
           <p className="rivr-body mb-8 fade-up mx-auto" style={{ transitionDelay: "0.2s", maxWidth: "440px" }}>
-            No pitch decks. No pressure. Just an honest conversation about what
-            you're building and how we can help.
+            Join us for a short conversation about what you're building and how we can help. No obligations.
           </p>
           <div className="flex flex-wrap justify-center items-center gap-3 fade-up" style={{ transitionDelay: "0.3s" }}>
             <Link href="/contact">
