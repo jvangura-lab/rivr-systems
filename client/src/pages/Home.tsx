@@ -14,6 +14,7 @@ import ParticleField from "@/components/three/ParticleField";
 import WireframeGrid from "@/components/three/WireframeGrid";
 import FloatingOrb from "@/components/three/FloatingOrb";
 import FluidMesh from "@/components/three/FluidMesh";
+import RivrLogo3D from "@/components/three/RivrLogo3D";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
 import { ArrowRight, ChevronDown, TrendingUp, Search, Globe, Zap, Shield, Eye, Code2, Layers } from "lucide-react";
 
@@ -22,31 +23,13 @@ const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663380625231/TBJwZVmhum
 // Work preview items — matched to Prototypes page
 const workItems = [
   {
-    title: "Meridian Capital",
+    title: "The Meridian Hotel",
     cat: "Web Design / Development",
     year: "2024",
-    metric: "+340% qualified leads",
-    industry: "Finance",
-    img: `${CDN}/proto-finance_59211e3a.jpg`,
-    url: "meridian-capital.com",
-  },
-  {
-    title: "Nexus Labs",
-    cat: "Motion & 3D / Development",
-    year: "2023",
-    metric: "4.8★ client rating",
-    industry: "Technology",
-    img: `${CDN}/proto-tech_1e39762a.jpg`,
-    url: "nexuslabs.dev",
-  },
-  {
-    title: "Forge Studio",
-    cat: "Branding / Web Design",
-    year: "2023",
-    metric: "Full brand system",
-    industry: "Creative",
-    img: `${CDN}/proto-creative_dcb663ca.jpg`,
-    url: "forgestudio.co",
+    metric: "-40% OTA dependency",
+    industry: "Hospitality",
+    img: `${CDN}/proto-hospitality_b43db4d3.jpg`,
+    url: "meridianhotel.com",
   },
   {
     title: "Solaris Health",
@@ -56,6 +39,24 @@ const workItems = [
     industry: "Healthcare",
     img: `${CDN}/proto-healthcare_2d1e2ce9.jpg`,
     url: "solarishealth.io",
+  },
+  {
+    title: "Crest Commerce",
+    cat: "E-Commerce / Development",
+    year: "2024",
+    metric: "+220% conversion",
+    industry: "E-Commerce",
+    img: `${CDN}/proto-ecommerce_f4e15f32.jpg`,
+    url: "crestcommerce.co",
+  },
+  {
+    title: "Vantage Law Group",
+    cat: "Web Design / Branding",
+    year: "2023",
+    metric: "+95% consultations",
+    industry: "Legal",
+    img: `${CDN}/proto-legal_57acf2c4.jpg`,
+    url: "vantagelaw.com",
   },
 ];
 
@@ -235,7 +236,7 @@ export default function Home() {
             <ParticleField count={700} size={0.007} color="#4F46E5" />
             <FloatingOrb radius={1.0} position={[2.4, 0.3, -1]} speed={0.28} amplitude={0.1} color="#4F46E5" />
             <FloatingOrb radius={0.5} position={[-2.6, -0.8, -0.5]} speed={0.45} amplitude={0.16} color="#818CF8" />
-            <FloatingRing color="#4F46E5" />
+            <RivrLogo3D color="#4F46E5" position={[1.8, 0.2, -0.5]} scale={1.1} rotationSpeed={0.25} />
           </Canvas>
         </div>
 
