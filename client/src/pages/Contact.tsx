@@ -81,12 +81,13 @@ export default function Contact() {
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }}
-            gl={{ antialias: true, alpha: true }}
+            gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
+            dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
             style={{ background: "transparent" }}
           >
-            <FluidMesh wireframe={true} width={isMobile ? 6 : 10} height={isMobile ? 4 : 7} segments={isMobile ? 25 : 50} amplitude={0.15} color="#4F46E5" />
-            <ParticleField count={isMobile ? 200 : 400} size={0.007} color="#4F46E5" mouseInfluence={0.15} />
-            <FloatingOrb radius={isMobile ? 0.7 : 1.2} position={isMobile ? [0, 0.5, -1] : [3.5, 0, -2]} speed={0.3} amplitude={0.15} color="#4F46E5" />
+            <FluidMesh wireframe={true} width={isMobile ? 6 : 10} height={isMobile ? 4 : 7} segments={isMobile ? 20 : 40} amplitude={0.15} color="#4F46E5" />
+            <ParticleField count={isMobile ? 100 : 250} size={0.007} color="#4F46E5" mouseInfluence={0.15} />
+            <FloatingOrb radius={isMobile ? 0.7 : 1.2} detail={2} position={isMobile ? [0, 0.5, -1] : [3.5, 0, -2]} speed={0.3} amplitude={0.15} color="#4F46E5" />
           </Canvas>
         </div>
         <div
@@ -191,11 +192,12 @@ export default function Contact() {
                 >
                   <Canvas
                     camera={{ position: [0, 0, 3], fov: 50 }}
-                    gl={{ antialias: false, alpha: true }}
+                    gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
+                    dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
                     style={{ background: "transparent" }}
                   >
-                    <FloatingOrb radius={0.8} position={[0, 0, 0]} speed={0.4} amplitude={0.2} color="#4F46E5" />
-                    <ParticleField count={isMobile ? 150 : 300} size={0.015} mouseInfluence={0.5} />
+                    <FloatingOrb radius={0.8} detail={2} position={[0, 0, 0]} speed={0.4} amplitude={0.2} color="#4F46E5" />
+                    <ParticleField count={isMobile ? 80 : 150} size={0.015} mouseInfluence={0.5} />
                   </Canvas>
                   <div
                     className="absolute inset-0 flex items-center justify-center pointer-events-none"

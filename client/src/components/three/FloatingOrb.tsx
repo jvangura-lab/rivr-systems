@@ -1,7 +1,6 @@
 /*
- * RIVR Systems — Floating Orb / Morphing Sphere 3D Component
- * Design: "Signal" — Precision Noir Minimalism
- * Animated wireframe sphere that morphs and pulses
+ * RIVR Systems — Floating Orb / Morphing Sphere 3D Component v2
+ * Performance: default detail lowered to 2, no computeVertexNormals
  */
 
 import { useRef, useMemo } from "react";
@@ -19,7 +18,7 @@ interface FloatingOrbProps {
 
 export default function FloatingOrb({
   radius = 1.2,
-  detail = 3,
+  detail = 2,
   color = "#4DFFBF",
   position = [0, 0, 0],
   speed = 0.4,
@@ -62,11 +61,13 @@ export default function FloatingOrb({
     const posAttr = meshRef.current.geometry.attributes.position;
     const arr = posAttr.array as Float32Array;
     const orig = originalPositions.current;
+    const vertCount = arr.length / 3;
 
-    for (let i = 0; i < arr.length / 3; i++) {
-      const ox = orig[i * 3];
-      const oy = orig[i * 3 + 1];
-      const oz = orig[i * 3 + 2];
+    for (let i = 0; i < vertCount; i++) {
+      const i3 = i * 3;
+      const ox = orig[i3];
+      const oy = orig[i3 + 1];
+      const oz = orig[i3 + 2];
 
       const noise =
         Math.sin(ox * 3 + time) * Math.cos(oy * 2 + time * 0.7) * amplitude +
@@ -75,9 +76,9 @@ export default function FloatingOrb({
       const len = Math.sqrt(ox * ox + oy * oy + oz * oz);
       const scale = (len + noise) / len;
 
-      arr[i * 3] = ox * scale;
-      arr[i * 3 + 1] = oy * scale;
-      arr[i * 3 + 2] = oz * scale;
+      arr[i3] = ox * scale;
+      arr[i3 + 1] = oy * scale;
+      arr[i3 + 2] = oz * scale;
     }
 
     posAttr.needsUpdate = true;

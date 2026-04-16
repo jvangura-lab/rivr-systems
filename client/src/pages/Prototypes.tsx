@@ -115,9 +115,9 @@ export default function Prototypes() {
       {/* ─── HERO (white with 3D) ─── */}
       <section className="relative min-h-[55vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 z-0">
-          <Canvas camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }} gl={{ antialias: true, alpha: true }}>
-            <ParticleField count={isMobile ? 200 : 500} size={0.008} color="#4F46E5" />
-            <FloatingOrb radius={isMobile ? 0.8 : 1.3} position={isMobile ? [0, 0.5, -1] : [3, 0.5, -1.5]} speed={0.3} amplitude={0.12} color="#4F46E5" />
+          <Canvas camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }} gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }} dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}>
+            <ParticleField count={isMobile ? 120 : 300} size={0.008} color="#4F46E5" />
+            <FloatingOrb radius={isMobile ? 0.8 : 1.3} detail={2} position={isMobile ? [0, 0.5, -1] : [3, 0.5, -1.5]} speed={0.3} amplitude={0.12} color="#4F46E5" />
           </Canvas>
         </div>
         <div

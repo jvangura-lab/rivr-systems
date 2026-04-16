@@ -37,8 +37,8 @@ export default function About() {
       {/* ─── HERO (white with 3D) ─── */}
       <section className="relative min-h-[65vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-24" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 z-0">
-          <Canvas camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }} gl={{ antialias: true, alpha: true }}>
-            <ParticleField count={isMobile ? 250 : 600} size={0.009} color="#4F46E5" />
+          <Canvas camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }} gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }} dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}>
+            <ParticleField count={isMobile ? 120 : 350} size={0.009} color="#4F46E5" />
             <FloatingOrb radius={isMobile ? 0.8 : 1.2} position={isMobile ? [0, 0.5, -1] : [2.5, 0.5, -1.5]} speed={0.25} amplitude={0.1} color="#4F46E5" />
           </Canvas>
         </div>
@@ -164,9 +164,9 @@ export default function About() {
       {/* ─── CTA (light indigo tint, with FluidMesh 3D) ─── */}
       <section className="relative py-20 md:py-24 text-center overflow-hidden" style={{ background: "#F5F4FF" }}>
         <div className="absolute inset-0 z-0">
-          <Canvas camera={{ position: [0, 0, isMobile ? 4.5 : 3.5], fov: 55 }} gl={{ antialias: true, alpha: true }}>
+          <Canvas camera={{ position: [0, 0, isMobile ? 4.5 : 3.5], fov: 55 }} gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }} dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}>
             <FluidMesh width={isMobile ? 4 : 6} height={isMobile ? 3 : 4} segments={isMobile ? 20 : 40} amplitude={0.18} speed={0.6} color="#4F46E5" wireframe />
-            <ParticleField count={isMobile ? 150 : 300} size={0.006} color="#818CF8" />
+            <ParticleField count={isMobile ? 80 : 180} size={0.006} color="#818CF8" />
           </Canvas>
         </div>
         <div className="absolute inset-0 z-1 pointer-events-none" style={{ background: "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(245,244,255,0.25) 0%, rgba(245,244,255,0.92) 100%)" }} />

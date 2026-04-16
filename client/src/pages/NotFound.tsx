@@ -19,11 +19,12 @@ export default function NotFound() {
       <div className="absolute inset-0 z-0">
         <Canvas
           camera={{ position: [0, 0, 4], fov: 60 }}
-          gl={{ antialias: true, alpha: true }}
+          gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
+          dpr={Math.min(window.devicePixelRatio, 1.5)}
           style={{ background: "transparent" }}
         >
-          <ParticleField count={800} size={0.012} mouseInfluence={0.3} />
-          <FloatingOrb radius={1.5} position={[0, 0, -2]} speed={0.3} amplitude={0.15} />
+          <ParticleField count={300} size={0.012} mouseInfluence={0.3} />
+          <FloatingOrb radius={1.5} detail={2} position={[0, 0, -2]} speed={0.3} amplitude={0.15} />
         </Canvas>
       </div>
       <div

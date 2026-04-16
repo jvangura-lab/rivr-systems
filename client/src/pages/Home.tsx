@@ -1,20 +1,20 @@
 /*
- * RIVR Systems — Home Page v5
+ * RIVR Systems — Home Page v6
  * Design: "Signal" Light — White bg, Barlow Condensed display, Electric Indigo accent
- * Mobile-first: all 3D objects centered/scaled for mobile, enhanced for desktop
+ * Performance: Reduced canvas count (2 total), lower particle counts, RAF-throttled scroll,
+ * antialias off on CTA canvas, removed accent-only canvases
  */
 
-import { useEffect, useRef, useState, useCallback } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Link } from "wouter";
 import * as THREE from "three";
 import ParticleField from "@/components/three/ParticleField";
 import WireframeGrid from "@/components/three/WireframeGrid";
 import FloatingOrb from "@/components/three/FloatingOrb";
-import FluidMesh from "@/components/three/FluidMesh";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
 import { useIsMobile } from "@/hooks/useMobile";
-import { ArrowRight, ChevronDown, TrendingUp, Search, Globe, Zap, Shield, Eye, Code2, Layers } from "lucide-react";
+import { ArrowRight, ChevronDown, TrendingUp, Search, Zap, Shield, Eye, Code2, Layers } from "lucide-react";
 
 const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663380625231/TBJwZVmhumQGWNn9Rqz7yD";
 
@@ -143,60 +143,39 @@ function AnimatedStat({ value, suffix, label, delay }: { value: number; suffix: 
   );
 }
 
-/* ── Morphing Icosahedron for SEO section ── */
-function MorphingIco({ color }: { color: string }) {
-  const meshRef = useRef<THREE.Mesh>(null);
-  const originalPositions = useRef<Float32Array | null>(null);
-
-  useEffect(() => {
-    if (!meshRef.current) return;
-    const geo = meshRef.current.geometry;
-    const pos = geo.attributes.position;
-    originalPositions.current = new Float32Array(pos.array);
-  }, []);
-
-  useFrame((state) => {
-    if (!meshRef.current || !originalPositions.current) return;
-    const t = state.clock.elapsedTime;
-    const geo = meshRef.current.geometry;
-    const pos = geo.attributes.position;
-    const orig = originalPositions.current;
-    for (let i = 0; i < pos.count; i++) {
-      const ox = orig[i * 3];
-      const oy = orig[i * 3 + 1];
-      const oz = orig[i * 3 + 2];
-      const noise = Math.sin(ox * 2 + t * 0.8) * Math.cos(oy * 2 + t * 0.6) * 0.12;
-      pos.setXYZ(i, ox + noise, oy + noise * 0.8, oz + noise * 0.6);
-    }
-    pos.needsUpdate = true;
-    geo.computeVertexNormals();
-    meshRef.current.rotation.y = t * 0.15;
-    meshRef.current.rotation.x = t * 0.08;
-  });
-
+/* ── Morphing Icosahedron for SEO section (CSS-only replacement) ── */
+function MorphingIcoCSS() {
   return (
-    <mesh ref={meshRef}>
-      <icosahedronGeometry args={[1.1, 3]} />
-      <meshBasicMaterial color={color} wireframe />
-    </mesh>
-  );
-}
-
-/* ── Floating Ring for accent canvases ── */
-function FloatingRing({ color }: { color: string }) {
-  const meshRef = useRef<THREE.Mesh>(null);
-  useFrame((state) => {
-    if (!meshRef.current) return;
-    const t = state.clock.elapsedTime;
-    meshRef.current.rotation.x = t * 0.3;
-    meshRef.current.rotation.y = t * 0.2;
-    meshRef.current.position.y = Math.sin(t * 0.5) * 0.15;
-  });
-  return (
-    <mesh ref={meshRef}>
-      <torusGeometry args={[1, 0.3, 16, 48]} />
-      <meshBasicMaterial color={color} wireframe transparent opacity={0.3} />
-    </mesh>
+    <div
+      style={{
+        width: "180px",
+        height: "180px",
+        border: "1px solid rgba(79,70,229,0.15)",
+        borderRadius: "50%",
+        animation: "icoSpin 12s linear infinite",
+        position: "relative",
+      }}
+    >
+      <div
+        style={{
+          position: "absolute",
+          inset: "12px",
+          border: "1px solid rgba(79,70,229,0.1)",
+          borderRadius: "50%",
+          animation: "icoSpin 8s linear infinite reverse",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          inset: "28px",
+          border: "1px solid rgba(79,70,229,0.08)",
+          borderRadius: "50%",
+          animation: "icoSpin 15s linear infinite",
+        }}
+      />
+      <style>{`@keyframes icoSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
+    </div>
   );
 }
 
@@ -204,14 +183,39 @@ export default function Home() {
   useScrollReveal();
   useRevealOnMount(400);
   const isMobile = useIsMobile();
-  const [scrollY, setScrollY] = useState(0);
+  const scrollRef = useRef(0);
+  const heroRef = useRef<HTMLDivElement>(null);
   const [hoveredWork, setHoveredWork] = useState<number | null>(null);
 
+  // RAF-throttled scroll handler — no React state updates per scroll event
   useEffect(() => {
-    const onScroll = () => setScrollY(window.scrollY);
+    let ticking = false;
+    const onScroll = () => {
+      scrollRef.current = window.scrollY;
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(() => {
+          if (heroRef.current) {
+            heroRef.current.style.transform = `translateY(${scrollRef.current * 0.18}px)`;
+          }
+          ticking = false;
+        });
+      }
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  // Track scrollY for scroll indicator opacity only (cheap ref-based)
+  const [scrolledPast, setScrolledPast] = useState(false);
+  useEffect(() => {
+    const check = () => {
+      const past = window.scrollY > 60;
+      if (past !== scrolledPast) setScrolledPast(past);
+    };
+    window.addEventListener("scroll", check, { passive: true });
+    return () => window.removeEventListener("scroll", check);
+  }, [scrolledPast]);
 
   return (
     <div className="relative" style={{ background: "#FFFFFF" }}>
@@ -223,26 +227,27 @@ export default function Home() {
       >
         {/* 3D Canvas — responsive positioning */}
         <div
+          ref={heroRef}
           className="absolute inset-0 z-0"
-          style={{ transform: `translateY(${scrollY * 0.18}px)` }}
         >
           <Canvas
             camera={{ position: [0, 0, isMobile ? 5 : 4], fov: isMobile ? 50 : 60 }}
-            gl={{ antialias: true, alpha: true }}
+            gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
             style={{ background: "transparent" }}
+            dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
           >
             <WireframeGrid color="#4F46E5" opacity={0.06} />
-            <ParticleField count={isMobile ? 200 : 600} size={0.006} color="#4F46E5" />
-            {/* Single orb — centered and pushed back on mobile, right-shifted on desktop */}
+            <ParticleField count={isMobile ? 120 : 400} size={0.006} color="#4F46E5" />
             <FloatingOrb
               radius={isMobile ? 0.5 : 1.0}
+              detail={2}
               position={isMobile ? [0, 0.8, -2] : [2.4, 0.3, -1]}
               speed={0.28}
               amplitude={0.08}
               color="#4F46E5"
             />
             {!isMobile && (
-              <FloatingOrb radius={0.5} position={[-2.6, -0.8, -0.5]} speed={0.45} amplitude={0.16} color="#818CF8" />
+              <FloatingOrb radius={0.5} detail={2} position={[-2.6, -0.8, -0.5]} speed={0.45} amplitude={0.16} color="#818CF8" />
             )}
           </Canvas>
         </div>
@@ -288,7 +293,7 @@ export default function Home() {
         {/* Scroll indicator */}
         <div
           className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
-          style={{ opacity: scrollY > 60 ? 0 : 1, transition: "opacity 0.5s" }}
+          style={{ opacity: scrolledPast ? 0 : 1, transition: "opacity 0.5s" }}
         >
           <span className="rivr-label" style={{ fontSize: "0.58rem", color: "rgba(79,70,229,0.5)" }}>Scroll</span>
           <ChevronDown size={14} style={{ color: "#4F46E5", animation: "bounce 2s infinite" }} />
@@ -308,12 +313,18 @@ export default function Home() {
 
       {/* ─── PAIN POINTS ─── */}
       <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#FFFFFF" }}>
-        {/* Subtle 3D accent — hidden on mobile for cleanliness */}
+        {/* CSS-only decorative accent instead of a full Canvas */}
         {!isMobile && (
-          <div className="absolute top-0 right-0 w-64 h-64 pointer-events-none" style={{ opacity: 0.35 }}>
-            <Canvas camera={{ position: [0, 0, 3], fov: 50 }} gl={{ antialias: true, alpha: true }}>
-              <FloatingOrb radius={1.2} position={[0, 0, 0]} speed={0.3} amplitude={0.1} color="#4F46E5" />
-            </Canvas>
+          <div className="absolute top-8 right-8 pointer-events-none" style={{ opacity: 0.2 }}>
+            <div
+              style={{
+                width: "200px",
+                height: "200px",
+                borderRadius: "50%",
+                border: "1px solid rgba(79,70,229,0.3)",
+                animation: "icoSpin 20s linear infinite",
+              }}
+            />
           </div>
         )}
 
@@ -404,12 +415,9 @@ export default function Home() {
 
       {/* ─── SEO / GEO SECTION ─── */}
       <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#F5F4FF" }}>
-        {/* Full 3D background — reduced on mobile */}
-        <div className="absolute inset-0 z-0">
-          <Canvas camera={{ position: [0, 0, isMobile ? 4.5 : 3.5], fov: 55 }} gl={{ antialias: true, alpha: true }}>
-            <ParticleField count={isMobile ? 200 : 400} size={0.006} color="#4F46E5" />
-            <MorphingIco color="#4F46E5" />
-          </Canvas>
+        {/* CSS decorative element instead of heavy Canvas with MorphingIco + ParticleField */}
+        <div className="absolute inset-0 z-0 flex items-center justify-center pointer-events-none" style={{ opacity: 0.3 }}>
+          <MorphingIcoCSS />
         </div>
         <div
           className="absolute inset-0 z-1 pointer-events-none"
@@ -486,12 +494,18 @@ export default function Home() {
 
       {/* ─── SERVICES PREVIEW ─── */}
       <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#FFFFFF" }}>
-        {/* Subtle bottom-left 3D accent — hidden on mobile */}
+        {/* CSS-only decorative ring instead of Canvas */}
         {!isMobile && (
-          <div className="absolute bottom-0 left-0 w-56 h-56 pointer-events-none" style={{ opacity: 0.25 }}>
-            <Canvas camera={{ position: [0, 0, 3], fov: 50 }} gl={{ antialias: true, alpha: true }}>
-              <FloatingRing color="#818CF8" />
-            </Canvas>
+          <div className="absolute bottom-4 left-4 pointer-events-none" style={{ opacity: 0.15 }}>
+            <div
+              style={{
+                width: "160px",
+                height: "160px",
+                borderRadius: "50%",
+                border: "2px solid rgba(129,140,248,0.4)",
+                animation: "icoSpin 15s linear infinite reverse",
+              }}
+            />
           </div>
         )}
 
@@ -754,20 +768,19 @@ export default function Home() {
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, isMobile ? 4 : 3], fov: 50 }}
-            gl={{ antialias: true, alpha: true }}
+            gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
+            dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
           >
             <WireframeGrid color="#4F46E5" opacity={0.07} />
-            <ParticleField count={isMobile ? 150 : 350} size={0.007} color="#4F46E5" />
+            <ParticleField count={isMobile ? 80 : 200} size={0.007} color="#4F46E5" />
             <FloatingOrb
               radius={isMobile ? 0.5 : 0.7}
+              detail={2}
               position={isMobile ? [0, 0.5, -0.5] : [2.5, 0.5, -1]}
               speed={0.35}
               amplitude={0.12}
               color="#818CF8"
             />
-            {!isMobile && (
-              <FloatingOrb radius={0.4} position={[-2.2, -0.6, -0.5]} speed={0.55} amplitude={0.14} color="#4F46E5" />
-            )}
           </Canvas>
         </div>
         <div
@@ -794,6 +807,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* Global keyframes for CSS decorations */}
+      <style>{`@keyframes icoSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
     </div>
   );
 }

@@ -1,7 +1,7 @@
 /*
- * RIVR Systems — Particle Field 3D Component
- * Design: "Signal" — Precision Noir Minimalism
- * Flowing particle river that responds to mouse movement
+ * RIVR Systems — Particle Field 3D Component v2
+ * Performance: Simplified per-frame math, removed sqrt in hot loop,
+ * reduced mouse influence computation, no vertex normal recalc
  */
 
 import { useRef, useMemo } from "react";
@@ -30,8 +30,6 @@ export default function ParticleField({
     const ph = new Float32Array(count);
 
     for (let i = 0; i < count; i++) {
-      // Distribute in a flowing river shape
-      const t = (i / count) * Math.PI * 2;
       const spread = 3;
       pos[i * 3] = (Math.random() - 0.5) * spread * 2;
       pos[i * 3 + 1] = (Math.random() - 0.5) * spread;
@@ -71,32 +69,37 @@ export default function ParticleField({
     const posAttr = meshRef.current.geometry.attributes.position;
     const arr = posAttr.array as Float32Array;
 
+    const mx = mouse.x * viewport.width * 0.5 * mouseInfluence;
+    const my = mouse.y * viewport.height * 0.5 * mouseInfluence;
+    const mouseDistSq = 1.5 * 1.5; // squared threshold
+
     for (let i = 0; i < count; i++) {
       const ix = i * 3;
-      const iy = i * 3 + 1;
-      const iz = i * 3 + 2;
+      const iy = ix + 1;
+      const iz = ix + 2;
+      const phase = phases[i];
 
-      // Flow animation
-      arr[ix] += velocities[ix] + Math.sin(time * 0.3 + phases[i]) * 0.001;
-      arr[iy] += velocities[iy] + Math.cos(time * 0.2 + phases[i] * 1.3) * 0.0008;
-      arr[iz] += Math.sin(time * 0.15 + phases[i] * 0.7) * 0.0005;
+      // Flow animation — continuous sine-based drift
+      arr[ix] += velocities[ix] + Math.sin(time * 0.3 + phase) * 0.001;
+      arr[iy] += velocities[iy] + Math.cos(time * 0.2 + phase * 1.3) * 0.0008;
+      arr[iz] += Math.sin(time * 0.15 + phase * 0.7) * 0.0005;
 
-      // Mouse influence
-      const dx = arr[ix] - mouse.x * viewport.width * 0.5 * mouseInfluence;
-      const dy = arr[iy] - mouse.y * viewport.height * 0.5 * mouseInfluence;
-      const dist = Math.sqrt(dx * dx + dy * dy);
-      if (dist < 1.5) {
+      // Mouse influence (squared distance, no sqrt)
+      const dx = arr[ix] - mx;
+      const dy = arr[iy] - my;
+      const dSq = dx * dx + dy * dy;
+      if (dSq < mouseDistSq) {
         arr[ix] += dx * 0.002;
         arr[iy] += dy * 0.002;
       }
 
       // Wrap around bounds
       if (arr[ix] > 3.5) arr[ix] = -3.5;
-      if (arr[ix] < -3.5) arr[ix] = 3.5;
+      else if (arr[ix] < -3.5) arr[ix] = 3.5;
       if (arr[iy] > 2.5) arr[iy] = -2.5;
-      if (arr[iy] < -2.5) arr[iy] = 2.5;
+      else if (arr[iy] < -2.5) arr[iy] = 2.5;
       if (arr[iz] > 1.5) arr[iz] = -1.5;
-      if (arr[iz] < -1.5) arr[iz] = 1.5;
+      else if (arr[iz] < -1.5) arr[iz] = 1.5;
     }
 
     posAttr.needsUpdate = true;

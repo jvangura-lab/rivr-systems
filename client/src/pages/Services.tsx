@@ -96,11 +96,12 @@ export default function Services() {
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }}
-            gl={{ antialias: true, alpha: true }}
+            gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
+            dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
             style={{ background: "transparent" }}
           >
-            <FluidMesh wireframe={true} width={isMobile ? 6 : 10} height={isMobile ? 4 : 7} segments={isMobile ? 25 : 50} amplitude={0.2} />
-            <ParticleField count={isMobile ? 250 : 600} size={0.008} mouseInfluence={0.1} />
+            <FluidMesh wireframe={true} width={isMobile ? 6 : 10} height={isMobile ? 4 : 7} segments={isMobile ? 20 : 40} amplitude={0.2} />
+            <ParticleField count={isMobile ? 120 : 350} size={0.008} mouseInfluence={0.1} />
           </Canvas>
         </div>
         <div
@@ -243,12 +244,13 @@ export default function Services() {
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, isMobile ? 6 : 5], fov: 55 }}
-            gl={{ antialias: false, alpha: true }}
+            gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
+            dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
             style={{ background: "transparent" }}
           >
-            <FloatingOrb radius={isMobile ? 1.2 : 2} position={isMobile ? [0, 0, -1.5] : [3, 0, -2]} speed={0.2} amplitude={0.18} color="#4F46E5" />
-            {!isMobile && <FloatingOrb radius={0.8} position={[-3, 1, -1]} speed={0.4} amplitude={0.15} color="#818CF8" />}
-            <ParticleField count={isMobile ? 250 : 600} size={0.01} mouseInfluence={0.3} />
+            <FloatingOrb radius={isMobile ? 1.2 : 2} detail={2} position={isMobile ? [0, 0, -1.5] : [3, 0, -2]} speed={0.2} amplitude={0.18} color="#4F46E5" />
+            {!isMobile && <FloatingOrb radius={0.8} detail={2} position={[-3, 1, -1]} speed={0.4} amplitude={0.15} color="#818CF8" />}
+            <ParticleField count={isMobile ? 120 : 350} size={0.01} mouseInfluence={0.3} />
           </Canvas>
         </div>
         <div

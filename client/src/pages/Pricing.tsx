@@ -129,11 +129,12 @@ export default function Pricing() {
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }}
-            gl={{ antialias: true, alpha: true }}
+            gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
+            dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
             style={{ background: "transparent" }}
           >
-            <WireframeGrid size={24} divisions={isMobile ? 14 : 22} speed={0.3} color="#4F46E5" opacity={0.1} />
-            <ParticleField count={isMobile ? 180 : 350} size={0.007} color="#4F46E5" mouseInfluence={0.08} />
+            <WireframeGrid size={24} divisions={isMobile ? 12 : 20} speed={0.3} color="#4F46E5" opacity={0.1} />
+            <ParticleField count={isMobile ? 100 : 250} size={0.007} color="#4F46E5" mouseInfluence={0.08} />
           </Canvas>
         </div>
         <div
