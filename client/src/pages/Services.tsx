@@ -89,8 +89,8 @@ export default function Services() {
 
   return (
     <div>
-      {/* ─── PAGE HERO (dark) ─── */}
-      <section className="rivr-dark-section relative min-h-[60vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20">
+      {/* ─── PAGE HERO (white with 3D) ─── */}
+      <section className="relative min-h-[60vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, 4], fov: 60 }}
@@ -98,26 +98,26 @@ export default function Services() {
             style={{ background: "transparent" }}
           >
             <FluidMesh wireframe={true} width={10} height={7} segments={50} amplitude={0.2} />
-            <ParticleField count={800} size={0.01} mouseInfluence={0.1} />
+            <ParticleField count={600} size={0.008} mouseInfluence={0.1} />
           </Canvas>
         </div>
         <div
           className="absolute inset-0 z-1 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #0F0F14 80%)" }}
+          style={{ background: "radial-gradient(ellipse 90% 80% at 50% 50%, transparent 30%, rgba(248,249,250,0.55) 100%)" }}
         />
 
         <div className="container relative z-10 py-20">
-          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Services</div>
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>Services</div>
           <h1
             className="rivr-display mb-6 fade-up"
-            style={{ color: "#F0F2F8", transitionDelay: "0.1s", maxWidth: "680px" }}
+            style={{ color: "#111118", transitionDelay: "0.1s", maxWidth: "680px" }}
           >
             Full-spectrum<br />
-            <span style={{ color: "#818CF8" }}>digital craft.</span>
+            <span style={{ color: "#4F46E5" }}>digital craft.</span>
           </h1>
           <p
             className="rivr-body max-w-xl fade-up"
-            style={{ transitionDelay: "0.2s", color: "rgba(240,242,248,0.65)" }}
+            style={{ transitionDelay: "0.2s" }}
           >
             From brand identity to live 3D experiences — everything under one roof,
             executed by specialists who care about the outcome.

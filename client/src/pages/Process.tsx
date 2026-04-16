@@ -111,7 +111,7 @@ export default function Process() {
   return (
     <div>
       {/* ─── PAGE HERO ─── */}
-      <section className="rivr-dark-section relative min-h-[60vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20">
+      <section className="relative min-h-[60vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20">
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, 4], fov: 60 }}

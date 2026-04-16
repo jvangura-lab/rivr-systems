@@ -31,8 +31,8 @@ export default function About() {
 
   return (
     <div>
-      {/* ─── HERO (dark) ─── */}
-      <section className="rivr-dark-section relative min-h-[65vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-24">
+      {/* ─── HERO (white with 3D) ─── */}
+      <section className="relative min-h-[65vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-24" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 z-0">
           <Canvas camera={{ position: [0, 0, 4], fov: 60 }} gl={{ antialias: true, alpha: true }}>
             <ParticleField count={600} size={0.009} color="#4F46E5" />
@@ -40,13 +40,13 @@ export default function About() {
           </Canvas>
         </div>
         <div className="absolute inset-0 z-1 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 80% 60% at 30% 60%, transparent 0%, #0F0F14 100%)" }}
+          style={{ background: "radial-gradient(ellipse 90% 70% at 50% 50%, transparent 30%, rgba(248,249,250,0.5) 100%)" }}
         />
         <div className="container relative z-10 pt-28">
-          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>About RIVR Systems</div>
-          <h1 className="rivr-display fade-up" style={{ color: "#F0F2F8", transitionDelay: "0.1s", maxWidth: "680px" }}>
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>About RIVR Systems</div>
+          <h1 className="rivr-display fade-up" style={{ color: "#111118", transitionDelay: "0.1s", maxWidth: "680px" }}>
             We build the internet's<br />
-            <span style={{ color: "#818CF8" }}>most deliberate</span><br />
+            <span style={{ color: "#4F46E5" }}>most deliberate</span><br />
             experiences.
           </h1>
         </div>
@@ -158,19 +158,19 @@ export default function About() {
         </div>
       </section>
 
-      {/* ─── CTA (dark) ─── */}
-      <section className="rivr-dark-section py-20 md:py-24 text-center">
+      {/* ─── CTA (light indigo tint) ─── */}
+      <section className="py-20 md:py-24 text-center" style={{ background: "#F5F4FF" }}>
         <div className="container">
-          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Work With Us</div>
-          <h2 className="rivr-heading mb-5 fade-up mx-auto" style={{ transitionDelay: "0.1s", color: "#F0F2F8", maxWidth: "480px" }}>
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>Work With Us</div>
+          <h2 className="rivr-heading mb-5 fade-up mx-auto" style={{ transitionDelay: "0.1s", color: "#111118", maxWidth: "480px" }}>
             Ready to build something worth showing?
           </h2>
           <div className="flex flex-wrap justify-center gap-3 fade-up" style={{ transitionDelay: "0.2s" }}>
             <Link href="/contact">
               <button className="rivr-btn-primary">Start a Project <ArrowRight size={14} /></button>
             </Link>
-            <Link href="/work">
-              <button className="rivr-btn-ghost-light">View Our Work</button>
+            <Link href="/our-work">
+              <button className="rivr-btn-ghost">View Our Work</button>
             </Link>
           </div>
         </div>

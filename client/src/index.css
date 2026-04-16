@@ -180,32 +180,35 @@
 
   /* ─── RIVR Typography Utilities ─── */
 
-  /* Display: used for hero headlines — refined, not oversized */
+  /* Display: SpaceX-style condensed hero headlines */
   .rivr-display {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    letter-spacing: -0.03em;
-    line-height: 1.0;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    line-height: 0.95;
+    text-transform: uppercase;
     /* Mobile-first: starts at a readable size */
-    font-size: clamp(1.875rem, 4.5vw, 3.75rem);
+    font-size: clamp(2.5rem, 7vw, 6rem);
   }
 
   /* Section heading: h2-level */
   .rivr-heading {
-    font-family: 'Syne', sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.025em;
-    line-height: 1.15;
-    font-size: clamp(1.25rem, 3vw, 2.25rem);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    font-size: clamp(1.5rem, 3.5vw, 2.75rem);
   }
 
   /* Sub-heading: h3-level */
   .rivr-subheading {
-    font-family: 'Syne', sans-serif;
-    font-weight: 600;
-    letter-spacing: -0.015em;
-    line-height: 1.25;
-    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+    line-height: 1.2;
+    text-transform: uppercase;
+    font-size: clamp(1rem, 2vw, 1.4rem);
   }
 
   /* Eyebrow label above headings */

@@ -110,30 +110,30 @@ export default function Prototypes() {
 
   return (
     <div>
-      {/* ─── HERO (dark) ─── */}
-      <section className="rivr-dark-section relative min-h-[55vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20">
+      {/* ─── HERO (white with 3D) ─── */}
+      <section className="relative min-h-[55vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 z-0">
           <Canvas camera={{ position: [0, 0, 4], fov: 60 }} gl={{ antialias: true, alpha: true }}>
-            <ParticleField count={700} size={0.009} color="#4F46E5" />
-            <FloatingOrb radius={1.3} position={[3, 0.5, -1.5]} speed={0.3} amplitude={0.12} color="#818CF8" />
+            <ParticleField count={500} size={0.008} color="#4F46E5" />
+            <FloatingOrb radius={1.3} position={[3, 0.5, -1.5]} speed={0.3} amplitude={0.12} color="#4F46E5" />
           </Canvas>
         </div>
         <div
           className="absolute inset-0 z-1 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 90% 80% at 30% 60%, transparent 0%, #0F0F14 100%)" }}
+          style={{ background: "radial-gradient(ellipse 90% 80% at 50% 50%, transparent 30%, rgba(248,249,250,0.55) 100%)" }}
         />
         <div className="container relative z-10 pt-28">
-          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Prototype Showcase</div>
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>Our Work</div>
           <h1
             className="rivr-display mb-6 fade-up"
-            style={{ color: "#F0F2F8", transitionDelay: "0.1s", maxWidth: "700px" }}
+            style={{ color: "#111118", transitionDelay: "0.1s", maxWidth: "700px" }}
           >
             Every site is built<br />
-            from <span style={{ color: "#818CF8", fontStyle: "italic" }}>scratch.</span>
+            from <span style={{ color: "#4F46E5", fontStyle: "italic" }}>scratch.</span>
           </h1>
           <p
             className="rivr-body max-w-lg fade-up"
-            style={{ transitionDelay: "0.2s", color: "rgba(240,242,248,0.65)" }}
+            style={{ transitionDelay: "0.2s" }}
           >
             No templates. Each design is custom-crafted for the client's industry and brand.
             Here's a sample of what's possible across 8 industries.
@@ -241,9 +241,10 @@ export default function Prototypes() {
                     <h3
                       className="mb-2 transition-colors duration-300 group-hover:text-[#4F46E5]"
                       style={{
-                        fontFamily: "'Syne', sans-serif",
+                        fontFamily: "'Barlow Condensed', sans-serif",
                         fontWeight: 700,
-                        fontSize: "1rem",
+                        fontSize: "1.05rem",
+                        letterSpacing: "0.02em",
                         color: "#111118",
                       }}
                     >
@@ -283,19 +284,19 @@ export default function Prototypes() {
         </div>
       </section>
 
-      {/* ─── CTA (dark) ─── */}
-      <section className="rivr-dark-section py-20 md:py-24">
+      {/* ─── CTA (light indigo tint) ─── */}
+      <section className="py-20 md:py-24" style={{ background: "#F5F4FF" }}>
         <div className="container text-center">
-          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Your Industry</div>
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>Your Industry</div>
           <h2
             className="rivr-heading mb-5 fade-up mx-auto"
-            style={{ transitionDelay: "0.1s", color: "#F0F2F8", maxWidth: "520px" }}
+            style={{ transitionDelay: "0.1s", color: "#111118", maxWidth: "520px" }}
           >
             Don't see your industry?<br />We've built for it.
           </h2>
           <p
             className="rivr-body mb-8 fade-up mx-auto"
-            style={{ transitionDelay: "0.2s", color: "rgba(240,242,248,0.55)", maxWidth: "400px" }}
+            style={{ transitionDelay: "0.2s", maxWidth: "400px" }}
           >
             Every project starts with a conversation. Tell us about your business and we'll show you what's possible.
           </p>
@@ -304,7 +305,7 @@ export default function Prototypes() {
               <button className="rivr-btn-primary">Start a Project <ArrowRight size={14} /></button>
             </Link>
             <Link href="/pricing">
-              <button className="rivr-btn-ghost-light">View Pricing</button>
+              <button className="rivr-btn-ghost">View Pricing</button>
             </Link>
           </div>
         </div>

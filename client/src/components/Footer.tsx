@@ -9,8 +9,7 @@ const footerLinks = {
   Company: [
     { href: "/about", label: "About" },
     { href: "/process", label: "Process" },
-    { href: "/work", label: "Work" },
-    { href: "/prototypes", label: "Prototypes" },
+    { href: "/our-work", label: "Our Work" },
   ],
   Services: [
     { href: "/services", label: "Web Design" },
@@ -55,7 +54,7 @@ export default function Footer() {
                 </div>
                 <span
                   className="text-lg"
-                  style={{ fontFamily: "'Syne', sans-serif", fontWeight: 800, color: "#111118" }}
+                  style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: "#111118" }}
                 >
                   RIVR<span style={{ color: "#4F46E5" }}>.</span>
                 </span>

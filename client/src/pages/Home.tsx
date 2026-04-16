@@ -1,8 +1,8 @@
 /*
- * RIVR Systems — Home Page v2
- * Design: "Signal" Light — White bg, Electric Indigo accent, refined type scale
+ * RIVR Systems — Home Page v3
+ * Design: "Signal" Light — Full white background, Barlow Condensed display, Electric Indigo accent
+ * Hero: WHITE background with 3D objects (indigo wireframe sphere + particles)
  * Mobile-first: base styles for 375px, scale up
- * Hero: dark section with 3D canvas; rest of page is white/light
  */
 
 import { useEffect, useRef, useState } from "react";
@@ -68,70 +68,65 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="relative">
+    <div className="relative" style={{ background: "#FFFFFF" }}>
 
-      {/* ─── HERO (dark section) ─── */}
+      {/* ─── HERO (WHITE with 3D objects) ─── */}
       <section
         ref={heroRef}
-        className="rivr-dark-section relative min-h-screen flex flex-col justify-center overflow-hidden"
+        className="relative min-h-screen flex flex-col justify-center overflow-hidden"
+        style={{ background: "#FFFFFF" }}
       >
-        {/* 3D Canvas */}
+        {/* 3D Canvas — indigo objects on white */}
         <div
           className="absolute inset-0 z-0"
-          style={{ transform: `translateY(${scrollY * 0.25}px)` }}
+          style={{ transform: `translateY(${scrollY * 0.2}px)` }}
         >
           <Canvas
             camera={{ position: [0, 0, 4], fov: 60 }}
             gl={{ antialias: true, alpha: true }}
             style={{ background: "transparent" }}
           >
-            <WireframeGrid color="#4F46E5" opacity={0.18} />
-            <ParticleField count={800} size={0.01} color="#4F46E5" />
+            <WireframeGrid color="#4F46E5" opacity={0.12} />
+            <ParticleField count={600} size={0.008} color="#4F46E5" />
             <FloatingOrb radius={0.9} position={[2.2, 0.4, -1]} speed={0.3} amplitude={0.12} color="#4F46E5" />
             <FloatingOrb radius={0.45} position={[-2.5, -0.7, -0.5]} speed={0.5} amplitude={0.18} color="#818CF8" />
           </Canvas>
         </div>
 
-        {/* Gradient overlays */}
+        {/* Very subtle radial vignette to keep edges clean */}
         <div
           className="absolute inset-0 z-1 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 80% 60% at 50% 50%, transparent 0%, #0F0F14 100%)" }}
-        />
-        <div
-          className="absolute bottom-0 left-0 right-0 h-40 z-1 pointer-events-none"
-          style={{ background: "linear-gradient(to bottom, transparent, #0F0F14)" }}
+          style={{ background: "radial-gradient(ellipse 90% 70% at 50% 50%, transparent 40%, rgba(248,249,250,0.6) 100%)" }}
         />
 
         {/* Hero Content */}
         <div className="container relative z-10 pt-28 pb-16 md:pt-36 md:pb-24">
           <div className="max-w-4xl">
             {/* Eyebrow */}
-            <div className="rivr-label flex items-center gap-3 mb-6 fade-up" style={{ transitionDelay: "0.1s", color: "#818CF8" }}>
-              <span className="glow-rule" style={{ background: "#4F46E5" }} />
+            <div className="rivr-label flex items-center gap-3 mb-6 fade-up" style={{ transitionDelay: "0.1s", color: "#4F46E5" }}>
+              <span className="glow-rule" />
               High-End Web Agency
               <span className="inline-block w-1.5 h-1.5 rounded-full" style={{ background: "#4F46E5" }} />
               Est. 2021
             </div>
 
-            {/* Headline — refined scale */}
+            {/* Headline — Barlow Condensed, SpaceX-style */}
             <h1
               className="rivr-display mb-6 fade-up"
               style={{
-                color: "#F0F2F8",
+                color: "#111118",
                 transitionDelay: "0.2s",
-                fontSize: "clamp(2rem, 5vw, 4.5rem)",
-                lineHeight: "1.0",
               }}
             >
               Your Website Is<br />
               Your Strongest<br />
-              <span style={{ color: "#818CF8" }}>Argument.</span>
+              <span style={{ color: "#4F46E5" }}>Argument.</span>
             </h1>
 
             {/* Sub */}
             <p
               className="rivr-body mb-10 fade-up max-w-lg"
-              style={{ transitionDelay: "0.35s", color: "rgba(240,242,248,0.65)", fontSize: "1rem" }}
+              style={{ transitionDelay: "0.35s", fontSize: "1rem" }}
             >
               We build digital experiences that make your competition irrelevant.
               Precision-crafted, performance-obsessed, built to convert.
@@ -144,8 +139,8 @@ export default function Home() {
                   Start a Project <ArrowRight size={14} />
                 </button>
               </Link>
-              <Link href="/work">
-                <button className="rivr-btn-ghost-light">
+              <Link href="/our-work">
+                <button className="rivr-btn-ghost">
                   View Our Work
                 </button>
               </Link>
@@ -158,13 +153,13 @@ export default function Home() {
           className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2"
           style={{ opacity: scrollY > 60 ? 0 : 1, transition: "opacity 0.5s" }}
         >
-          <span className="rivr-label" style={{ fontSize: "0.58rem", color: "rgba(240,242,248,0.4)" }}>Scroll</span>
+          <span className="rivr-label" style={{ fontSize: "0.58rem", color: "rgba(79,70,229,0.5)" }}>Scroll</span>
           <ChevronDown size={14} style={{ color: "#4F46E5", animation: "bounce 2s infinite" }} />
         </div>
       </section>
 
-      {/* ─── STATS BAR (white) ─── */}
-      <section className="py-8 border-b" style={{ borderColor: "rgba(0,0,0,0.07)" }}>
+      {/* ─── STATS BAR ─── */}
+      <section className="py-8 border-y" style={{ borderColor: "rgba(0,0,0,0.07)", background: "#FAFAFA" }}>
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {stats.map((stat, i) => (
@@ -179,7 +174,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── SERVICES PREVIEW (white) ─── */}
+      {/* ─── SERVICES PREVIEW ─── */}
       <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#FFFFFF" }}>
         <div className="container">
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-20">
@@ -221,7 +216,7 @@ export default function Home() {
                       <div className="flex items-center justify-between mb-2">
                         <h3
                           className="font-semibold transition-colors duration-300 group-hover:text-[#4F46E5]"
-                          style={{ fontFamily: "'Syne', sans-serif", fontSize: "1.05rem", color: "#111118" }}
+                          style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600, fontSize: "1.1rem", letterSpacing: "0.02em", textTransform: "uppercase", color: "#111118" }}
                         >
                           {service.title}
                         </h3>
@@ -242,7 +237,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── CLIENT MARQUEE (light gray) ─── */}
+      {/* ─── CLIENT MARQUEE ─── */}
       <section
         className="py-6 overflow-hidden"
         style={{ background: "#F8F9FA", borderTop: "1px solid rgba(0,0,0,0.06)", borderBottom: "1px solid rgba(0,0,0,0.06)" }}
@@ -262,10 +257,10 @@ export default function Home() {
             <span
               key={i}
               style={{
-                fontFamily: "'Syne', sans-serif",
+                fontFamily: "'Barlow Condensed', sans-serif",
                 fontWeight: 600,
-                fontSize: "0.85rem",
-                letterSpacing: "0.05em",
+                fontSize: "0.9rem",
+                letterSpacing: "0.08em",
                 color: "#9CA3AF",
                 textTransform: "uppercase",
               }}
@@ -282,7 +277,7 @@ export default function Home() {
         `}</style>
       </section>
 
-      {/* ─── WORK PREVIEW (white) ─── */}
+      {/* ─── WORK PREVIEW ─── */}
       <section className="py-20 md:py-28" style={{ background: "#FFFFFF" }}>
         <div className="container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
@@ -292,7 +287,7 @@ export default function Home() {
                 Work that<br />speaks first.
               </h2>
             </div>
-            <Link href="/work">
+            <Link href="/our-work">
               <button className="rivr-btn-ghost fade-up self-start md:self-auto" style={{ transitionDelay: "0.2s" }}>
                 View All Work <ArrowRight size={14} />
               </button>
@@ -317,7 +312,6 @@ export default function Home() {
                   cursor: "pointer",
                 }}
               >
-                {/* Visual */}
                 <div
                   className="relative overflow-hidden"
                   style={{
@@ -356,15 +350,13 @@ export default function Home() {
                     style={{ background: "rgba(79,70,229,0.08)" }}
                   />
                 </div>
-
-                {/* Info */}
                 <div className="p-5" style={{ background: "#FFFFFF" }}>
                   <div className="flex items-center justify-between">
                     <div>
                       <div className="rivr-label mb-1" style={{ color: "#9CA3AF", fontSize: "0.6rem" }}>
                         {project.cat} · {project.year}
                       </div>
-                      <h3 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "1rem", color: "#111118" }}>
+                      <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600, fontSize: "1.05rem", letterSpacing: "0.02em", textTransform: "uppercase", color: "#111118" }}>
                         {project.title}
                       </h3>
                     </div>
@@ -381,35 +373,34 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── CTA BANNER (dark) ─── */}
-      <section className="rivr-dark-section relative overflow-hidden py-20 md:py-28">
+      {/* ─── CTA BANNER (indigo on white, with 3D) ─── */}
+      <section className="relative overflow-hidden py-20 md:py-28" style={{ background: "#F5F4FF" }}>
         {/* Subtle 3D background */}
         <div className="absolute inset-0 z-0">
           <Canvas camera={{ position: [0, 0, 3], fov: 50 }} gl={{ antialias: true, alpha: true }}>
-            <WireframeGrid color="#4F46E5" opacity={0.12} />
-            <ParticleField count={400} size={0.008} color="#4F46E5" />
+            <WireframeGrid color="#4F46E5" opacity={0.08} />
+            <ParticleField count={300} size={0.007} color="#4F46E5" />
           </Canvas>
         </div>
         <div className="absolute inset-0 z-1 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 70% 70% at 50% 50%, transparent 0%, #0F0F14 100%)" }}
+          style={{ background: "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(245,244,255,0.3) 0%, rgba(245,244,255,0.95) 100%)" }}
         />
 
         <div className="container relative z-10 text-center">
-          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Ready to Begin</div>
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>Ready to Begin</div>
           <h2
             className="rivr-heading mb-5 fade-up mx-auto"
             style={{
               transitionDelay: "0.1s",
-              color: "#F0F2F8",
+              color: "#111118",
               maxWidth: "600px",
-              fontSize: "clamp(1.75rem, 4vw, 3rem)",
             }}
           >
             Your next project<br />starts with a conversation.
           </h2>
           <p
             className="rivr-body mb-8 fade-up mx-auto"
-            style={{ transitionDelay: "0.2s", color: "rgba(240,242,248,0.55)", maxWidth: "440px" }}
+            style={{ transitionDelay: "0.2s", maxWidth: "440px" }}
           >
             No pitch decks. No pressure. Just an honest conversation about what
             you're building and how we can help.
@@ -421,7 +412,7 @@ export default function Home() {
               </button>
             </Link>
             <Link href="/pricing">
-              <button className="rivr-btn-ghost-light">
+              <button className="rivr-btn-ghost">
                 View Pricing
               </button>
             </Link>

@@ -166,6 +166,19 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    chunkSizeWarningLimit: 1000,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          // Isolate heavy 3D libraries into their own chunk
+          "three-vendor": ["three", "@react-three/fiber", "@react-three/drei"],
+          // Isolate animation libraries
+          "anim-vendor": ["gsap", "framer-motion"],
+          // Isolate React + routing
+          "react-vendor": ["react", "react-dom", "wouter"],
+        },
+      },
+    },
   },
   server: {
     port: 3000,
