@@ -60,9 +60,9 @@ const workItems = [
 
 const stats = [
   { value: 120, suffix: "+", label: "Projects Delivered" },
-  { value: 98, suffix: "%", label: "Client Retention" },
-  { value: 12, suffix: "", label: "Industries Served" },
-  { value: 4.9, suffix: "★", label: "Average Rating" },
+  { value: 100, suffix: "%", label: "Satisfaction" },
+  { value: 20, suffix: "+", label: "Industries Served" },
+  { value: 4.9, suffix: "★", label: "Highly Rated" },
 ];
 
 const services = [
@@ -312,19 +312,7 @@ export default function Home() {
       {/* ─── PAIN POINTS ─── */}
       <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#FFFFFF" }}>
         {/* CSS-only decorative accent instead of a full Canvas */}
-        {!isMobile && (
-          <div className="absolute top-8 right-8 pointer-events-none" style={{ opacity: 0.2 }}>
-            <div
-              style={{
-                width: "200px",
-                height: "200px",
-                borderRadius: "50%",
-                border: "1px solid rgba(79,70,229,0.3)",
-                animation: "icoSpin 20s linear infinite",
-              }}
-            />
-          </div>
-        )}
+
 
         <div className="container relative z-10">
           <div className="max-w-2xl mb-14">
@@ -372,19 +360,7 @@ export default function Home() {
                   >
                     <Icon size={18} style={{ color: "#4F46E5" }} />
                   </div>
-                  <p
-                    className="mb-2"
-                    style={{
-                      fontFamily: "'Barlow Condensed', sans-serif",
-                      fontWeight: 600,
-                      fontSize: "0.7rem",
-                      letterSpacing: "0.08em",
-                      textTransform: "uppercase",
-                      color: "#EF4444",
-                    }}
-                  >
-                    Problem
-                  </p>
+
                   <h3
                     className="mb-3"
                     style={{
@@ -453,19 +429,7 @@ export default function Home() {
       {/* ─── SERVICES PREVIEW ─── */}
       <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#FFFFFF" }}>
         {/* CSS-only decorative ring instead of Canvas */}
-        {!isMobile && (
-          <div className="absolute bottom-4 left-4 pointer-events-none" style={{ opacity: 0.15 }}>
-            <div
-              style={{
-                width: "160px",
-                height: "160px",
-                borderRadius: "50%",
-                border: "2px solid rgba(129,140,248,0.4)",
-                animation: "icoSpin 15s linear infinite reverse",
-              }}
-            />
-          </div>
-        )}
+
 
         <div className="container relative z-10">
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-20">
@@ -681,7 +645,7 @@ export default function Home() {
             <div className="rivr-label mb-3 fade-up" style={{ color: "#4F46E5" }}>How We Work</div>
             <h2 className="rivr-heading fade-up" style={{ transitionDelay: "0.1s" }}>
               Built around<br />
-              <span className="rivr-accent">your outcomes.</span>
+              <span className="rivr-accent">real outcomes.</span>
             </h2>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
@@ -751,7 +715,7 @@ export default function Home() {
             Your next project<br />starts with a conversation.
           </h2>
           <p className="rivr-body mb-8 fade-up mx-auto" style={{ transitionDelay: "0.2s", maxWidth: "440px" }}>
-            Join us for a short conversation about what you're building and how we can help. No obligations.
+            Join us for a short conversation about what you're building and how we can help.
           </p>
           <div className="flex flex-wrap justify-center items-center gap-3 fade-up" style={{ transitionDelay: "0.3s" }}>
             <Link href="/contact">
