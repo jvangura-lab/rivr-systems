@@ -110,37 +110,35 @@ export default function Process() {
 
   return (
     <div>
-      {/* ─── PAGE HERO ─── */}
-      <section className="relative min-h-[60vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20">
+      {/* ─── PAGE HERO (white) ─── */}
+      <section className="relative min-h-[60vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, 4], fov: 60 }}
             gl={{ antialias: true, alpha: true }}
             style={{ background: "transparent" }}
           >
-            <WireframeGrid size={24} divisions={25} speed={0.4} />
-            <ParticleField count={600} size={0.01} mouseInfluence={0.1} />
+            <WireframeGrid size={24} divisions={25} speed={0.4} color="#4F46E5" opacity={0.12} />
+            <ParticleField count={400} size={0.008} color="#4F46E5" mouseInfluence={0.1} />
           </Canvas>
         </div>
         <div
           className="absolute inset-0 z-1 pointer-events-none"
-          style={{
-            background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #0F0F14 80%)",
-          }}
+          style={{ background: "radial-gradient(ellipse 90% 80% at 50% 50%, transparent 30%, rgba(248,249,250,0.6) 100%)" }}
         />
 
         <div className="container relative z-10 py-20">
-          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Our Process</div>
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>Our Process</div>
           <h1
             className="rivr-display mb-6 fade-up"
-            style={{ color: "#F0F2F8", transitionDelay: "0.1s", maxWidth: "680px" }}
+            style={{ color: "#111118", transitionDelay: "0.1s", maxWidth: "680px" }}
           >
             How we turn<br />
-            <span style={{ color: "#818CF8" }}>ideas into impact.</span>
+            <span style={{ color: "#4F46E5" }}>ideas into impact.</span>
           </h1>
           <p
             className="rivr-body max-w-xl fade-up"
-            style={{ transitionDelay: "0.2s", color: "rgba(240,242,248,0.65)" }}
+            style={{ transitionDelay: "0.2s" }}
           >
             A repeatable, battle-tested process that delivers exceptional results —
             every time, for every client.

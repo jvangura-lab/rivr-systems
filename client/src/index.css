@@ -188,7 +188,7 @@
     line-height: 0.95;
     text-transform: uppercase;
     /* Mobile-first: starts at a readable size */
-    font-size: clamp(2.5rem, 7vw, 6rem);
+    font-size: clamp(2rem, 5vw, 4rem);
   }
 
   /* Section heading: h2-level */
@@ -262,7 +262,7 @@
 
   /* Ghost section numbers */
   .rivr-section-num {
-    font-family: 'Syne', sans-serif;
+    font-family: 'Barlow Condensed', sans-serif;
     font-weight: 800;
     font-size: clamp(5rem, 12vw, 12rem);
     color: rgba(0, 0, 0, 0.03);
