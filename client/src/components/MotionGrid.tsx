@@ -27,9 +27,9 @@ export default function MotionGrid() {
 
     let animId: number;
     let dots: Dot[] = [];
-    const SPACING = 60;
-    const MOUSE_RADIUS = 120;
-    const CONNECT_DIST = 90;
+    const SPACING = 48;
+    const MOUSE_RADIUS = 160;
+    const CONNECT_DIST = 110;
     let mouse = { x: -9999, y: -9999 };
 
     function buildGrid() {
@@ -47,8 +47,8 @@ export default function MotionGrid() {
             y: by,
             baseX: bx,
             baseY: by,
-            vx: (Math.random() - 0.5) * 0.3,
-            vy: (Math.random() - 0.5) * 0.3,
+            vx: (Math.random() - 0.5) * 0.5,
+            vy: (Math.random() - 0.5) * 0.5,
           });
         }
       }
@@ -92,8 +92,8 @@ export default function MotionGrid() {
         const dist = Math.sqrt(mdx * mdx + mdy * mdy);
         if (dist < MOUSE_RADIUS) {
           const force = (MOUSE_RADIUS - dist) / MOUSE_RADIUS;
-          dot.vx += (mdx / dist) * force * 0.8;
-          dot.vy += (mdy / dist) * force * 0.8;
+          dot.vx += (mdx / dist) * force * 1.4;
+          dot.vy += (mdy / dist) * force * 1.4;
         }
       }
 
@@ -107,7 +107,7 @@ export default function MotionGrid() {
           const dy = a.y - b.y;
           const dist = Math.sqrt(dx * dx + dy * dy);
           if (dist < CONNECT_DIST) {
-            const alpha = (1 - dist / CONNECT_DIST) * 0.08;
+            const alpha = (1 - dist / CONNECT_DIST) * 0.13;
             ctx!.strokeStyle = `rgba(79,70,229,${alpha})`;
             ctx!.beginPath();
             ctx!.moveTo(a.x, a.y);
@@ -123,8 +123,8 @@ export default function MotionGrid() {
         const mdy = dot.y - (mouse.y - window.scrollY);
         const dist = Math.sqrt(mdx * mdx + mdy * mdy);
         const proximity = Math.max(0, 1 - dist / MOUSE_RADIUS);
-        const alpha = 0.12 + proximity * 0.25;
-        const radius = 1.2 + proximity * 1.5;
+        const alpha = 0.18 + proximity * 0.35;
+        const radius = 1.5 + proximity * 2.2;
 
         ctx!.beginPath();
         ctx!.arc(dot.x, dot.y, radius, 0, Math.PI * 2);

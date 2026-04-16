@@ -1,108 +1,253 @@
 /*
- * RIVR Systems — Home Page v3
- * Design: "Signal" Light — Full white background, Barlow Condensed display, Electric Indigo accent
+ * RIVR Systems — Home Page v4
+ * Design: "Signal" Light — White bg, Barlow Condensed display, Electric Indigo accent
  * Hero: WHITE background with 3D objects (indigo wireframe sphere + particles)
+ * NEW: Real prototype images, SEO/GEO section, pain points, richer content, more 3D/motion
  * Mobile-first: base styles for 375px, scale up
  */
 
-import { useEffect, useRef, useState } from "react";
-import { Canvas } from "@react-three/fiber";
+import { useEffect, useRef, useState, useCallback } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { Link } from "wouter";
+import * as THREE from "three";
 import ParticleField from "@/components/three/ParticleField";
 import WireframeGrid from "@/components/three/WireframeGrid";
 import FloatingOrb from "@/components/three/FloatingOrb";
+import FluidMesh from "@/components/three/FluidMesh";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, TrendingUp, Search, Globe, Zap, Shield, Eye, Code2, Layers } from "lucide-react";
+
+const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663380625231/TBJwZVmhumQGWNn9Rqz7yD";
+
+// Work preview items — matched to Prototypes page
+const workItems = [
+  {
+    title: "Meridian Capital",
+    cat: "Web Design / Development",
+    year: "2024",
+    metric: "+340% qualified leads",
+    industry: "Finance",
+    img: `${CDN}/proto-finance_59211e3a.jpg`,
+    url: "meridian-capital.com",
+  },
+  {
+    title: "Nexus Labs",
+    cat: "Motion & 3D / Development",
+    year: "2023",
+    metric: "4.8★ client rating",
+    industry: "Technology",
+    img: `${CDN}/proto-tech_1e39762a.jpg`,
+    url: "nexuslabs.dev",
+  },
+  {
+    title: "Forge Studio",
+    cat: "Branding / Web Design",
+    year: "2023",
+    metric: "Full brand system",
+    industry: "Creative",
+    img: `${CDN}/proto-creative_dcb663ca.jpg`,
+    url: "forgestudio.co",
+  },
+  {
+    title: "Solaris Health",
+    cat: "Development / Web Design",
+    year: "2024",
+    metric: "2.1s load time",
+    industry: "Healthcare",
+    img: `${CDN}/proto-healthcare_2d1e2ce9.jpg`,
+    url: "solarishealth.io",
+  },
+];
 
 const stats = [
-  { value: "120+", label: "Projects Delivered" },
-  { value: "98%", label: "Client Retention" },
-  { value: "12", label: "Industries Served" },
-  { value: "4.9★", label: "Average Rating" },
+  { value: 120, suffix: "+", label: "Projects Delivered" },
+  { value: 98, suffix: "%", label: "Client Retention" },
+  { value: 12, suffix: "", label: "Industries Served" },
+  { value: 4.9, suffix: "★", label: "Average Rating" },
 ];
 
 const services = [
+  { num: "01", title: "Web Design", desc: "Interfaces that feel inevitable — every pixel placed with intention, every interaction considered.", icon: Layers },
+  { num: "02", title: "Development", desc: "Code that performs. Fast, accessible, and built to scale with your ambitions.", icon: Code2 },
+  { num: "03", title: "Branding", desc: "Identity systems that communicate who you are before you say a word.", icon: Eye },
+  { num: "04", title: "Motion & 3D", desc: "Experiences that breathe. Animation and spatial design that set you apart.", icon: Zap },
+];
+
+const painPoints = [
   {
-    num: "01",
-    title: "Web Design",
-    desc: "Interfaces that feel inevitable — every pixel placed with intention, every interaction considered.",
+    icon: TrendingUp,
+    problem: "Your website isn't generating leads",
+    solution: "We engineer conversion-first experiences — every layout decision is backed by user psychology and tested against real behavior.",
   },
   {
-    num: "02",
-    title: "Development",
-    desc: "Code that performs. Fast, accessible, and built to scale with your ambitions.",
+    icon: Search,
+    problem: "You're invisible on Google & AI search",
+    solution: "We build with SEO and GEO baked in — structured data, Core Web Vitals, and AI-optimized content architecture that gets you found.",
   },
   {
-    num: "03",
-    title: "Branding",
-    desc: "Identity systems that communicate who you are before you say a word.",
+    icon: Globe,
+    problem: "Your site looks outdated next to competitors",
+    solution: "We benchmark against the best in your industry and design to exceed it — not match it. Your site becomes the new standard.",
   },
   {
-    num: "04",
-    title: "Motion & 3D",
-    desc: "Experiences that breathe. Animation and spatial design that set you apart.",
+    icon: Zap,
+    problem: "Slow load times are killing your conversions",
+    solution: "Performance is non-negotiable. We deliver sub-2s load times with optimized assets, edge delivery, and lean code.",
+  },
+  {
+    icon: Shield,
+    problem: "You've been burned by agencies before",
+    solution: "No black boxes. You see every decision, every iteration. We work transparently with weekly updates and shared project boards.",
   },
 ];
 
 const clients = [
   "Meridian Capital", "Apex Ventures", "Solaris Health", "Forge Studio",
   "Nexus Labs", "Crest Financial", "Orbit Media", "Pinnacle Group",
-  "Meridian Capital", "Apex Ventures", "Solaris Health", "Forge Studio",
 ];
+
+// Animated counter hook
+function useCountUp(target: number, duration = 1800, start = false) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!start) return;
+    let startTime: number | null = null;
+    const isFloat = target % 1 !== 0;
+    const step = (timestamp: number) => {
+      if (!startTime) startTime = timestamp;
+      const progress = Math.min((timestamp - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setCount(isFloat ? parseFloat((eased * target).toFixed(1)) : Math.floor(eased * target));
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, [start, target, duration]);
+  return count;
+}
+
+// Animated stat item
+function AnimatedStat({ value, suffix, label, delay }: { value: number; suffix: string; label: string; delay: number }) {
+  const [started, setStarted] = useState(false);
+  const ref = useRef<HTMLDivElement>(null);
+  const count = useCountUp(value, 1600, started);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) setStarted(true); },
+      { threshold: 0.5 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  return (
+    <div ref={ref} className="text-center fade-up" style={{ transitionDelay: `${delay}s` }}>
+      <div className="rivr-counter mb-1" style={{ color: "#111118" }}>
+        {count}{suffix}
+      </div>
+      <div className="rivr-label" style={{ fontSize: "0.62rem", color: "#9CA3AF" }}>{label}</div>
+    </div>
+  );
+}
+
+// Floating ring 3D object for section accents
+function FloatingRing({ color = "#4F46E5" }: { color?: string }) {
+  const meshRef = useRef<THREE.Mesh>(null);
+  useFrame((state) => {
+    if (!meshRef.current) return;
+    meshRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.4) * 0.3;
+    meshRef.current.rotation.y += 0.008;
+    meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.6) * 0.15;
+  });
+  return (
+    <mesh ref={meshRef}>
+      <torusGeometry args={[1.2, 0.02, 16, 80]} />
+      <meshBasicMaterial color={color} wireframe />
+    </mesh>
+  );
+}
+
+// Morphing icosahedron for SEO section
+function MorphingIco({ color = "#4F46E5" }: { color?: string }) {
+  const meshRef = useRef<THREE.Mesh>(null);
+  const posRef = useRef<THREE.BufferAttribute | null>(null);
+  const origRef = useRef<Float32Array | null>(null);
+
+  useEffect(() => {
+    if (!meshRef.current) return;
+    const geo = meshRef.current.geometry as THREE.BufferGeometry;
+    const pos = geo.attributes.position as THREE.BufferAttribute;
+    posRef.current = pos;
+    origRef.current = new Float32Array(pos.array);
+  }, []);
+
+  useFrame((state) => {
+    if (!meshRef.current || !posRef.current || !origRef.current) return;
+    const t = state.clock.elapsedTime;
+    const arr = posRef.current.array as Float32Array;
+    for (let i = 0; i < arr.length; i += 3) {
+      const ox = origRef.current[i], oy = origRef.current[i + 1], oz = origRef.current[i + 2];
+      const noise = Math.sin(ox * 3 + t) * Math.cos(oy * 3 + t * 0.7) * 0.08;
+      arr[i] = ox + noise;
+      arr[i + 1] = oy + noise;
+      arr[i + 2] = oz + noise;
+    }
+    posRef.current.needsUpdate = true;
+    meshRef.current.rotation.y += 0.006;
+    meshRef.current.rotation.x = Math.sin(t * 0.3) * 0.2;
+  });
+
+  return (
+    <mesh ref={meshRef}>
+      <icosahedronGeometry args={[1.1, 3]} />
+      <meshBasicMaterial color={color} wireframe />
+    </mesh>
+  );
+}
 
 export default function Home() {
   useScrollReveal();
   useRevealOnMount(400);
   const [scrollY, setScrollY] = useState(0);
-  const heroRef = useRef<HTMLDivElement>(null);
-  const [titleVisible, setTitleVisible] = useState(false);
+  const [hoveredWork, setHoveredWork] = useState<number | null>(null);
 
   useEffect(() => {
-    const timer = setTimeout(() => setTitleVisible(true), 300);
     const onScroll = () => setScrollY(window.scrollY);
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener("scroll", onScroll);
-    };
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   return (
     <div className="relative" style={{ background: "#FFFFFF" }}>
 
-      {/* ─── HERO (WHITE with 3D objects) ─── */}
+      {/* ─── HERO ─── */}
       <section
-        ref={heroRef}
         className="relative min-h-screen flex flex-col justify-center overflow-hidden"
         style={{ background: "#FFFFFF" }}
       >
-        {/* 3D Canvas — indigo objects on white */}
+        {/* 3D Canvas */}
         <div
           className="absolute inset-0 z-0"
-          style={{ transform: `translateY(${scrollY * 0.2}px)` }}
+          style={{ transform: `translateY(${scrollY * 0.18}px)` }}
         >
-          <Canvas
-            camera={{ position: [0, 0, 4], fov: 60 }}
-            gl={{ antialias: true, alpha: true }}
-            style={{ background: "transparent" }}
-          >
-            <WireframeGrid color="#4F46E5" opacity={0.12} />
-            <ParticleField count={600} size={0.008} color="#4F46E5" />
-            <FloatingOrb radius={0.9} position={[2.2, 0.4, -1]} speed={0.3} amplitude={0.12} color="#4F46E5" />
-            <FloatingOrb radius={0.45} position={[-2.5, -0.7, -0.5]} speed={0.5} amplitude={0.18} color="#818CF8" />
+          <Canvas camera={{ position: [0, 0, 4], fov: 60 }} gl={{ antialias: true, alpha: true }} style={{ background: "transparent" }}>
+            <WireframeGrid color="#4F46E5" opacity={0.1} />
+            <ParticleField count={700} size={0.007} color="#4F46E5" />
+            <FloatingOrb radius={1.0} position={[2.4, 0.3, -1]} speed={0.28} amplitude={0.1} color="#4F46E5" />
+            <FloatingOrb radius={0.5} position={[-2.6, -0.8, -0.5]} speed={0.45} amplitude={0.16} color="#818CF8" />
+            <FloatingRing color="#4F46E5" />
           </Canvas>
         </div>
 
-        {/* Very subtle radial vignette to keep edges clean */}
+        {/* Edge fade */}
         <div
           className="absolute inset-0 z-1 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 90% 70% at 50% 50%, transparent 40%, rgba(248,249,250,0.6) 100%)" }}
+          style={{ background: "radial-gradient(ellipse 90% 70% at 50% 50%, transparent 40%, rgba(255,255,255,0.5) 100%)" }}
         />
 
         {/* Hero Content */}
         <div className="container relative z-10 pt-28 pb-16 md:pt-36 md:pb-24">
           <div className="max-w-4xl">
-            {/* Eyebrow */}
             <div className="rivr-label flex items-center gap-3 mb-6 fade-up" style={{ transitionDelay: "0.1s", color: "#4F46E5" }}>
               <span className="glow-rule" />
               High-End Web Agency
@@ -110,39 +255,23 @@ export default function Home() {
               Est. 2021
             </div>
 
-            {/* Headline — Barlow Condensed, SpaceX-style */}
-            <h1
-              className="rivr-display mb-6 fade-up"
-              style={{
-                color: "#111118",
-                transitionDelay: "0.2s",
-              }}
-            >
+            <h1 className="rivr-display mb-6 fade-up" style={{ color: "#111118", transitionDelay: "0.2s" }}>
               Your Website Is<br />
               Your Strongest<br />
               <span style={{ color: "#4F46E5" }}>Argument.</span>
             </h1>
 
-            {/* Sub */}
-            <p
-              className="rivr-body mb-10 fade-up max-w-lg"
-              style={{ transitionDelay: "0.35s", fontSize: "1rem" }}
-            >
+            <p className="rivr-body mb-10 fade-up max-w-lg" style={{ transitionDelay: "0.35s", fontSize: "1rem" }}>
               We build digital experiences that make your competition irrelevant.
               Precision-crafted, performance-obsessed, built to convert.
             </p>
 
-            {/* CTAs */}
             <div className="flex flex-wrap items-center gap-3 fade-up" style={{ transitionDelay: "0.45s" }}>
               <Link href="/contact">
-                <button className="rivr-btn-primary">
-                  Start a Project <ArrowRight size={14} />
-                </button>
+                <button className="rivr-btn-primary">Start a Project <ArrowRight size={14} /></button>
               </Link>
               <Link href="/our-work">
-                <button className="rivr-btn-ghost">
-                  View Our Work
-                </button>
+                <button className="rivr-btn-ghost">View Our Work</button>
               </Link>
             </div>
           </div>
@@ -158,27 +287,205 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ─── STATS BAR ─── */}
-      <section className="py-8 border-y" style={{ borderColor: "rgba(0,0,0,0.07)", background: "#FAFAFA" }}>
+      {/* ─── ANIMATED STATS BAR ─── */}
+      <section className="py-10 border-y" style={{ borderColor: "rgba(0,0,0,0.07)", background: "#FAFAFA" }}>
         <div className="container">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8">
             {stats.map((stat, i) => (
-              <div key={i} className="text-center fade-up" style={{ transitionDelay: `${i * 0.08}s` }}>
-                <div className="rivr-counter mb-1">{stat.value}</div>
-                <div className="rivr-label" style={{ fontSize: "0.62rem", color: "#9CA3AF" }}>
-                  {stat.label}
-                </div>
-              </div>
+              <AnimatedStat key={i} value={stat.value} suffix={stat.suffix} label={stat.label} delay={i * 0.08} />
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── PAIN POINTS ─── */}
+      <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#FFFFFF" }}>
+        {/* Subtle 3D accent top-right */}
+        <div className="absolute top-0 right-0 w-64 h-64 pointer-events-none" style={{ opacity: 0.35 }}>
+          <Canvas camera={{ position: [0, 0, 3], fov: 50 }} gl={{ antialias: true, alpha: true }}>
+            <FloatingOrb radius={1.2} position={[0, 0, 0]} speed={0.3} amplitude={0.1} color="#4F46E5" />
+          </Canvas>
+        </div>
+
+        <div className="container relative z-10">
+          <div className="max-w-2xl mb-14">
+            <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>Why Clients Choose Us</div>
+            <h2 className="rivr-heading mb-4 fade-up" style={{ transitionDelay: "0.1s" }}>
+              We solve the problems<br />
+              <span className="rivr-accent">other agencies ignore.</span>
+            </h2>
+            <p className="rivr-body fade-up" style={{ transitionDelay: "0.2s" }}>
+              Most websites look fine and do nothing. We build sites that are engineered
+              to perform — for search engines, for AI discovery, and for the humans who actually buy.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {painPoints.map((item, i) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={i}
+                  className="group fade-up"
+                  style={{
+                    transitionDelay: `${i * 0.07}s`,
+                    padding: "1.75rem",
+                    border: "1px solid rgba(0,0,0,0.08)",
+                    borderRadius: "6px",
+                    background: "#FFFFFF",
+                    transition: "border-color 0.3s, box-shadow 0.3s, transform 0.3s",
+                    cursor: "default",
+                  }}
+                  onMouseEnter={e => {
+                    (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(79,70,229,0.4)";
+                    (e.currentTarget as HTMLDivElement).style.boxShadow = "0 8px 32px rgba(79,70,229,0.08)";
+                    (e.currentTarget as HTMLDivElement).style.transform = "translateY(-3px)";
+                  }}
+                  onMouseLeave={e => {
+                    (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(0,0,0,0.08)";
+                    (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
+                    (e.currentTarget as HTMLDivElement).style.transform = "translateY(0)";
+                  }}
+                >
+                  <div
+                    className="w-10 h-10 rounded-md flex items-center justify-center mb-4"
+                    style={{ background: "rgba(79,70,229,0.08)" }}
+                  >
+                    <Icon size={18} style={{ color: "#4F46E5" }} />
+                  </div>
+                  <p
+                    className="mb-2"
+                    style={{
+                      fontFamily: "'Barlow Condensed', sans-serif",
+                      fontWeight: 700,
+                      fontSize: "0.78rem",
+                      letterSpacing: "0.04em",
+                      textTransform: "uppercase",
+                      color: "#9CA3AF",
+                    }}
+                  >
+                    Problem
+                  </p>
+                  <h3
+                    className="mb-3"
+                    style={{
+                      fontFamily: "'Barlow Condensed', sans-serif",
+                      fontWeight: 700,
+                      fontSize: "1rem",
+                      letterSpacing: "0.02em",
+                      textTransform: "uppercase",
+                      color: "#111118",
+                    }}
+                  >
+                    {item.problem}
+                  </h3>
+                  <div
+                    className="h-px mb-3"
+                    style={{ background: "rgba(79,70,229,0.15)" }}
+                  />
+                  <p className="rivr-body" style={{ fontSize: "0.875rem", color: "#4B5563" }}>
+                    {item.solution}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* ─── SEO / GEO SECTION ─── */}
+      <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#F5F4FF" }}>
+        {/* Full 3D background */}
+        <div className="absolute inset-0 z-0">
+          <Canvas camera={{ position: [0, 0, 3.5], fov: 55 }} gl={{ antialias: true, alpha: true }}>
+            <ParticleField count={400} size={0.006} color="#4F46E5" />
+            <MorphingIco color="#4F46E5" />
+          </Canvas>
+        </div>
+        <div
+          className="absolute inset-0 z-1 pointer-events-none"
+          style={{ background: "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(245,244,255,0.15) 0%, rgba(245,244,255,0.92) 100%)" }}
+        />
+
+        <div className="container relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div>
+              <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>Visibility & Discovery</div>
+              <h2 className="rivr-heading mb-5 fade-up" style={{ transitionDelay: "0.1s" }}>
+                Built to rank.<br />
+                <span className="rivr-accent">Built to be found.</span>
+              </h2>
+              <p className="rivr-body mb-6 fade-up" style={{ transitionDelay: "0.2s" }}>
+                Search has changed. Google rewards performance, structure, and authority.
+                AI tools like ChatGPT and Perplexity pull answers from the web — and your
+                site needs to be the source they cite.
+              </p>
+              <p className="rivr-body mb-8 fade-up" style={{ transitionDelay: "0.25s" }}>
+                We build with both in mind. Every site we ship is optimized for
+                traditional SEO <em>and</em> Generative Engine Optimization (GEO) —
+                so you're visible wherever your customers are searching.
+              </p>
+              <Link href="/services">
+                <button className="rivr-btn-ghost fade-up" style={{ transitionDelay: "0.3s" }}>
+                  See How We Do It <ArrowRight size={14} />
+                </button>
+              </Link>
+            </div>
+
+            {/* Feature grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {[
+                { label: "Core Web Vitals", desc: "LCP, CLS, FID optimized to green — every time." },
+                { label: "Semantic HTML", desc: "Structured markup that search engines and AI models understand." },
+                { label: "Schema Markup", desc: "Rich results, knowledge panels, and AI citations built in." },
+                { label: "GEO Optimization", desc: "Content architecture designed to be cited by AI search engines." },
+                { label: "Page Speed", desc: "Sub-2s load times on mobile and desktop, globally." },
+                { label: "Technical SEO", desc: "Sitemaps, canonicals, crawl budgets — all handled." },
+              ].map((feat, i) => (
+                <div
+                  key={i}
+                  className="fade-up"
+                  style={{
+                    transitionDelay: `${0.1 + i * 0.06}s`,
+                    padding: "1.25rem",
+                    background: "rgba(255,255,255,0.85)",
+                    border: "1px solid rgba(79,70,229,0.15)",
+                    borderRadius: "6px",
+                    backdropFilter: "blur(8px)",
+                  }}
+                >
+                  <div
+                    className="mb-2"
+                    style={{
+                      fontFamily: "'Barlow Condensed', sans-serif",
+                      fontWeight: 700,
+                      fontSize: "0.85rem",
+                      letterSpacing: "0.04em",
+                      textTransform: "uppercase",
+                      color: "#4F46E5",
+                    }}
+                  >
+                    {feat.label}
+                  </div>
+                  <p style={{ fontSize: "0.82rem", color: "#4B5563", lineHeight: 1.5 }}>{feat.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* ─── SERVICES PREVIEW ─── */}
       <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#FFFFFF" }}>
-        <div className="container">
+        {/* Subtle bottom-left 3D accent */}
+        <div className="absolute bottom-0 left-0 w-56 h-56 pointer-events-none" style={{ opacity: 0.25 }}>
+          <Canvas camera={{ position: [0, 0, 3], fov: 50 }} gl={{ antialias: true, alpha: true }}>
+            <FloatingRing color="#818CF8" />
+          </Canvas>
+        </div>
+
+        <div className="container relative z-10">
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-20">
-            {/* Left: heading */}
             <div className="lg:w-5/12 lg:sticky lg:top-28 self-start">
               <div className="rivr-label mb-4 fade-up">What We Do</div>
               <h2 className="rivr-heading mb-4 fade-up" style={{ transitionDelay: "0.1s" }}>
@@ -196,41 +503,42 @@ export default function Home() {
               </Link>
             </div>
 
-            {/* Right: service list */}
             <div className="lg:w-7/12 space-y-0">
-              {services.map((service, i) => (
-                <div
-                  key={i}
-                  className="group fade-up"
-                  style={{
-                    transitionDelay: `${i * 0.08}s`,
-                    borderTop: "1px solid rgba(0,0,0,0.08)",
-                    padding: "1.5rem 0",
-                  }}
-                >
-                  <div className="flex items-start gap-5">
-                    <span className="rivr-label pt-1 flex-shrink-0" style={{ color: "rgba(79,70,229,0.4)" }}>
-                      {service.num}
-                    </span>
-                    <div className="flex-1">
-                      <div className="flex items-center justify-between mb-2">
-                        <h3
-                          className="font-semibold transition-colors duration-300 group-hover:text-[#4F46E5]"
-                          style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600, fontSize: "1.1rem", letterSpacing: "0.02em", textTransform: "uppercase", color: "#111118" }}
-                        >
-                          {service.title}
-                        </h3>
-                        <ArrowRight
-                          size={15}
-                          className="transition-all duration-300 group-hover:translate-x-1"
-                          style={{ color: "#9CA3AF" }}
-                        />
+              {services.map((service, i) => {
+                const Icon = service.icon;
+                return (
+                  <div
+                    key={i}
+                    className="group fade-up"
+                    style={{
+                      transitionDelay: `${i * 0.08}s`,
+                      borderTop: "1px solid rgba(0,0,0,0.08)",
+                      padding: "1.5rem 0",
+                    }}
+                  >
+                    <div className="flex items-start gap-5">
+                      <div
+                        className="w-9 h-9 rounded flex items-center justify-center flex-shrink-0 mt-0.5 transition-colors duration-300 group-hover:bg-[rgba(79,70,229,0.12)]"
+                        style={{ background: "rgba(79,70,229,0.06)" }}
+                      >
+                        <Icon size={16} style={{ color: "#4F46E5" }} />
                       </div>
-                      <p className="rivr-body" style={{ fontSize: "0.9rem" }}>{service.desc}</p>
+                      <div className="flex-1">
+                        <div className="flex items-center justify-between mb-2">
+                          <h3
+                            className="font-semibold transition-colors duration-300 group-hover:text-[#4F46E5]"
+                            style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600, fontSize: "1.05rem", letterSpacing: "0.02em", textTransform: "uppercase", color: "#111118" }}
+                          >
+                            {service.title}
+                          </h3>
+                          <ArrowRight size={15} className="transition-all duration-300 group-hover:translate-x-1" style={{ color: "#9CA3AF" }} />
+                        </div>
+                        <p className="rivr-body" style={{ fontSize: "0.9rem" }}>{service.desc}</p>
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
               <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)" }} />
             </div>
           </div>
@@ -247,44 +555,31 @@ export default function Home() {
         </div>
         <div
           className="flex gap-12 items-center"
-          style={{
-            animation: "marquee 30s linear infinite",
-            whiteSpace: "nowrap",
-            width: "max-content",
-          }}
+          style={{ animation: "marquee 30s linear infinite", whiteSpace: "nowrap", width: "max-content" }}
         >
-          {[...clients, ...clients].map((client, i) => (
+          {[...clients, ...clients, ...clients].map((client, i) => (
             <span
               key={i}
-              style={{
-                fontFamily: "'Barlow Condensed', sans-serif",
-                fontWeight: 600,
-                fontSize: "0.9rem",
-                letterSpacing: "0.08em",
-                color: "#9CA3AF",
-                textTransform: "uppercase",
-              }}
+              style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600, fontSize: "0.9rem", letterSpacing: "0.08em", color: "#9CA3AF", textTransform: "uppercase" }}
             >
               {client}
             </span>
           ))}
         </div>
         <style>{`
-          @keyframes marquee {
-            from { transform: translateX(0); }
-            to { transform: translateX(-50%); }
-          }
+          @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-33.333%); } }
         `}</style>
       </section>
 
-      {/* ─── WORK PREVIEW ─── */}
+      {/* ─── WORK PREVIEW (with real prototype images) ─── */}
       <section className="py-20 md:py-28" style={{ background: "#FFFFFF" }}>
         <div className="container">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
             <div>
               <div className="rivr-label mb-3 fade-up">Selected Work</div>
               <h2 className="rivr-heading fade-up" style={{ transitionDelay: "0.1s" }}>
-                Work that<br />speaks first.
+                Work that<br />
+                <span className="rivr-accent">speaks first.</span>
               </h2>
             </div>
             <Link href="/our-work">
@@ -294,127 +589,185 @@ export default function Home() {
             </Link>
           </div>
 
-          {/* Work grid */}
+          {/* Work grid with real images */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
-            {[
-              { title: "Meridian Capital", cat: "Web Design / Development", year: "2024", metric: "+340% qualified leads", bg: "#1a1a2e" },
-              { title: "Nexus Labs", cat: "Motion & 3D / Development", year: "2023", metric: "4.8★ client rating", bg: "#0d1117" },
-              { title: "Forge Studio", cat: "Branding / Web Design", year: "2023", metric: "Full brand system", bg: "#1c1c1c" },
-              { title: "Solaris Health", cat: "Development / Web Design", year: "2024", metric: "2.1s load time", bg: "#0a1628" },
-            ].map((project, i) => (
-              <div
-                key={i}
-                className="group relative overflow-hidden fade-up"
-                style={{
-                  transitionDelay: `${i * 0.08}s`,
-                  borderRadius: "4px",
-                  border: "1px solid rgba(0,0,0,0.08)",
-                  cursor: "pointer",
-                }}
-              >
+            {workItems.map((project, i) => (
+              <Link key={i} href="/our-work">
                 <div
-                  className="relative overflow-hidden"
+                  className="group relative overflow-hidden fade-up"
                   style={{
-                    height: i === 0 || i === 3 ? "280px" : "220px",
-                    background: project.bg,
+                    transitionDelay: `${i * 0.08}s`,
+                    borderRadius: "6px",
+                    border: "1px solid rgba(0,0,0,0.08)",
+                    cursor: "pointer",
+                    transition: "border-color 0.3s, box-shadow 0.3s",
+                  }}
+                  onMouseEnter={e => {
+                    setHoveredWork(i);
+                    (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(79,70,229,0.35)";
+                    (e.currentTarget as HTMLDivElement).style.boxShadow = "0 12px 40px rgba(79,70,229,0.1)";
+                  }}
+                  onMouseLeave={e => {
+                    setHoveredWork(null);
+                    (e.currentTarget as HTMLDivElement).style.borderColor = "rgba(0,0,0,0.08)";
+                    (e.currentTarget as HTMLDivElement).style.boxShadow = "none";
                   }}
                 >
+                  {/* Browser mockup bar */}
                   <div
-                    className="absolute inset-0 flex items-center justify-center"
-                    style={{ opacity: 0.15 }}
+                    className="flex items-center gap-1.5 px-3 py-2"
+                    style={{ background: "#F3F4F6", borderBottom: "1px solid rgba(0,0,0,0.07)" }}
                   >
-                    <div style={{
-                      width: "60%", height: "60%",
-                      border: "1px solid rgba(79,70,229,0.4)",
-                      borderRadius: "2px",
-                      background: "linear-gradient(135deg, rgba(79,70,229,0.1), transparent)",
-                    }} />
-                  </div>
-                  <div
-                    className="absolute inset-0 flex items-end p-5"
-                    style={{ background: "linear-gradient(to top, rgba(0,0,0,0.6) 0%, transparent 60%)" }}
-                  >
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#FF5F57" }} />
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#FEBC2E" }} />
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ background: "#28C840" }} />
                     <span
-                      style={{
-                        fontFamily: "'Space Mono', monospace",
-                        fontSize: "0.7rem",
-                        color: "#818CF8",
-                        letterSpacing: "0.1em",
-                      }}
+                      className="ml-2 flex-1 text-center"
+                      style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.6rem", color: "#9CA3AF", letterSpacing: "0.04em" }}
                     >
-                      {project.metric}
+                      {project.url}
                     </span>
                   </div>
+
+                  {/* Screenshot */}
                   <div
-                    className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                    style={{ background: "rgba(79,70,229,0.08)" }}
-                  />
-                </div>
-                <div className="p-5" style={{ background: "#FFFFFF" }}>
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <div className="rivr-label mb-1" style={{ color: "#9CA3AF", fontSize: "0.6rem" }}>
-                        {project.cat} · {project.year}
-                      </div>
-                      <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600, fontSize: "1.05rem", letterSpacing: "0.02em", textTransform: "uppercase", color: "#111118" }}>
-                        {project.title}
-                      </h3>
+                    className="relative overflow-hidden"
+                    style={{ height: i === 0 || i === 3 ? "260px" : "200px" }}
+                  >
+                    <img
+                      src={project.img}
+                      alt={project.title}
+                      style={{
+                        width: "100%",
+                        height: "100%",
+                        objectFit: "cover",
+                        objectPosition: "top",
+                        transition: "transform 0.6s cubic-bezier(0.25,0.46,0.45,0.94)",
+                        transform: hoveredWork === i ? "scale(1.04)" : "scale(1)",
+                      }}
+                      loading="lazy"
+                    />
+                    {/* Metric badge */}
+                    <div
+                      className="absolute bottom-3 left-3"
+                      style={{
+                        background: "rgba(0,0,0,0.75)",
+                        backdropFilter: "blur(8px)",
+                        borderRadius: "4px",
+                        padding: "4px 10px",
+                      }}
+                    >
+                      <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.65rem", color: "#818CF8", letterSpacing: "0.06em" }}>
+                        {project.metric}
+                      </span>
                     </div>
-                    <ArrowRight
-                      size={15}
-                      className="transition-all duration-300 group-hover:translate-x-1"
-                      style={{ color: "#4F46E5" }}
+                    {/* Hover overlay */}
+                    <div
+                      className="absolute inset-0 transition-opacity duration-400"
+                      style={{
+                        background: "rgba(79,70,229,0.06)",
+                        opacity: hoveredWork === i ? 1 : 0,
+                      }}
                     />
                   </div>
+
+                  {/* Card footer */}
+                  <div className="p-4" style={{ background: "#FFFFFF" }}>
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="rivr-label mb-1" style={{ color: "#9CA3AF", fontSize: "0.6rem" }}>
+                          {project.cat} · {project.year}
+                        </div>
+                        <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 600, fontSize: "1rem", letterSpacing: "0.02em", textTransform: "uppercase", color: "#111118" }}>
+                          {project.title}
+                        </h3>
+                      </div>
+                      <ArrowRight size={15} className="transition-all duration-300 group-hover:translate-x-1" style={{ color: "#4F46E5" }} />
+                    </div>
+                  </div>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── CTA BANNER (indigo on white, with 3D) ─── */}
+      {/* ─── PROCESS STRIP ─── */}
+      <section className="py-16 md:py-20" style={{ background: "#F8F9FA", borderTop: "1px solid rgba(0,0,0,0.06)" }}>
+        <div className="container">
+          <div className="text-center mb-12">
+            <div className="rivr-label mb-3 fade-up" style={{ color: "#4F46E5" }}>How We Work</div>
+            <h2 className="rivr-heading fade-up" style={{ transitionDelay: "0.1s" }}>
+              A process built for<br />
+              <span className="rivr-accent">zero surprises.</span>
+            </h2>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
+            {[
+              { num: "01", label: "Discovery", desc: "We learn your business, goals, and audience." },
+              { num: "02", label: "Strategy", desc: "Architecture, content, and technical planning." },
+              { num: "03", label: "Design", desc: "High-fidelity design with real content from day one." },
+              { num: "04", label: "Build", desc: "Precision engineering. No shortcuts." },
+              { num: "05", label: "Launch", desc: "Deployed with confidence. 30-day support included." },
+            ].map((step, i) => (
+              <div
+                key={i}
+                className="fade-up"
+                style={{ transitionDelay: `${i * 0.07}s`, textAlign: "center", padding: "1.5rem 1rem" }}
+              >
+                <div
+                  className="mx-auto w-10 h-10 rounded-full flex items-center justify-center mb-3"
+                  style={{ background: "rgba(79,70,229,0.1)", border: "1px solid rgba(79,70,229,0.2)" }}
+                >
+                  <span style={{ fontFamily: "'Space Mono', monospace", fontSize: "0.65rem", color: "#4F46E5", fontWeight: 700 }}>
+                    {step.num}
+                  </span>
+                </div>
+                <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: "0.9rem", letterSpacing: "0.04em", textTransform: "uppercase", color: "#111118", marginBottom: "0.4rem" }}>
+                  {step.label}
+                </div>
+                <p style={{ fontSize: "0.78rem", color: "#6B7280", lineHeight: 1.5 }}>{step.desc}</p>
+              </div>
+            ))}
+          </div>
+          <div className="text-center mt-10 fade-up">
+            <Link href="/process">
+              <button className="rivr-btn-ghost">See Full Process <ArrowRight size={14} /></button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* ─── CTA BANNER ─── */}
       <section className="relative overflow-hidden py-20 md:py-28" style={{ background: "#F5F4FF" }}>
-        {/* Subtle 3D background */}
         <div className="absolute inset-0 z-0">
           <Canvas camera={{ position: [0, 0, 3], fov: 50 }} gl={{ antialias: true, alpha: true }}>
-            <WireframeGrid color="#4F46E5" opacity={0.08} />
-            <ParticleField count={300} size={0.007} color="#4F46E5" />
+            <WireframeGrid color="#4F46E5" opacity={0.07} />
+            <ParticleField count={350} size={0.007} color="#4F46E5" />
+            <FloatingOrb radius={0.7} position={[2.5, 0.5, -1]} speed={0.35} amplitude={0.12} color="#818CF8" />
+            <FloatingOrb radius={0.4} position={[-2.2, -0.6, -0.5]} speed={0.55} amplitude={0.14} color="#4F46E5" />
           </Canvas>
         </div>
-        <div className="absolute inset-0 z-1 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(245,244,255,0.3) 0%, rgba(245,244,255,0.95) 100%)" }}
+        <div
+          className="absolute inset-0 z-1 pointer-events-none"
+          style={{ background: "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(245,244,255,0.2) 0%, rgba(245,244,255,0.94) 100%)" }}
         />
 
         <div className="container relative z-10 text-center">
           <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>Ready to Begin</div>
-          <h2
-            className="rivr-heading mb-5 fade-up mx-auto"
-            style={{
-              transitionDelay: "0.1s",
-              color: "#111118",
-              maxWidth: "600px",
-            }}
-          >
+          <h2 className="rivr-heading mb-5 fade-up mx-auto" style={{ transitionDelay: "0.1s", color: "#111118", maxWidth: "600px" }}>
             Your next project<br />starts with a conversation.
           </h2>
-          <p
-            className="rivr-body mb-8 fade-up mx-auto"
-            style={{ transitionDelay: "0.2s", maxWidth: "440px" }}
-          >
+          <p className="rivr-body mb-8 fade-up mx-auto" style={{ transitionDelay: "0.2s", maxWidth: "440px" }}>
             No pitch decks. No pressure. Just an honest conversation about what
             you're building and how we can help.
           </p>
           <div className="flex flex-wrap justify-center items-center gap-3 fade-up" style={{ transitionDelay: "0.3s" }}>
             <Link href="/contact">
-              <button className="rivr-btn-primary">
-                Start a Project <ArrowRight size={14} />
-              </button>
+              <button className="rivr-btn-primary">Start a Project <ArrowRight size={14} /></button>
             </Link>
             <Link href="/pricing">
-              <button className="rivr-btn-ghost">
-                View Pricing
-              </button>
+              <button className="rivr-btn-ghost">View Pricing</button>
             </Link>
           </div>
         </div>

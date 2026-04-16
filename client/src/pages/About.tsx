@@ -8,6 +8,7 @@ import { Canvas } from "@react-three/fiber";
 import { Link } from "wouter";
 import FloatingOrb from "@/components/three/FloatingOrb";
 import ParticleField from "@/components/three/ParticleField";
+import FluidMesh from "@/components/three/FluidMesh";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
 import { ArrowRight } from "lucide-react";
 
@@ -143,11 +144,11 @@ export default function About() {
                   className="w-11 h-11 rounded-full mb-5 flex items-center justify-center"
                   style={{ background: "rgba(79,70,229,0.08)", border: "1px solid rgba(79,70,229,0.18)" }}
                 >
-                  <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "#4F46E5" }}>
-                    {member.name.split(" ").map(n => n[0]).join("")}
-                  </span>
+                  <span style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "#4F46E5" }}>
+                  {member.name.split(" ").map((n: string) => n[0]).join("")}
+                </span>
                 </div>
-                <h3 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "0.95rem", color: "#111118", marginBottom: "0.25rem" }}>
+                <h3 style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: "0.95rem", color: "#111118", marginBottom: "0.25rem" }}>
                   {member.name}
                 </h3>
                 <div className="rivr-label mb-3" style={{ color: "#4F46E5", fontSize: "0.58rem" }}>{member.role}</div>
@@ -158,9 +159,16 @@ export default function About() {
         </div>
       </section>
 
-      {/* ─── CTA (light indigo tint) ─── */}
-      <section className="py-20 md:py-24 text-center" style={{ background: "#F5F4FF" }}>
-        <div className="container">
+      {/* ─── CTA (light indigo tint, with FluidMesh 3D) ─── */}
+      <section className="relative py-20 md:py-24 text-center overflow-hidden" style={{ background: "#F5F4FF" }}>
+        <div className="absolute inset-0 z-0">
+          <Canvas camera={{ position: [0, 0, 3.5], fov: 55 }} gl={{ antialias: true, alpha: true }}>
+            <FluidMesh width={6} height={4} segments={40} amplitude={0.18} speed={0.6} color="#4F46E5" wireframe />
+            <ParticleField count={300} size={0.006} color="#818CF8" />
+          </Canvas>
+        </div>
+        <div className="absolute inset-0 z-1 pointer-events-none" style={{ background: "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(245,244,255,0.25) 0%, rgba(245,244,255,0.92) 100%)" }} />
+        <div className="container relative z-10">
           <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>Work With Us</div>
           <h2 className="rivr-heading mb-5 fade-up mx-auto" style={{ transitionDelay: "0.1s", color: "#111118", maxWidth: "480px" }}>
             Ready to build something worth showing?
