@@ -17,19 +17,17 @@ const FORMSPREE_URL = "https://formspree.io/f/mpqovyvp";
 
 const projectTypes = [
   "Web Design",
-  "Development",
   "Branding",
-  "Motion & 3D",
   "Full Project",
   "Retainer",
   "Not Sure Yet",
 ];
 
 const budgets = [
-  "Under $3,000",
-  "$3,000 – $8,000",
-  "$8,000 – $20,000",
-  "$20,000+",
+  "Under $500",
+  "$500-$1,000",
+  "$1,000 – $2,000",
+  "$2,000+",
   "Let's Discuss",
 ];
 
@@ -135,16 +133,14 @@ export default function Contact() {
             className="rivr-display mb-6 fade-up"
             style={{ color: "#111118", transitionDelay: "0.1s", maxWidth: "680px" }}
           >
-            Let's build<br />
-            <span style={{ color: "#4F46E5" }}>something</span><br />
-            together.
+            Let's build.
           </h1>
           <p
             className="rivr-body max-w-xl fade-up"
             style={{ transitionDelay: "0.2s" }}
           >
             Tell us about your project. We'll respond within one business day with
-            our initial thoughts and next steps.
+            our recommendations and next steps.
           </p>
         </div>
       </section>
@@ -159,8 +155,7 @@ export default function Contact() {
                 <div className="fade-up">
                   <div className="rivr-label mb-4" style={{ fontSize: "0.6rem" }}>Get In Touch</div>
                   <p className="rivr-body">
-                    We're selective about the projects we take on, which means every client
-                    gets our full attention. If you're serious about building something exceptional,
+                    Every client gets our full attention. If you're serious about building something exceptional,
                     we want to hear from you.
                   </p>
                 </div>
@@ -176,12 +171,12 @@ export default function Contact() {
                     {
                       icon: <Mail size={14} style={{ color: "#4F46E5" }} />,
                       label: "Email",
-                      value: "hello@rivrsystems.com",
+                      value: "jonas@rivrsystems.com",
                     },
                     {
                       icon: <MapPin size={14} style={{ color: "#4F46E5" }} />,
                       label: "Location",
-                      value: "Remote-first. Worldwide.",
+                      value: "Based in Jacksonville. Serving businesses Worldwide.",
                     },
                     {
                       icon: <Clock size={14} style={{ color: "#4F46E5" }} />,
@@ -376,6 +371,7 @@ export default function Contact() {
                   </div>
 
                   {/* Message */}
+                  {/* TODO: Add an AI text enhancer bot that will enhance users text to be more clear and descriptive. */}
                   <div>
                     <label style={labelStyle}>Tell Us About Your Project *</label>
                     <textarea
