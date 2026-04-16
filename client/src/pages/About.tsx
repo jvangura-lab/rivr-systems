@@ -15,14 +15,14 @@ import { ArrowRight } from "lucide-react";
 
 const values = [
   { num: "01", title: "Precision Over Volume", desc: "We take on fewer projects so we can give each one the attention it deserves. Every detail matters." },
-  { num: "02", title: "Performance is Non-Negotiable", desc: "Beautiful and fast. We don't accept trade-offs between aesthetics and speed." },
+  { num: "02", title: "Performance is Non-Negotiable", desc: "We don't accept trade-offs, we stay in contact and ensure your site's performance is met." },
   { num: "03", title: "Radical Transparency", desc: "No surprises. You'll always know where your project stands, what it costs, and why." },
   { num: "04", title: "Craft as Identity", desc: "We're not a factory. We're a studio. The difference shows in every pixel." },
 ];
 
 const team = [
-  { name: "Alex Rivera", role: "Founder & Creative Director", bio: "10 years building digital experiences for brands that refuse to be ordinary." },
-  { name: "Jordan Kim", role: "Lead Developer", bio: "Obsessed with performance. If it loads slow, it doesn't ship." },
+  { name: "Jonas Vangura", role: "Founder & Creative Director", bio: "5 years building digital experiences for brands that want to be on top." },
+  { name: "Thor Gyulai", role: "Lead Developer", bio: "Obsessed with performance. If it loads slow, it doesn't ship." },
   { name: "Sam Chen", role: "Motion & 3D Designer", bio: "Turns static interfaces into living, breathing experiences." },
   { name: "Taylor Moore", role: "Brand Strategist", bio: "Helps brands find their voice and translate it into visual systems that endure." },
 ];
@@ -49,7 +49,7 @@ export default function About() {
           <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>About RIVR Systems</div>
           <h1 className="rivr-display fade-up" style={{ color: "#111118", transitionDelay: "0.1s", maxWidth: "680px" }}>
             We build the internet's<br />
-            <span style={{ color: "#4F46E5" }}>most deliberate</span><br />
+            <span style={{ color: "#4F46E5" }}>most effective</span><br />
             experiences.
           </h1>
         </div>
@@ -58,44 +58,18 @@ export default function About() {
       {/* ─── MISSION (white) ─── */}
       <section className="py-20 md:py-28" style={{ background: "#FFFFFF" }}>
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <div className="max-w-2xl">
             <div>
               <div className="rivr-label mb-4 fade-up">Our Mission</div>
               <h2 className="rivr-heading mb-5 fade-up" style={{ transitionDelay: "0.1s" }}>
                 Websites that work<br />as hard as you do.
               </h2>
               <p className="rivr-body mb-4 fade-up" style={{ transitionDelay: "0.2s" }}>
-                RIVR Systems was founded on a single belief: that a great website isn't a luxury —
-                it's the most powerful business tool you own. We exist to build those tools.
+                RIVR Systems was founded on a single belief: that a great website isn't just a convenience, it's the most powerful business asset. We exist to build these assets into money generating machines.
               </p>
               <p className="rivr-body fade-up" style={{ transitionDelay: "0.3s" }}>
-                We're a small, focused studio. We don't take on every project. We take on the right ones —
-                and we see them through with the kind of care that only comes from a team that genuinely
-                cares about outcomes, not just deliverables.
+                We're a small, focused studio. We take on every project with the kind of care that only comes from a team that genuinely cares about outcomes, not just deliverables.
               </p>
-            </div>
-
-            {/* Stats grid */}
-            <div className="grid grid-cols-2 gap-4">
-              {[
-                { val: "2021", label: "Founded" },
-                { val: "120+", label: "Projects Delivered" },
-                { val: "98%", label: "Client Retention" },
-                { val: "12", label: "Industries Served" },
-              ].map((stat, i) => (
-                <div
-                  key={i}
-                  className="fade-up p-6 border"
-                  style={{
-                    transitionDelay: `${i * 0.08}s`,
-                    borderColor: "rgba(0,0,0,0.08)",
-                    borderRadius: "4px",
-                  }}
-                >
-                  <div className="rivr-counter mb-1">{stat.val}</div>
-                  <div className="rivr-label" style={{ color: "#9CA3AF", fontSize: "0.6rem" }}>{stat.label}</div>
-                </div>
-              ))}
             </div>
           </div>
         </div>
@@ -173,7 +147,7 @@ export default function About() {
         <div className="container relative z-10">
           <div className="rivr-label mb-4 fade-up" style={{ color: "#4F46E5" }}>Work With Us</div>
           <h2 className="rivr-heading mb-5 fade-up mx-auto" style={{ transitionDelay: "0.1s", color: "#111118", maxWidth: "480px" }}>
-            Ready to build something worth showing?
+            Ready to revolutionize your business' sucess?
           </h2>
           <div className="flex flex-wrap justify-center gap-3 fade-up" style={{ transitionDelay: "0.2s" }}>
             <Link href="/contact">
