@@ -23,8 +23,6 @@ const values = [
 const team = [
   { name: "Jonas Vangura", role: "Founder & Creative Director", bio: "5 years building digital experiences for brands that want to be on top." },
   { name: "Thor Gyulai", role: "Lead Developer", bio: "Obsessed with performance. If it loads slow, it doesn't ship." },
-  { name: "Sam Chen", role: "Motion & 3D Designer", bio: "Turns static interfaces into living, breathing experiences." },
-  { name: "Taylor Moore", role: "Brand Strategist", bio: "Helps brands find their voice and translate it into visual systems that endure." },
 ];
 
 export default function About() {
