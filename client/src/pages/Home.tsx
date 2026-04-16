@@ -1,9 +1,7 @@
 /*
- * RIVR Systems — Home Page v4
+ * RIVR Systems — Home Page v5
  * Design: "Signal" Light — White bg, Barlow Condensed display, Electric Indigo accent
- * Hero: WHITE background with 3D objects (indigo wireframe sphere + particles)
- * NEW: Real prototype images, SEO/GEO section, pain points, richer content, more 3D/motion
- * Mobile-first: base styles for 375px, scale up
+ * Mobile-first: all 3D objects centered/scaled for mobile, enhanced for desktop
  */
 
 import { useEffect, useRef, useState, useCallback } from "react";
@@ -16,11 +14,12 @@ import FloatingOrb from "@/components/three/FloatingOrb";
 import FluidMesh from "@/components/three/FluidMesh";
 import RivrLogo3D from "@/components/three/RivrLogo3D";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
+import { useIsMobile } from "@/hooks/useMobile";
 import { ArrowRight, ChevronDown, TrendingUp, Search, Globe, Zap, Shield, Eye, Code2, Layers } from "lucide-react";
 
 const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663380625231/TBJwZVmhumQGWNn9Rqz7yD";
 
-// Work preview items — matched to Prototypes page
+// Work preview items — matched to Our Work page
 const workItems = [
   {
     title: "The Meridian Hotel",
@@ -86,7 +85,7 @@ const painPoints = [
     solution: "We build with SEO and GEO baked in — structured data, Core Web Vitals, and AI-optimized content architecture that gets you found.",
   },
   {
-    icon: Globe,
+    icon: Eye,
     problem: "Your site looks outdated next to competitors",
     solution: "We benchmark against the best in your industry and design to exceed it — not match it. Your site becomes the new standard.",
   },
@@ -102,100 +101,78 @@ const painPoints = [
   },
 ];
 
-const clients = [
-  "Meridian Capital", "Apex Ventures", "Solaris Health", "Forge Studio",
-  "Nexus Labs", "Crest Financial", "Orbit Media", "Pinnacle Group",
-];
+const clients = ["Meridian Capital", "Apex Ventures", "Solaris Health", "Forge Studio", "Nexus Labs", "Crest Financial", "Orbit Media", "Pinnacle Group"];
 
-// Animated counter hook
-function useCountUp(target: number, duration = 1800, start = false) {
-  const [count, setCount] = useState(0);
-  useEffect(() => {
-    if (!start) return;
-    let startTime: number | null = null;
-    const isFloat = target % 1 !== 0;
-    const step = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      setCount(isFloat ? parseFloat((eased * target).toFixed(1)) : Math.floor(eased * target));
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }, [start, target, duration]);
-  return count;
-}
-
-// Animated stat item
+/* ── Animated counter ── */
 function AnimatedStat({ value, suffix, label, delay }: { value: number; suffix: string; label: string; delay: number }) {
-  const [started, setStarted] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const count = useCountUp(value, 1600, started);
+  const [displayed, setDisplayed] = useState(0);
+  const started = useRef(false);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) setStarted(true); },
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started.current) {
+          started.current = true;
+          const duration = 1600;
+          const start = performance.now();
+          const isFloat = !Number.isInteger(value);
+          const tick = (now: number) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setDisplayed(isFloat ? parseFloat((eased * value).toFixed(1)) : Math.round(eased * value));
+            if (progress < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
       { threshold: 0.5 }
     );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [value]);
 
   return (
     <div ref={ref} className="text-center fade-up" style={{ transitionDelay: `${delay}s` }}>
-      <div className="rivr-counter mb-1" style={{ color: "#111118" }}>
-        {count}{suffix}
+      <div style={{ fontFamily: "'Barlow Condensed', sans-serif", fontWeight: 700, fontSize: "clamp(1.5rem, 3vw, 2.25rem)", color: "#4F46E5" }}>
+        {displayed}{suffix}
       </div>
-      <div className="rivr-label" style={{ fontSize: "0.62rem", color: "#9CA3AF" }}>{label}</div>
+      <div className="rivr-label mt-1" style={{ color: "#6B7280", fontSize: "0.65rem" }}>{label}</div>
     </div>
   );
 }
 
-// Floating ring 3D object for section accents
-function FloatingRing({ color = "#4F46E5" }: { color?: string }) {
+/* ── Morphing Icosahedron for SEO section ── */
+function MorphingIco({ color }: { color: string }) {
   const meshRef = useRef<THREE.Mesh>(null);
-  useFrame((state) => {
-    if (!meshRef.current) return;
-    meshRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.4) * 0.3;
-    meshRef.current.rotation.y += 0.008;
-    meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.6) * 0.15;
-  });
-  return (
-    <mesh ref={meshRef}>
-      <torusGeometry args={[1.2, 0.02, 16, 80]} />
-      <meshBasicMaterial color={color} wireframe />
-    </mesh>
-  );
-}
-
-// Morphing icosahedron for SEO section
-function MorphingIco({ color = "#4F46E5" }: { color?: string }) {
-  const meshRef = useRef<THREE.Mesh>(null);
-  const posRef = useRef<THREE.BufferAttribute | null>(null);
-  const origRef = useRef<Float32Array | null>(null);
+  const originalPositions = useRef<Float32Array | null>(null);
 
   useEffect(() => {
     if (!meshRef.current) return;
-    const geo = meshRef.current.geometry as THREE.BufferGeometry;
-    const pos = geo.attributes.position as THREE.BufferAttribute;
-    posRef.current = pos;
-    origRef.current = new Float32Array(pos.array);
+    const geo = meshRef.current.geometry;
+    const pos = geo.attributes.position;
+    originalPositions.current = new Float32Array(pos.array);
   }, []);
 
   useFrame((state) => {
-    if (!meshRef.current || !posRef.current || !origRef.current) return;
+    if (!meshRef.current || !originalPositions.current) return;
     const t = state.clock.elapsedTime;
-    const arr = posRef.current.array as Float32Array;
-    for (let i = 0; i < arr.length; i += 3) {
-      const ox = origRef.current[i], oy = origRef.current[i + 1], oz = origRef.current[i + 2];
-      const noise = Math.sin(ox * 3 + t) * Math.cos(oy * 3 + t * 0.7) * 0.08;
-      arr[i] = ox + noise;
-      arr[i + 1] = oy + noise;
-      arr[i + 2] = oz + noise;
+    const geo = meshRef.current.geometry;
+    const pos = geo.attributes.position;
+    const orig = originalPositions.current;
+    for (let i = 0; i < pos.count; i++) {
+      const ox = orig[i * 3];
+      const oy = orig[i * 3 + 1];
+      const oz = orig[i * 3 + 2];
+      const noise = Math.sin(ox * 2 + t * 0.8) * Math.cos(oy * 2 + t * 0.6) * 0.12;
+      pos.setXYZ(i, ox + noise, oy + noise * 0.8, oz + noise * 0.6);
     }
-    posRef.current.needsUpdate = true;
-    meshRef.current.rotation.y += 0.006;
-    meshRef.current.rotation.x = Math.sin(t * 0.3) * 0.2;
+    pos.needsUpdate = true;
+    geo.computeVertexNormals();
+    meshRef.current.rotation.y = t * 0.15;
+    meshRef.current.rotation.x = t * 0.08;
   });
 
   return (
@@ -206,9 +183,28 @@ function MorphingIco({ color = "#4F46E5" }: { color?: string }) {
   );
 }
 
+/* ── Floating Ring for accent canvases ── */
+function FloatingRing({ color }: { color: string }) {
+  const meshRef = useRef<THREE.Mesh>(null);
+  useFrame((state) => {
+    if (!meshRef.current) return;
+    const t = state.clock.elapsedTime;
+    meshRef.current.rotation.x = t * 0.3;
+    meshRef.current.rotation.y = t * 0.2;
+    meshRef.current.position.y = Math.sin(t * 0.5) * 0.15;
+  });
+  return (
+    <mesh ref={meshRef}>
+      <torusGeometry args={[1, 0.3, 16, 48]} />
+      <meshBasicMaterial color={color} wireframe transparent opacity={0.3} />
+    </mesh>
+  );
+}
+
 export default function Home() {
   useScrollReveal();
   useRevealOnMount(400);
+  const isMobile = useIsMobile();
   const [scrollY, setScrollY] = useState(0);
   const [hoveredWork, setHoveredWork] = useState<number | null>(null);
 
@@ -226,24 +222,43 @@ export default function Home() {
         className="relative min-h-screen flex flex-col justify-center overflow-hidden"
         style={{ background: "#FFFFFF" }}
       >
-        {/* 3D Canvas */}
+        {/* 3D Canvas — responsive positioning */}
         <div
           className="absolute inset-0 z-0"
           style={{ transform: `translateY(${scrollY * 0.18}px)` }}
         >
-          <Canvas camera={{ position: [0, 0, 4], fov: 60 }} gl={{ antialias: true, alpha: true }} style={{ background: "transparent" }}>
-            <WireframeGrid color="#4F46E5" opacity={0.1} />
-            <ParticleField count={700} size={0.007} color="#4F46E5" />
-            <FloatingOrb radius={1.0} position={[2.4, 0.3, -1]} speed={0.28} amplitude={0.1} color="#4F46E5" />
-            <FloatingOrb radius={0.5} position={[-2.6, -0.8, -0.5]} speed={0.45} amplitude={0.16} color="#818CF8" />
-            <RivrLogo3D color="#4F46E5" position={[1.8, 0.2, -0.5]} scale={1.1} rotationSpeed={0.25} />
+          <Canvas
+            camera={{ position: [0, 0, isMobile ? 5 : 4], fov: isMobile ? 50 : 60 }}
+            gl={{ antialias: true, alpha: true }}
+            style={{ background: "transparent" }}
+          >
+            <WireframeGrid color="#4F46E5" opacity={0.08} />
+            <ParticleField count={isMobile ? 300 : 700} size={0.007} color="#4F46E5" />
+            {/* RIVR logo — centered on mobile, right-shifted on desktop */}
+            <RivrLogo3D
+              color="#4F46E5"
+              position={isMobile ? [0, -0.2, -0.5] : [1.6, 0, -1.2]}
+              scale={isMobile ? 0.4 : 0.65}
+              rotationSpeed={0.25}
+            />
+            {/* Orbs — centered on mobile */}
+            <FloatingOrb
+              radius={isMobile ? 0.6 : 1.0}
+              position={isMobile ? [0, 1.2, -1] : [2.4, 0.3, -1]}
+              speed={0.28}
+              amplitude={0.1}
+              color="#4F46E5"
+            />
+            {!isMobile && (
+              <FloatingOrb radius={0.5} position={[-2.6, -0.8, -0.5]} speed={0.45} amplitude={0.16} color="#818CF8" />
+            )}
           </Canvas>
         </div>
 
         {/* Edge fade */}
         <div
           className="absolute inset-0 z-1 pointer-events-none"
-          style={{ background: "radial-gradient(ellipse 90% 70% at 50% 50%, transparent 40%, rgba(255,255,255,0.5) 100%)" }}
+          style={{ background: "radial-gradient(ellipse 90% 70% at 50% 50%, transparent 40%, rgba(255,255,255,0.6) 100%)" }}
         />
 
         {/* Hero Content */}
@@ -301,12 +316,14 @@ export default function Home() {
 
       {/* ─── PAIN POINTS ─── */}
       <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#FFFFFF" }}>
-        {/* Subtle 3D accent top-right */}
-        <div className="absolute top-0 right-0 w-64 h-64 pointer-events-none" style={{ opacity: 0.35 }}>
-          <Canvas camera={{ position: [0, 0, 3], fov: 50 }} gl={{ antialias: true, alpha: true }}>
-            <FloatingOrb radius={1.2} position={[0, 0, 0]} speed={0.3} amplitude={0.1} color="#4F46E5" />
-          </Canvas>
-        </div>
+        {/* Subtle 3D accent — hidden on mobile for cleanliness */}
+        {!isMobile && (
+          <div className="absolute top-0 right-0 w-64 h-64 pointer-events-none" style={{ opacity: 0.35 }}>
+            <Canvas camera={{ position: [0, 0, 3], fov: 50 }} gl={{ antialias: true, alpha: true }}>
+              <FloatingOrb radius={1.2} position={[0, 0, 0]} speed={0.3} amplitude={0.1} color="#4F46E5" />
+            </Canvas>
+          </div>
+        )}
 
         <div className="container relative z-10">
           <div className="max-w-2xl mb-14">
@@ -358,11 +375,11 @@ export default function Home() {
                     className="mb-2"
                     style={{
                       fontFamily: "'Barlow Condensed', sans-serif",
-                      fontWeight: 700,
-                      fontSize: "0.78rem",
-                      letterSpacing: "0.04em",
+                      fontWeight: 600,
+                      fontSize: "0.7rem",
+                      letterSpacing: "0.08em",
                       textTransform: "uppercase",
-                      color: "#9CA3AF",
+                      color: "#EF4444",
                     }}
                   >
                     Problem
@@ -371,10 +388,9 @@ export default function Home() {
                     className="mb-3"
                     style={{
                       fontFamily: "'Barlow Condensed', sans-serif",
-                      fontWeight: 700,
-                      fontSize: "1rem",
+                      fontWeight: 600,
+                      fontSize: "1.05rem",
                       letterSpacing: "0.02em",
-                      textTransform: "uppercase",
                       color: "#111118",
                     }}
                   >
@@ -396,10 +412,10 @@ export default function Home() {
 
       {/* ─── SEO / GEO SECTION ─── */}
       <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#F5F4FF" }}>
-        {/* Full 3D background */}
+        {/* Full 3D background — reduced on mobile */}
         <div className="absolute inset-0 z-0">
-          <Canvas camera={{ position: [0, 0, 3.5], fov: 55 }} gl={{ antialias: true, alpha: true }}>
-            <ParticleField count={400} size={0.006} color="#4F46E5" />
+          <Canvas camera={{ position: [0, 0, isMobile ? 4.5 : 3.5], fov: 55 }} gl={{ antialias: true, alpha: true }}>
+            <ParticleField count={isMobile ? 200 : 400} size={0.006} color="#4F46E5" />
             <MorphingIco color="#4F46E5" />
           </Canvas>
         </div>
@@ -478,12 +494,14 @@ export default function Home() {
 
       {/* ─── SERVICES PREVIEW ─── */}
       <section className="relative py-20 md:py-28 overflow-hidden" style={{ background: "#FFFFFF" }}>
-        {/* Subtle bottom-left 3D accent */}
-        <div className="absolute bottom-0 left-0 w-56 h-56 pointer-events-none" style={{ opacity: 0.25 }}>
-          <Canvas camera={{ position: [0, 0, 3], fov: 50 }} gl={{ antialias: true, alpha: true }}>
-            <FloatingRing color="#818CF8" />
-          </Canvas>
-        </div>
+        {/* Subtle bottom-left 3D accent — hidden on mobile */}
+        {!isMobile && (
+          <div className="absolute bottom-0 left-0 w-56 h-56 pointer-events-none" style={{ opacity: 0.25 }}>
+            <Canvas camera={{ position: [0, 0, 3], fov: 50 }} gl={{ antialias: true, alpha: true }}>
+              <FloatingRing color="#818CF8" />
+            </Canvas>
+          </div>
+        )}
 
         <div className="container relative z-10">
           <div className="flex flex-col lg:flex-row gap-12 lg:gap-20">
@@ -633,7 +651,7 @@ export default function Home() {
                   {/* Screenshot */}
                   <div
                     className="relative overflow-hidden"
-                    style={{ height: i === 0 || i === 3 ? "260px" : "200px" }}
+                    style={{ height: isMobile ? "180px" : (i === 0 || i === 3 ? "260px" : "200px") }}
                   >
                     <img
                       src={project.img}
@@ -742,11 +760,22 @@ export default function Home() {
       {/* ─── CTA BANNER ─── */}
       <section className="relative overflow-hidden py-20 md:py-28" style={{ background: "#F5F4FF" }}>
         <div className="absolute inset-0 z-0">
-          <Canvas camera={{ position: [0, 0, 3], fov: 50 }} gl={{ antialias: true, alpha: true }}>
+          <Canvas
+            camera={{ position: [0, 0, isMobile ? 4 : 3], fov: 50 }}
+            gl={{ antialias: true, alpha: true }}
+          >
             <WireframeGrid color="#4F46E5" opacity={0.07} />
-            <ParticleField count={350} size={0.007} color="#4F46E5" />
-            <FloatingOrb radius={0.7} position={[2.5, 0.5, -1]} speed={0.35} amplitude={0.12} color="#818CF8" />
-            <FloatingOrb radius={0.4} position={[-2.2, -0.6, -0.5]} speed={0.55} amplitude={0.14} color="#4F46E5" />
+            <ParticleField count={isMobile ? 150 : 350} size={0.007} color="#4F46E5" />
+            <FloatingOrb
+              radius={isMobile ? 0.5 : 0.7}
+              position={isMobile ? [0, 0.5, -0.5] : [2.5, 0.5, -1]}
+              speed={0.35}
+              amplitude={0.12}
+              color="#818CF8"
+            />
+            {!isMobile && (
+              <FloatingOrb radius={0.4} position={[-2.2, -0.6, -0.5]} speed={0.55} amplitude={0.14} color="#4F46E5" />
+            )}
           </Canvas>
         </div>
         <div

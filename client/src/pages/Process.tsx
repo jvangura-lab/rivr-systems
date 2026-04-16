@@ -10,6 +10,7 @@ import ParticleField from "@/components/three/ParticleField";
 import FloatingOrb from "@/components/three/FloatingOrb";
 import WireframeGrid from "@/components/three/WireframeGrid";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
+import { useIsMobile } from "@/hooks/useMobile";
 import { ArrowRight } from "lucide-react";
 
 const steps = [
@@ -107,6 +108,7 @@ const faqs = [
 export default function Process() {
   useScrollReveal();
   useRevealOnMount(300);
+  const isMobile = useIsMobile();
 
   return (
     <div>
@@ -114,12 +116,12 @@ export default function Process() {
       <section className="relative min-h-[60vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 z-0">
           <Canvas
-            camera={{ position: [0, 0, 4], fov: 60 }}
+            camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }}
             gl={{ antialias: true, alpha: true }}
             style={{ background: "transparent" }}
           >
-            <WireframeGrid size={24} divisions={25} speed={0.4} color="#4F46E5" opacity={0.12} />
-            <ParticleField count={400} size={0.008} color="#4F46E5" mouseInfluence={0.1} />
+            <WireframeGrid size={24} divisions={isMobile ? 15 : 25} speed={0.4} color="#4F46E5" opacity={0.12} />
+            <ParticleField count={isMobile ? 200 : 400} size={0.008} color="#4F46E5" mouseInfluence={0.1} />
           </Canvas>
         </div>
         <div
@@ -282,18 +284,18 @@ export default function Process() {
       <section className="relative z-10 py-32 overflow-hidden" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 z-0">
           <Canvas
-            camera={{ position: [0, 0, 4], fov: 60 }}
+            camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }}
             gl={{ antialias: false, alpha: true }}
             style={{ background: "transparent" }}
           >
-            <FloatingOrb radius={1.5} position={[0, 0, -1]} speed={0.25} amplitude={0.18} />
-            <ParticleField count={500} size={0.01} mouseInfluence={0.4} />
+            <FloatingOrb radius={isMobile ? 1 : 1.5} position={[0, 0, -1]} speed={0.25} amplitude={0.18} color="#4F46E5" />
+            <ParticleField count={isMobile ? 200 : 500} size={0.01} mouseInfluence={0.4} />
           </Canvas>
         </div>
         <div
           className="absolute inset-0 z-1 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse 70% 70% at 50% 50%, transparent 0%, #030305 80%)",
+            background: "radial-gradient(ellipse 80% 80% at 50% 50%, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.95) 75%)",
           }}
         />
 

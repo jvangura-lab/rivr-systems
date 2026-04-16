@@ -9,6 +9,7 @@ import { Link } from "wouter";
 import WireframeGrid from "@/components/three/WireframeGrid";
 import ParticleField from "@/components/three/ParticleField";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
+import { useIsMobile } from "@/hooks/useMobile";
 import { Check, Minus, ArrowRight } from "lucide-react";
 
 const plans = [
@@ -116,6 +117,7 @@ function CellValue({ val }: { val: boolean | string }) {
 export default function Pricing() {
   useScrollReveal();
   useRevealOnMount(300);
+  const isMobile = useIsMobile();
 
   return (
     <div>
@@ -126,12 +128,12 @@ export default function Pricing() {
       >
         <div className="absolute inset-0 z-0">
           <Canvas
-            camera={{ position: [0, 0, 4], fov: 60 }}
+            camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }}
             gl={{ antialias: true, alpha: true }}
             style={{ background: "transparent" }}
           >
-            <WireframeGrid size={24} divisions={22} speed={0.3} color="#4F46E5" opacity={0.1} />
-            <ParticleField count={350} size={0.007} color="#4F46E5" mouseInfluence={0.08} />
+            <WireframeGrid size={24} divisions={isMobile ? 14 : 22} speed={0.3} color="#4F46E5" opacity={0.1} />
+            <ParticleField count={isMobile ? 180 : 350} size={0.007} color="#4F46E5" mouseInfluence={0.08} />
           </Canvas>
         </div>
         <div

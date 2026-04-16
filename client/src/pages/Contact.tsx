@@ -10,6 +10,7 @@ import ParticleField from "@/components/three/ParticleField";
 import FloatingOrb from "@/components/three/FloatingOrb";
 import FluidMesh from "@/components/three/FluidMesh";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
+import { useIsMobile } from "@/hooks/useMobile";
 import { ArrowRight, Mail, MapPin, Clock } from "lucide-react";
 
 const projectTypes = [
@@ -33,6 +34,7 @@ const budgets = [
 export default function Contact() {
   useScrollReveal();
   useRevealOnMount(300);
+  const isMobile = useIsMobile();
   const [formState, setFormState] = useState({
     name: "",
     email: "",
@@ -78,13 +80,13 @@ export default function Contact() {
       <section className="relative min-h-[50vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 z-0">
           <Canvas
-            camera={{ position: [0, 0, 4], fov: 60 }}
+            camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }}
             gl={{ antialias: true, alpha: true }}
             style={{ background: "transparent" }}
           >
-            <FluidMesh wireframe={true} width={10} height={7} segments={50} amplitude={0.15} color="#4F46E5" />
-            <ParticleField count={400} size={0.007} color="#4F46E5" mouseInfluence={0.15} />
-            <FloatingOrb radius={1.2} position={[3.5, 0, -2]} speed={0.3} amplitude={0.15} color="#4F46E5" />
+            <FluidMesh wireframe={true} width={isMobile ? 6 : 10} height={isMobile ? 4 : 7} segments={isMobile ? 25 : 50} amplitude={0.15} color="#4F46E5" />
+            <ParticleField count={isMobile ? 200 : 400} size={0.007} color="#4F46E5" mouseInfluence={0.15} />
+            <FloatingOrb radius={isMobile ? 0.7 : 1.2} position={isMobile ? [0, 0.5, -1] : [3.5, 0, -2]} speed={0.3} amplitude={0.15} color="#4F46E5" />
           </Canvas>
         </div>
         <div
@@ -192,8 +194,8 @@ export default function Contact() {
                     gl={{ antialias: false, alpha: true }}
                     style={{ background: "transparent" }}
                   >
-                    <FloatingOrb radius={0.8} position={[0, 0, 0]} speed={0.4} amplitude={0.2} />
-                    <ParticleField count={300} size={0.015} mouseInfluence={0.5} />
+                    <FloatingOrb radius={0.8} position={[0, 0, 0]} speed={0.4} amplitude={0.2} color="#4F46E5" />
+                    <ParticleField count={isMobile ? 150 : 300} size={0.015} mouseInfluence={0.5} />
                   </Canvas>
                   <div
                     className="absolute inset-0 flex items-center justify-center pointer-events-none"

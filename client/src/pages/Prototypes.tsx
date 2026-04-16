@@ -10,6 +10,7 @@ import { Link } from "wouter";
 import ParticleField from "@/components/three/ParticleField";
 import FloatingOrb from "@/components/three/FloatingOrb";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
+import { useIsMobile } from "@/hooks/useMobile";
 import { ArrowRight, ExternalLink } from "lucide-react";
 
 const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663380625231/TBJwZVmhumQGWNn9Rqz7yD";
@@ -102,6 +103,7 @@ const allFilters = ["All", "Web Design", "Development", "Branding", "Motion & 3D
 export default function Prototypes() {
   useScrollReveal();
   useRevealOnMount(300);
+  const isMobile = useIsMobile();
   const [activeFilter, setActiveFilter] = useState("All");
 
   const filtered = activeFilter === "All"
@@ -113,9 +115,9 @@ export default function Prototypes() {
       {/* ─── HERO (white with 3D) ─── */}
       <section className="relative min-h-[55vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 z-0">
-          <Canvas camera={{ position: [0, 0, 4], fov: 60 }} gl={{ antialias: true, alpha: true }}>
-            <ParticleField count={500} size={0.008} color="#4F46E5" />
-            <FloatingOrb radius={1.3} position={[3, 0.5, -1.5]} speed={0.3} amplitude={0.12} color="#4F46E5" />
+          <Canvas camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }} gl={{ antialias: true, alpha: true }}>
+            <ParticleField count={isMobile ? 200 : 500} size={0.008} color="#4F46E5" />
+            <FloatingOrb radius={isMobile ? 0.8 : 1.3} position={isMobile ? [0, 0.5, -1] : [3, 0.5, -1.5]} speed={0.3} amplitude={0.12} color="#4F46E5" />
           </Canvas>
         </div>
         <div

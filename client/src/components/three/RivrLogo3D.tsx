@@ -1,83 +1,90 @@
 /*
  * RIVR Systems — 3D Logo Component
- * Renders "RIVR." as a 3D wireframe text in the hero section
- * Uses @react-three/drei Text3D with a Google font JSON
- * Falls back to a custom shape-based approach if font loading fails
+ * Renders "RIVR." as a solid 3D extruded logo with professional lighting
+ * Glossy purple material with specular highlights and depth
  */
 
-import { useRef, useMemo, useEffect, useState } from "react";
+import { useRef, useMemo } from "react";
 import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
-/*
- * Strategy: Build the RIVR. logo from individual 3D letter shapes
- * using ExtrudeGeometry on custom Shape paths. This avoids font loading
- * issues and gives us full control over the geometry.
- */
+/* ── Letter shape builders ── */
 
-function createLetterR(): THREE.Shape {
-  const s = new THREE.Shape();
-  // Vertical bar
-  s.moveTo(0, 0);
-  s.lineTo(0.12, 0);
-  s.lineTo(0.12, 1);
-  s.lineTo(0, 1);
-  s.lineTo(0, 0);
-  // Top bump (simplified)
-  const bump = new THREE.Shape();
-  bump.moveTo(0.12, 0.55);
-  bump.lineTo(0.45, 0.55);
-  bump.quadraticCurveTo(0.58, 0.55, 0.58, 0.775);
-  bump.quadraticCurveTo(0.58, 1, 0.45, 1);
-  bump.lineTo(0.12, 1);
-  bump.lineTo(0.12, 0.88);
-  bump.lineTo(0.4, 0.88);
-  bump.quadraticCurveTo(0.46, 0.88, 0.46, 0.775);
-  bump.quadraticCurveTo(0.46, 0.67, 0.4, 0.67);
-  bump.lineTo(0.12, 0.67);
-  bump.lineTo(0.12, 0.55);
-  // Leg
+function createLetterR(): THREE.Shape[] {
+  // Vertical stem
+  const stem = new THREE.Shape();
+  stem.moveTo(0, 0);
+  stem.lineTo(0.14, 0);
+  stem.lineTo(0.14, 1);
+  stem.lineTo(0, 1);
+  stem.lineTo(0, 0);
+
+  // Bowl (top curve)
+  const bowl = new THREE.Shape();
+  bowl.moveTo(0.14, 0.52);
+  bowl.lineTo(0.42, 0.52);
+  bowl.quadraticCurveTo(0.6, 0.52, 0.6, 0.76);
+  bowl.quadraticCurveTo(0.6, 1, 0.42, 1);
+  bowl.lineTo(0.14, 1);
+  bowl.lineTo(0.14, 0.86);
+  bowl.lineTo(0.38, 0.86);
+  bowl.quadraticCurveTo(0.46, 0.86, 0.46, 0.76);
+  bowl.quadraticCurveTo(0.46, 0.66, 0.38, 0.66);
+  bowl.lineTo(0.14, 0.66);
+  bowl.lineTo(0.14, 0.52);
+
+  // Diagonal leg
   const leg = new THREE.Shape();
-  leg.moveTo(0.3, 0);
-  leg.lineTo(0.55, 0);
-  leg.lineTo(0.35, 0.55);
-  leg.lineTo(0.2, 0.55);
-  leg.lineTo(0.3, 0);
-  return s;
+  leg.moveTo(0.28, 0);
+  leg.lineTo(0.56, 0);
+  leg.lineTo(0.38, 0.52);
+  leg.lineTo(0.22, 0.52);
+  leg.lineTo(0.28, 0);
+
+  return [stem, bowl, leg];
 }
 
-function createLetterI(): THREE.Shape {
+function createLetterI(): THREE.Shape[] {
   const s = new THREE.Shape();
   s.moveTo(0, 0);
-  s.lineTo(0.12, 0);
-  s.lineTo(0.12, 1);
+  s.lineTo(0.14, 0);
+  s.lineTo(0.14, 1);
   s.lineTo(0, 1);
   s.lineTo(0, 0);
-  return s;
+  return [s];
 }
 
-function createLetterV(): THREE.Shape {
+function createLetterV(): THREE.Shape[] {
   const s = new THREE.Shape();
   s.moveTo(0, 1);
-  s.lineTo(0.14, 1);
-  s.lineTo(0.3, 0.12);
-  s.lineTo(0.46, 1);
-  s.lineTo(0.6, 1);
-  s.lineTo(0.36, 0);
-  s.lineTo(0.24, 0);
+  s.lineTo(0.16, 1);
+  s.lineTo(0.32, 0.14);
+  s.lineTo(0.48, 1);
+  s.lineTo(0.64, 1);
+  s.lineTo(0.39, 0);
+  s.lineTo(0.25, 0);
   s.lineTo(0, 1);
-  return s;
+  return [s];
 }
 
-function createDot(): THREE.Shape {
+function createDot(): THREE.Shape[] {
+  // Circular dot for the period
   const s = new THREE.Shape();
-  s.moveTo(0, 0);
-  s.lineTo(0.12, 0);
-  s.lineTo(0.12, 0.14);
-  s.lineTo(0, 0.14);
-  s.lineTo(0, 0);
-  return s;
+  const r = 0.07;
+  const cx = 0.07;
+  const cy = 0.07;
+  const segs = 16;
+  for (let i = 0; i <= segs; i++) {
+    const angle = (i / segs) * Math.PI * 2;
+    const x = cx + Math.cos(angle) * r;
+    const y = cy + Math.sin(angle) * r;
+    if (i === 0) s.moveTo(x, y);
+    else s.lineTo(x, y);
+  }
+  return [s];
 }
+
+/* ── Props ── */
 
 interface RivrLogo3DProps {
   color?: string;
@@ -85,6 +92,8 @@ interface RivrLogo3DProps {
   scale?: number;
   rotationSpeed?: number;
 }
+
+/* ── Component ── */
 
 export default function RivrLogo3D({
   color = "#4F46E5",
@@ -94,77 +103,77 @@ export default function RivrLogo3D({
 }: RivrLogo3DProps) {
   const groupRef = useRef<THREE.Group>(null);
 
-  const extrudeSettings = useMemo(() => ({
-    depth: 0.15,
-    bevelEnabled: true,
-    bevelThickness: 0.02,
-    bevelSize: 0.01,
-    bevelSegments: 2,
-  }), []);
+  const extrudeSettings = useMemo(
+    () => ({
+      depth: 0.22,
+      bevelEnabled: true,
+      bevelThickness: 0.035,
+      bevelSize: 0.025,
+      bevelSegments: 4,
+      curveSegments: 12,
+    }),
+    []
+  );
 
   const letters = useMemo(() => {
-    // Build each letter shape and position
-    const rShape1 = createLetterR();
-    const iShape = createLetterI();
-    const vShape = createLetterV();
-    const rShape2 = createLetterR();
-    const dotShape = createDot();
+    const r1 = createLetterR();
+    const i = createLetterI();
+    const v = createLetterV();
+    const r2 = createLetterR();
+    const dot = createDot();
 
-    // R bump and leg as separate geometries
-    const rBump = new THREE.Shape();
-    rBump.moveTo(0.12, 0.55);
-    rBump.lineTo(0.45, 0.55);
-    rBump.quadraticCurveTo(0.58, 0.55, 0.58, 0.775);
-    rBump.quadraticCurveTo(0.58, 1, 0.45, 1);
-    rBump.lineTo(0.12, 1);
-    rBump.lineTo(0.12, 0.88);
-    rBump.lineTo(0.4, 0.88);
-    rBump.quadraticCurveTo(0.46, 0.88, 0.46, 0.775);
-    rBump.quadraticCurveTo(0.46, 0.67, 0.4, 0.67);
-    rBump.lineTo(0.12, 0.67);
-    rBump.lineTo(0.12, 0.55);
+    type LetterPart = { shape: THREE.Shape; x: number };
+    const parts: LetterPart[] = [];
 
-    const rLeg = new THREE.Shape();
-    rLeg.moveTo(0.3, 0);
-    rLeg.lineTo(0.55, 0);
-    rLeg.lineTo(0.35, 0.55);
-    rLeg.lineTo(0.2, 0.55);
-    rLeg.lineTo(0.3, 0);
+    // R1
+    r1.forEach((s) => parts.push({ shape: s, x: 0 }));
+    // I
+    i.forEach((s) => parts.push({ shape: s, x: 0.72 }));
+    // V
+    v.forEach((s) => parts.push({ shape: s, x: 0.98 }));
+    // R2
+    r2.forEach((s) => parts.push({ shape: s, x: 1.72 }));
+    // Dot
+    dot.forEach((s) => parts.push({ shape: s, x: 2.42 }));
 
-    return [
-      // First R (3 parts)
-      { shape: rShape1, x: 0 },
-      { shape: rBump, x: 0 },
-      { shape: rLeg, x: 0 },
-      // I
-      { shape: iShape, x: 0.7 },
-      // V
-      { shape: vShape, x: 0.95 },
-      // Second R (3 parts)
-      { shape: rShape2, x: 1.65 },
-      { shape: rBump, x: 1.65 },
-      { shape: rLeg, x: 1.65 },
-      // Dot
-      { shape: dotShape, x: 2.35 },
-    ];
+    return parts;
   }, []);
+
+  // Solid material with glossy specular highlights
+  const material = useMemo(() => {
+    return new THREE.MeshPhongMaterial({
+      color: new THREE.Color(color),
+      specular: new THREE.Color("#FFFFFF"),
+      shininess: 80,
+      emissive: new THREE.Color(color).multiplyScalar(0.15),
+      flatShading: false,
+      transparent: false,
+    });
+  }, [color]);
 
   useFrame((state) => {
     if (!groupRef.current) return;
     const t = state.clock.elapsedTime;
-    groupRef.current.rotation.y = Math.sin(t * rotationSpeed) * 0.35;
-    groupRef.current.rotation.x = Math.sin(t * rotationSpeed * 0.7) * 0.08;
-    groupRef.current.position.y = Math.sin(t * 0.5) * 0.08 + position[1];
+    // Gentle rotation — professional, not frantic
+    groupRef.current.rotation.y = Math.sin(t * rotationSpeed) * 0.3;
+    groupRef.current.rotation.x = Math.sin(t * rotationSpeed * 0.6) * 0.06;
+    // Subtle float
+    groupRef.current.position.y = Math.sin(t * 0.4) * 0.06 + position[1];
   });
 
   return (
     <group ref={groupRef} position={position} scale={scale}>
-      {/* Center the logo */}
-      <group position={[-1.2, -0.5, 0]}>
+      {/* Lighting for solid material — key, fill, rim */}
+      <directionalLight position={[3, 4, 5]} intensity={1.8} color="#FFFFFF" />
+      <directionalLight position={[-2, -1, 3]} intensity={0.6} color="#C7D2FE" />
+      <directionalLight position={[0, -3, -2]} intensity={0.4} color="#818CF8" />
+      <ambientLight intensity={0.35} />
+
+      {/* Center the logo group */}
+      <group position={[-1.25, -0.5, 0]}>
         {letters.map((letter, i) => (
-          <mesh key={i} position={[letter.x, 0, 0]}>
+          <mesh key={i} position={[letter.x, 0, 0]} material={material}>
             <extrudeGeometry args={[letter.shape, extrudeSettings]} />
-            <meshBasicMaterial color={color} wireframe transparent opacity={0.7} />
           </mesh>
         ))}
       </group>
