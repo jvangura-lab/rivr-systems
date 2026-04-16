@@ -624,7 +624,7 @@ export default function Contact() {
                       letterSpacing: "0.05em",
                     }}
                   >
-                    We respond within 1 business day. No spam, ever.
+                    We respond within 1 business day.
                   </p>
                 </form>
               )}
