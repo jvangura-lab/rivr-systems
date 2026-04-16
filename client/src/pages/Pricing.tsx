@@ -72,7 +72,7 @@ const plans = [
       { text: "CMS integration", included: true },
       { text: "SEO, GEO, and analytics strategy", included: true },
       { text: "Unlimited revisions", included: true },
-      { text: "90-day revision support", included: true },
+
       { text: "Custom 3D scenes", included: true },
 
     ],
