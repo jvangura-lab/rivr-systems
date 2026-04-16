@@ -17,7 +17,7 @@ const plans = [
     name: "Launchpad",
     badge: null as string | null,
     desc: "For startups and small businesses ready to make their mark.",
-    price: "$3,500",
+    price: "$500",
     unit: "/ project",
     features: [
       { text: "Up to 5 pages", included: true },
@@ -27,7 +27,7 @@ const plans = [
       { text: "CMS integration", included: true },
       { text: "SEO foundation", included: true },
       { text: "2 rounds of revisions", included: true },
-      { text: "30-day support", included: true },
+      { text: "30-day revision support", included: true },
       { text: "Custom 3D elements", included: false },
       { text: "Performance audit", included: false },
     ],
@@ -39,7 +39,7 @@ const plans = [
     name: "Signature",
     badge: "Most Popular" as string | null,
     desc: "For growing brands that demand a premium digital presence.",
-    price: "$8,500",
+    price: "$1,500",
     unit: "/ project",
     features: [
       { text: "Up to 12 pages", included: true },
@@ -49,7 +49,7 @@ const plans = [
       { text: "CMS integration", included: true },
       { text: "SEO optimization", included: true },
       { text: "3 rounds of revisions", included: true },
-      { text: "60-day support", included: true },
+      { text: "60-day revision support", included: true },
       { text: "Custom 3D elements", included: true },
       { text: "Performance audit", included: true },
     ],
@@ -71,7 +71,7 @@ const plans = [
       { text: "CMS integration", included: true },
       { text: "SEO + analytics strategy", included: true },
       { text: "Unlimited revisions", included: true },
-      { text: "90-day support", included: true },
+      { text: "90-day revision support", included: true },
       { text: "Custom 3D scenes", included: true },
       { text: "Dedicated project manager", included: true },
     ],
@@ -90,18 +90,18 @@ const comparisonRows = [
   { feature: "Three.js / WebGL", launchpad: false, signature: "Accents", flagship: "Full scenes" },
   { feature: "Performance Audit", launchpad: false, signature: true, flagship: true },
   { feature: "Analytics Setup", launchpad: false, signature: true, flagship: true },
-  { feature: "Post-Launch Support", launchpad: "30 days", signature: "60 days", flagship: "90 days" },
+  { feature: "Post-Launch Support", launchpad: "30-day revision", signature: "60-day revision", flagship: "custom revision plan" },
   { feature: "Dedicated PM", launchpad: false, signature: false, flagship: true },
   { feature: "Retainer Option", launchpad: false, signature: true, flagship: true },
 ];
 
 const addons = [
-  { name: "Branding Package", price: "From $2,500", desc: "Logo, color system, typography, and brand guidelines." },
-  { name: "E-Commerce Integration", price: "From $2,000", desc: "Shopify or custom cart with payment processing." },
-  { name: "Monthly Retainer", price: "From $1,500/mo", desc: "Ongoing updates, new features, and priority support." },
-  { name: "Motion & 3D Upgrade", price: "From $3,000", desc: "Full WebGL scenes, particle systems, and scroll storytelling." },
-  { name: "Copywriting", price: "From $1,200", desc: "Professional copy for all pages, written by our strategist." },
-  { name: "SEO Campaign", price: "From $800/mo", desc: "Ongoing SEO strategy, content, and reporting." },
+  { name: "Branding Package", price: "From $200", desc: "Logo, color system, typography, and brand guidelines. Perfect for start-up ready to invest in success." },
+  { name: "E-Commerce Integration", price: "From $100", desc: "Shopify or custom cart with payment processing." },
+  { name: "Monthly Retainer", price: "From $150/mo", desc: "Ongoing updates, new features, and priority emergency support." },
+  { name: "Motion & 3D Upgrade", price: "From $250", desc: "Full WebGL scenes, particle systems, and scroll storytelling." },
+  { name: "Copywriting", price: "From $300", desc: "Professional copy for all pages, written by a licensed strategist." },
+  { name: "SEO Campaign", price: "From $150/mo", desc: "Ongoing SEO strategy, content, and reporting." },
 ];
 
 function CellValue({ val }: { val: boolean | string }) {
@@ -154,8 +154,7 @@ export default function Pricing() {
             className="rivr-body max-w-xl fade-up"
             style={{ transitionDelay: "0.2s" }}
           >
-            No hidden fees, no surprise invoices. Every engagement starts with a
-            clear scope and a price you can plan around.
+            Every engagement starts with a clear scope and a price you can plan around.
           </p>
         </div>
       </section>
@@ -505,7 +504,6 @@ export default function Pricing() {
             style={{ transitionDelay: "0.2s", maxWidth: "400px" }}
           >
             Tell us about your project and we'll recommend the right scope.
-            No obligation, no pressure.
           </p>
           <div className="flex flex-wrap justify-center gap-3 fade-up" style={{ transitionDelay: "0.3s" }}>
             <Link href="/contact">
