@@ -26,7 +26,7 @@ const services = [
       "Interaction Design",
       "Design Handoff",
     ],
-    accent: "#4DFFBF",
+    accent: "#4F46E5",
   },
   {
     num: "02",
@@ -41,7 +41,7 @@ const services = [
       "CMS Integration",
       "Deployment & DevOps",
     ],
-    accent: "#4DFFBF",
+    accent: "#4F46E5",
   },
   {
     num: "03",
@@ -56,7 +56,7 @@ const services = [
       "Marketing Collateral",
       "Brand Voice & Messaging",
     ],
-    accent: "#4DFFBF",
+    accent: "#4F46E5",
   },
   {
     num: "04",
@@ -71,7 +71,7 @@ const services = [
       "Video Production",
       "Interactive 3D Models",
     ],
-    accent: "#4DFFBF",
+    accent: "#4F46E5",
   },
 ];
 
@@ -88,9 +88,9 @@ export default function Services() {
   useRevealOnMount(300);
 
   return (
-    <div className="relative pt-20" style={{ background: "#030305" }}>
-      {/* ─── PAGE HERO ─── */}
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden">
+    <div>
+      {/* ─── PAGE HERO (dark) ─── */}
+      <section className="rivr-dark-section relative min-h-[60vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20">
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, 4], fov: 60 }}
@@ -103,27 +103,21 @@ export default function Services() {
         </div>
         <div
           className="absolute inset-0 z-1 pointer-events-none"
-          style={{
-            background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #030305 80%)",
-          }}
+          style={{ background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #0F0F14 80%)" }}
         />
 
         <div className="container relative z-10 py-20">
-          <div className="rivr-label mb-6 fade-up flex items-center gap-3">
-            <span className="glow-rule" style={{ width: "30px" }} />
-            Services
-          </div>
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Services</div>
           <h1
-            className="rivr-display mb-8 fade-up"
-            style={{ fontSize: "clamp(3rem, 7vw, 7rem)", lineHeight: "0.95", transitionDelay: "0.1s" }}
+            className="rivr-display mb-6 fade-up"
+            style={{ color: "#F0F2F8", transitionDelay: "0.1s", maxWidth: "680px" }}
           >
-            <span style={{ color: "#F0F2F8" }}>Full-spectrum</span>
-            <br />
-            <span className="gradient-text">digital craft.</span>
+            Full-spectrum<br />
+            <span style={{ color: "#818CF8" }}>digital craft.</span>
           </h1>
           <p
-            className="rivr-body text-lg max-w-xl fade-up"
-            style={{ transitionDelay: "0.2s" }}
+            className="rivr-body max-w-xl fade-up"
+            style={{ transitionDelay: "0.2s", color: "rgba(240,242,248,0.65)" }}
           >
             From brand identity to live 3D experiences — everything under one roof,
             executed by specialists who care about the outcome.
@@ -135,9 +129,9 @@ export default function Services() {
       <section
         className="relative z-10 py-8"
         style={{
-          background: "rgba(14,14,26,0.8)",
-          borderTop: "1px solid rgba(255,255,255,0.06)",
-          borderBottom: "1px solid rgba(255,255,255,0.06)",
+          background: "#F8F9FA",
+          borderTop: "1px solid rgba(0,0,0,0.07)",
+          borderBottom: "1px solid rgba(0,0,0,0.07)",
         }}
       >
         <div className="container">
@@ -145,21 +139,21 @@ export default function Services() {
             {process.map((p, i) => (
               <div key={i} className="flex items-center gap-4 flex-shrink-0">
                 <div className="flex items-center gap-3">
-                  <span className="rivr-label" style={{ fontSize: "0.6rem", color: "rgba(77,255,191,0.4)" }}>
+                  <span className="rivr-label" style={{ fontSize: "0.6rem", color: "rgba(79,70,229,0.4)" }}>
                     {p.step}
                   </span>
                   <span
                     style={{
                       fontFamily: "'DM Sans', sans-serif",
                       fontSize: "0.875rem",
-                      color: "rgba(240,242,248,0.5)",
+                      color: "#6B7280",
                     }}
                   >
                     {p.label}
                   </span>
                 </div>
                 {i < process.length - 1 && (
-                  <div className="w-8 h-px" style={{ background: "rgba(255,255,255,0.1)" }} />
+                  <div className="w-8 h-px" style={{ background: "rgba(0,0,0,0.12)" }} />
                 )}
               </div>
             ))}
@@ -168,7 +162,7 @@ export default function Services() {
       </section>
 
       {/* ─── SERVICE DETAILS ─── */}
-      <section className="relative z-10 py-24" style={{ background: "#030305" }}>
+      <section className="relative z-10 py-24" style={{ background: "#FFFFFF" }}>
         <div className="container">
           <div className="space-y-0">
             {services.map((service, i) => (
@@ -177,8 +171,8 @@ export default function Services() {
                 className="group fade-up"
                 style={{
                   transitionDelay: `${i * 0.1}s`,
-                  borderTop: "1px solid rgba(255,255,255,0.07)",
-                  padding: "4rem 0",
+                  borderTop: "1px solid rgba(0,0,0,0.08)",
+                  padding: "3rem 0",
                 }}
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
@@ -186,22 +180,22 @@ export default function Services() {
                   <div className="lg:col-span-4">
                     <span
                       className="rivr-label mb-4 block"
-                      style={{ fontSize: "0.65rem", color: "rgba(77,255,191,0.4)" }}
+                      style={{ fontSize: "0.65rem", color: "rgba(79,70,229,0.4)" }}
                     >
                       {service.num}
                     </span>
                     <h2
-                      className="rivr-heading mb-3 transition-colors duration-300 group-hover:text-[#4DFFBF]"
+                      className="rivr-heading mb-3 transition-colors duration-300 group-hover:text-[#4F46E5]"
                       style={{
                         fontSize: "clamp(1.75rem, 3vw, 2.5rem)",
-                        color: "#F0F2F8",
+                        color: "#111118",
                       }}
                     >
                       {service.title}
                     </h2>
                     <p
                       className="rivr-label"
-                      style={{ fontSize: "0.7rem", color: "rgba(77,255,191,0.6)" }}
+                      style={{ fontSize: "0.7rem", color: "rgba(79,70,229,0.6)" }}
                     >
                       {service.tagline}
                     </p>
@@ -214,18 +208,18 @@ export default function Services() {
 
                   {/* Deliverables */}
                   <div className="lg:col-span-4">
-                    <p className="rivr-label mb-4" style={{ fontSize: "0.6rem", color: "rgba(240,242,248,0.3)" }}>
+                    <p className="rivr-label mb-4" style={{ fontSize: "0.6rem", color: "#9CA3AF" }}>
                       Deliverables
                     </p>
                     <ul className="space-y-2">
                       {service.deliverables.map((item, j) => (
                         <li key={j} className="flex items-center gap-3">
-                          <Check size={12} style={{ color: "#4DFFBF", flexShrink: 0 }} />
+                          <Check size={12} style={{ color: "#4F46E5", flexShrink: 0 }} />
                           <span
                             style={{
                               fontFamily: "'DM Sans', sans-serif",
                               fontSize: "0.875rem",
-                              color: "rgba(240,242,248,0.6)",
+                              color: "#4B5563",
                             }}
                           >
                             {item}
@@ -237,13 +231,13 @@ export default function Services() {
                 </div>
               </div>
             ))}
-            <div style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }} />
+            <div style={{ borderTop: "1px solid rgba(0,0,0,0.08)" }} />
           </div>
         </div>
       </section>
 
       {/* ─── 3D ACCENT SECTION ─── */}
-      <section className="relative z-10 py-32 overflow-hidden" style={{ background: "#080810" }}>
+      <section className="relative z-10 py-32 overflow-hidden" style={{ background: "#F8F9FA" }}>
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, 5], fov: 55 }}

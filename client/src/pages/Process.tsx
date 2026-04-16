@@ -109,9 +109,9 @@ export default function Process() {
   useRevealOnMount(300);
 
   return (
-    <div className="relative pt-20" style={{ background: "#030305" }}>
+    <div>
       {/* ─── PAGE HERO ─── */}
-      <section className="relative min-h-[60vh] flex items-center overflow-hidden">
+      <section className="rivr-dark-section relative min-h-[60vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20">
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, 4], fov: 60 }}
@@ -125,26 +125,22 @@ export default function Process() {
         <div
           className="absolute inset-0 z-1 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #030305 80%)",
+            background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #0F0F14 80%)",
           }}
         />
 
         <div className="container relative z-10 py-20">
-          <div className="rivr-label mb-6 fade-up flex items-center gap-3">
-            <span className="glow-rule" style={{ width: "30px" }} />
-            Our Process
-          </div>
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Our Process</div>
           <h1
-            className="rivr-display mb-8 fade-up"
-            style={{ fontSize: "clamp(3rem, 7vw, 7rem)", lineHeight: "0.95", transitionDelay: "0.1s" }}
+            className="rivr-display mb-6 fade-up"
+            style={{ color: "#F0F2F8", transitionDelay: "0.1s", maxWidth: "680px" }}
           >
-            <span style={{ color: "#F0F2F8" }}>How we turn</span>
-            <br />
-            <span className="gradient-text">ideas into impact.</span>
+            How we turn<br />
+            <span style={{ color: "#818CF8" }}>ideas into impact.</span>
           </h1>
           <p
-            className="rivr-body text-lg max-w-xl fade-up"
-            style={{ transitionDelay: "0.2s" }}
+            className="rivr-body max-w-xl fade-up"
+            style={{ transitionDelay: "0.2s", color: "rgba(240,242,248,0.65)" }}
           >
             A repeatable, battle-tested process that delivers exceptional results —
             every time, for every client.
@@ -153,7 +149,7 @@ export default function Process() {
       </section>
 
       {/* ─── PROCESS STEPS ─── */}
-      <section className="relative z-10 py-24" style={{ background: "#030305" }}>
+      <section className="relative z-10 py-24" style={{ background: "#FFFFFF" }}>
         <div className="container">
           <div className="space-y-0">
             {steps.map((step, i) => (
@@ -162,8 +158,8 @@ export default function Process() {
                 className="group fade-up"
                 style={{
                   transitionDelay: `${i * 0.1}s`,
-                  borderTop: "1px solid rgba(255,255,255,0.07)",
-                  padding: "4rem 0",
+                  borderTop: "1px solid rgba(0,0,0,0.08)",
+                  padding: "3rem 0",
                 }}
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
@@ -172,7 +168,7 @@ export default function Process() {
                     <div className="flex items-center gap-4 mb-4">
                       <span
                         className="rivr-counter"
-                        style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)", color: "rgba(77,255,191,0.15)" }}
+                        style={{ fontSize: "clamp(2.5rem, 5vw, 4rem)", color: "rgba(79,70,229,0.15)" }}
                       >
                         {step.num}
                       </span>
@@ -180,8 +176,8 @@ export default function Process() {
                     <div
                       className="inline-block px-3 py-1 mb-2"
                       style={{
-                        background: "rgba(77,255,191,0.08)",
-                        border: "1px solid rgba(77,255,191,0.2)",
+                        background: "rgba(79,70,229,0.08)",
+                        border: "1px solid rgba(79,70,229,0.2)",
                       }}
                     >
                       <span className="rivr-label" style={{ fontSize: "0.65rem" }}>
@@ -199,8 +195,8 @@ export default function Process() {
                   {/* Title + description */}
                   <div className="lg:col-span-5">
                     <h2
-                      className="rivr-heading mb-4 transition-colors duration-300 group-hover:text-[#4DFFBF]"
-                      style={{ fontSize: "clamp(1.5rem, 2.5vw, 2rem)", color: "#F0F2F8" }}
+                      className="rivr-heading mb-4 transition-colors duration-300 group-hover:text-[#4F46E5]"
+                      style={{ fontSize: "clamp(1.5rem, 2.5vw, 2rem)", color: "#111118" }}
                     >
                       {step.title}
                     </h2>
@@ -217,7 +213,7 @@ export default function Process() {
                         <li key={j} className="flex items-start gap-3">
                           <span
                             className="mt-2 w-1 h-1 rounded-full flex-shrink-0"
-                            style={{ background: "#4DFFBF" }}
+                            style={{ background: "#4F46E5" }}
                           />
                           <span
                             style={{
@@ -241,7 +237,7 @@ export default function Process() {
       </section>
 
       {/* ─── FAQ ─── */}
-      <section className="relative z-10 py-32" style={{ background: "#080810" }}>
+      <section className="relative z-10 py-32" style={{ background: "#F8F9FA" }}>
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
             <div>
@@ -271,7 +267,7 @@ export default function Process() {
                 >
                   <h3
                     className="rivr-heading text-lg mb-3"
-                    style={{ color: "#F0F2F8" }}
+                    style={{ color: "#111118" }}
                   >
                     {faq.q}
                   </h3>
@@ -285,7 +281,7 @@ export default function Process() {
       </section>
 
       {/* ─── CTA ─── */}
-      <section className="relative z-10 py-32 overflow-hidden" style={{ background: "#030305" }}>
+      <section className="relative z-10 py-32 overflow-hidden" style={{ background: "#FFFFFF" }}>
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, 4], fov: 60 }}

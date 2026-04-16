@@ -13,13 +13,15 @@ interface WireframeGridProps {
   divisions?: number;
   speed?: number;
   color?: string;
+  opacity?: number;
 }
 
 export default function WireframeGrid({
   size = 20,
   divisions = 30,
   speed = 0.3,
-  color = "#4DFFBF",
+  color = "#4F46E5",
+  opacity = 0.08,
 }: WireframeGridProps) {
   const groupRef = useRef<THREE.Group>(null);
 
@@ -27,7 +29,7 @@ export default function WireframeGrid({
     const grid = new THREE.GridHelper(size, divisions, color, color);
     const mat = grid.material as THREE.LineBasicMaterial;
     mat.transparent = true;
-    mat.opacity = 0.08;
+    mat.opacity = opacity;
     mat.blending = THREE.AdditiveBlending;
     mat.depthWrite = false;
     return grid;
@@ -37,7 +39,7 @@ export default function WireframeGrid({
     const grid = new THREE.GridHelper(size, Math.floor(divisions / 3), color, color);
     const mat = grid.material as THREE.LineBasicMaterial;
     mat.transparent = true;
-    mat.opacity = 0.2;
+    mat.opacity = opacity * 2.5;
     mat.blending = THREE.AdditiveBlending;
     mat.depthWrite = false;
     return grid;

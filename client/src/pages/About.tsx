@@ -1,7 +1,7 @@
 /*
- * RIVR Systems — About Page
- * Design: "Signal" — Precision Noir Minimalism
- * Mission, values, team, and 3D visual accent
+ * RIVR Systems — About Page v2
+ * Design: "Signal" Light — White bg, Electric Indigo accent, refined type
+ * Mobile-first layout
  */
 
 import { Canvas } from "@react-three/fiber";
@@ -12,49 +12,17 @@ import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
 import { ArrowRight } from "lucide-react";
 
 const values = [
-  {
-    num: "01",
-    title: "Precision Over Speed",
-    desc: "We take the time to understand before we build. Every decision is deliberate, every line of code intentional.",
-  },
-  {
-    num: "02",
-    title: "Craft as Standard",
-    desc: "Good enough isn't in our vocabulary. We hold every project to the standard we'd set for our own brand.",
-  },
-  {
-    num: "03",
-    title: "Outcomes, Not Outputs",
-    desc: "We measure success by what changes for your business — not by deliverables checked off a list.",
-  },
-  {
-    num: "04",
-    title: "Radical Transparency",
-    desc: "You'll always know where your project stands. No surprises, no hidden costs, no agency doublespeak.",
-  },
+  { num: "01", title: "Precision Over Volume", desc: "We take on fewer projects so we can give each one the attention it deserves. Every detail matters." },
+  { num: "02", title: "Performance is Non-Negotiable", desc: "Beautiful and fast. We don't accept trade-offs between aesthetics and speed." },
+  { num: "03", title: "Radical Transparency", desc: "No surprises. You'll always know where your project stands, what it costs, and why." },
+  { num: "04", title: "Craft as Identity", desc: "We're not a factory. We're a studio. The difference shows in every pixel." },
 ];
 
 const team = [
-  {
-    name: "Alex Rivera",
-    role: "Founder & Creative Director",
-    bio: "10 years shaping digital experiences for Fortune 500 brands and ambitious startups alike.",
-  },
-  {
-    name: "Jordan Kim",
-    role: "Lead Developer",
-    bio: "Full-stack engineer with a passion for performance. If it can be faster, it will be.",
-  },
-  {
-    name: "Sam Chen",
-    role: "Motion & 3D Designer",
-    bio: "Turns static interfaces into living environments. Specializes in Three.js and GSAP.",
-  },
-  {
-    name: "Taylor Moore",
-    role: "Brand Strategist",
-    bio: "Helps brands find their voice and translate it into visual systems that endure.",
-  },
+  { name: "Alex Rivera", role: "Founder & Creative Director", bio: "10 years building digital experiences for brands that refuse to be ordinary." },
+  { name: "Jordan Kim", role: "Lead Developer", bio: "Obsessed with performance. If it loads slow, it doesn't ship." },
+  { name: "Sam Chen", role: "Motion & 3D Designer", bio: "Turns static interfaces into living, breathing experiences." },
+  { name: "Taylor Moore", role: "Brand Strategist", bio: "Helps brands find their voice and translate it into visual systems that endure." },
 ];
 
 export default function About() {
@@ -62,95 +30,67 @@ export default function About() {
   useRevealOnMount(300);
 
   return (
-    <div className="relative pt-20" style={{ background: "#030305" }}>
-      {/* ─── PAGE HERO ─── */}
-      <section className="relative min-h-[70vh] flex items-center overflow-hidden">
-        {/* 3D background */}
+    <div>
+      {/* ─── HERO (dark) ─── */}
+      <section className="rivr-dark-section relative min-h-[65vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-24">
         <div className="absolute inset-0 z-0">
-          <Canvas
-            camera={{ position: [0, 0, 4], fov: 60 }}
-            gl={{ antialias: true, alpha: true }}
-            style={{ background: "transparent" }}
-          >
-            <ParticleField count={1200} size={0.01} mouseInfluence={0.2} />
-            <FloatingOrb radius={1.8} position={[3, 0, -2]} speed={0.25} amplitude={0.15} />
+          <Canvas camera={{ position: [0, 0, 4], fov: 60 }} gl={{ antialias: true, alpha: true }}>
+            <ParticleField count={600} size={0.009} color="#4F46E5" />
+            <FloatingOrb radius={1.2} position={[2.5, 0.5, -1.5]} speed={0.25} amplitude={0.1} color="#4F46E5" />
           </Canvas>
         </div>
-        <div
-          className="absolute inset-0 z-1 pointer-events-none"
-          style={{
-            background: "radial-gradient(ellipse 80% 80% at 60% 50%, transparent 0%, #030305 80%)",
-          }}
+        <div className="absolute inset-0 z-1 pointer-events-none"
+          style={{ background: "radial-gradient(ellipse 80% 60% at 30% 60%, transparent 0%, #0F0F14 100%)" }}
         />
-
-        <div className="container relative z-10 py-20">
-          <div className="rivr-label mb-6 fade-up flex items-center gap-3">
-            <span className="glow-rule" style={{ width: "30px" }} />
-            About RIVR Systems
-          </div>
-          <h1
-            className="rivr-display mb-8 fade-up"
-            style={{ fontSize: "clamp(3rem, 7vw, 7rem)", lineHeight: "0.95", transitionDelay: "0.1s" }}
-          >
-            <span style={{ color: "#F0F2F8" }}>We exist to</span>
-            <br />
-            <span className="gradient-text">raise the bar.</span>
+        <div className="container relative z-10 pt-28">
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>About RIVR Systems</div>
+          <h1 className="rivr-display fade-up" style={{ color: "#F0F2F8", transitionDelay: "0.1s", maxWidth: "680px" }}>
+            We build the internet's<br />
+            <span style={{ color: "#818CF8" }}>most deliberate</span><br />
+            experiences.
           </h1>
-          <p
-            className="rivr-body text-lg max-w-2xl fade-up"
-            style={{ transitionDelay: "0.2s" }}
-          >
-            RIVR Systems was founded on a single conviction: the internet deserves better.
-            Better design, better code, better thinking. We're a studio that refuses to
-            settle — and we build for clients who feel the same way.
-          </p>
         </div>
       </section>
 
-      {/* ─── MISSION ─── */}
-      <section className="relative z-10 py-32" style={{ background: "#080810" }}>
+      {/* ─── MISSION (white) ─── */}
+      <section className="py-20 md:py-28" style={{ background: "#FFFFFF" }}>
         <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <div>
-              <div className="rivr-label mb-6 fade-up">Our Mission</div>
-              <h2
-                className="rivr-heading mb-8 fade-up"
-                style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)", transitionDelay: "0.1s" }}
-              >
-                Build the internet's
-                <br />
-                <span className="rivr-accent">finest experiences.</span>
+              <div className="rivr-label mb-4 fade-up">Our Mission</div>
+              <h2 className="rivr-heading mb-5 fade-up" style={{ transitionDelay: "0.1s" }}>
+                Websites that work<br />as hard as you do.
               </h2>
-              <p className="rivr-body mb-6 fade-up" style={{ transitionDelay: "0.2s" }}>
-                Every project we take on is an opportunity to set a new benchmark.
-                We combine obsessive attention to craft with deep technical expertise
-                to deliver work that doesn't just look exceptional — it performs.
+              <p className="rivr-body mb-4 fade-up" style={{ transitionDelay: "0.2s" }}>
+                RIVR Systems was founded on a single belief: that a great website isn't a luxury —
+                it's the most powerful business tool you own. We exist to build those tools.
               </p>
               <p className="rivr-body fade-up" style={{ transitionDelay: "0.3s" }}>
-                From concept to launch, we're your creative and technical partner.
-                We think strategically, design boldly, and build with precision.
+                We're a small, focused studio. We don't take on every project. We take on the right ones —
+                and we see them through with the kind of care that only comes from a team that genuinely
+                cares about outcomes, not just deliverables.
               </p>
             </div>
 
-            {/* Stats block */}
-            <div className="grid grid-cols-2 gap-6">
+            {/* Stats grid */}
+            <div className="grid grid-cols-2 gap-4">
               {[
                 { val: "2021", label: "Founded" },
                 { val: "120+", label: "Projects Delivered" },
-                { val: "98%", label: "Client Retention Rate" },
+                { val: "98%", label: "Client Retention" },
                 { val: "12", label: "Industries Served" },
               ].map((stat, i) => (
                 <div
                   key={i}
-                  className="rivr-card p-8 fade-up"
-                  style={{ transitionDelay: `${i * 0.1}s` }}
+                  className="fade-up p-6 border"
+                  style={{
+                    transitionDelay: `${i * 0.08}s`,
+                    borderColor: "rgba(0,0,0,0.08)",
+                    borderRadius: "4px",
+                  }}
                 >
-                  <div className="rivr-counter mb-2" style={{ fontSize: "clamp(2rem, 5vw, 3.5rem)" }}>
-                    {stat.val}
-                  </div>
-                  <div className="rivr-label" style={{ fontSize: "0.65rem", color: "rgba(240,242,248,0.4)" }}>
-                    {stat.label}
-                  </div>
+                  <div className="rivr-counter mb-1">{stat.val}</div>
+                  <div className="rivr-label" style={{ color: "#9CA3AF", fontSize: "0.6rem" }}>{stat.label}</div>
                 </div>
               ))}
             </div>
@@ -158,131 +98,81 @@ export default function About() {
         </div>
       </section>
 
-      {/* ─── VALUES ─── */}
-      <section className="relative z-10 py-32 overflow-hidden" style={{ background: "#030305" }}>
-        <span className="rivr-section-num" style={{ top: "-2rem", left: "-2rem" }}>02</span>
-
+      {/* ─── VALUES (light gray) ─── */}
+      <section className="py-20 md:py-28" style={{ background: "#F8F9FA" }}>
         <div className="container">
-          <div className="rivr-label mb-6 fade-up">How We Think</div>
-          <h2
-            className="rivr-heading mb-16 fade-up"
-            style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)", transitionDelay: "0.1s" }}
-          >
-            Principles that guide
-            <br />
-            <span className="rivr-accent">every decision.</span>
+          <div className="rivr-label mb-4 fade-up">What We Stand For</div>
+          <h2 className="rivr-heading mb-10 fade-up" style={{ transitionDelay: "0.1s", maxWidth: "420px" }}>
+            Four principles.<br />No exceptions.
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-0">
-            {values.map((value, i) => (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-px" style={{ background: "rgba(0,0,0,0.08)" }}>
+            {values.map((v, i) => (
               <div
                 key={i}
-                className="group fade-up p-8"
-                style={{
-                  transitionDelay: `${i * 0.1}s`,
-                  border: "1px solid rgba(255,255,255,0.07)",
-                  marginTop: i > 0 ? "-1px" : "0",
-                  marginLeft: i % 2 !== 0 ? "-1px" : "0",
-                  transition: "background 0.3s",
-                }}
-                onMouseEnter={(e) => {
-                  (e.currentTarget as HTMLElement).style.background = "rgba(77,255,191,0.03)";
-                }}
-                onMouseLeave={(e) => {
-                  (e.currentTarget as HTMLElement).style.background = "transparent";
-                }}
+                className="fade-up p-8 md:p-10 group cursor-default transition-colors duration-300 hover:bg-white"
+                style={{ transitionDelay: `${i * 0.08}s`, background: "#F8F9FA" }}
               >
-                <span className="rivr-label mb-4 block" style={{ fontSize: "0.65rem", color: "rgba(77,255,191,0.4)" }}>
-                  {value.num}
-                </span>
-                <h3
-                  className="rivr-heading text-xl mb-3 transition-colors duration-300 group-hover:text-[#4DFFBF]"
-                  style={{ color: "#F0F2F8" }}
-                >
-                  {value.title}
+                <div className="rivr-label mb-3" style={{ color: "rgba(79,70,229,0.5)" }}>{v.num}</div>
+                <h3 className="rivr-subheading mb-3 transition-colors duration-300 group-hover:text-[#4F46E5]" style={{ color: "#111118" }}>
+                  {v.title}
                 </h3>
-                <p className="rivr-body text-sm">{value.desc}</p>
+                <p className="rivr-body" style={{ fontSize: "0.9rem" }}>{v.desc}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── TEAM ─── */}
-      <section className="relative z-10 py-32" style={{ background: "#080810" }}>
+      {/* ─── TEAM (white) ─── */}
+      <section className="py-20 md:py-28" style={{ background: "#FFFFFF" }}>
         <div className="container">
-          <div className="rivr-label mb-6 fade-up">The Team</div>
-          <h2
-            className="rivr-heading mb-16 fade-up"
-            style={{ fontSize: "clamp(2rem, 4vw, 3.5rem)", transitionDelay: "0.1s" }}
-          >
-            Small by design.
-            <br />
-            <span className="rivr-accent">Exceptional by necessity.</span>
+          <div className="rivr-label mb-4 fade-up">The Studio</div>
+          <h2 className="rivr-heading mb-10 fade-up" style={{ transitionDelay: "0.1s" }}>
+            Small team.<br />Outsized results.
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {team.map((member, i) => (
               <div
                 key={i}
                 className="rivr-card p-6 fade-up"
-                style={{ transitionDelay: `${i * 0.1}s` }}
+                style={{ transitionDelay: `${i * 0.08}s`, borderRadius: "4px" }}
               >
-                {/* Avatar placeholder */}
                 <div
-                  className="w-14 h-14 mb-5 flex items-center justify-center"
-                  style={{
-                    background: "rgba(77,255,191,0.08)",
-                    border: "1px solid rgba(77,255,191,0.2)",
-                  }}
+                  className="w-11 h-11 rounded-full mb-5 flex items-center justify-center"
+                  style={{ background: "rgba(79,70,229,0.08)", border: "1px solid rgba(79,70,229,0.18)" }}
                 >
-                  <span
-                    className="rivr-heading text-xl"
-                    style={{ color: "#4DFFBF" }}
-                  >
+                  <span style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "0.85rem", color: "#4F46E5" }}>
                     {member.name.split(" ").map(n => n[0]).join("")}
                   </span>
                 </div>
-                <h3
-                  className="rivr-heading text-lg mb-1"
-                  style={{ color: "#F0F2F8" }}
-                >
+                <h3 style={{ fontFamily: "'Syne', sans-serif", fontWeight: 700, fontSize: "0.95rem", color: "#111118", marginBottom: "0.25rem" }}>
                   {member.name}
                 </h3>
-                <p className="rivr-label mb-3" style={{ fontSize: "0.6rem" }}>
-                  {member.role}
-                </p>
-                <p className="rivr-body text-sm">{member.bio}</p>
+                <div className="rivr-label mb-3" style={{ color: "#4F46E5", fontSize: "0.58rem" }}>{member.role}</div>
+                <p className="rivr-body" style={{ fontSize: "0.87rem" }}>{member.bio}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* ─── CTA ─── */}
-      <section
-        className="relative z-10 py-24"
-        style={{
-          borderTop: "1px solid rgba(255,255,255,0.06)",
-          background: "#030305",
-        }}
-      >
-        <div className="container text-center">
-          <h2
-            className="rivr-heading mb-6 fade-up"
-            style={{ fontSize: "clamp(2rem, 4vw, 3rem)" }}
-          >
-            Want to work with us?
+      {/* ─── CTA (dark) ─── */}
+      <section className="rivr-dark-section py-20 md:py-24 text-center">
+        <div className="container">
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Work With Us</div>
+          <h2 className="rivr-heading mb-5 fade-up mx-auto" style={{ transitionDelay: "0.1s", color: "#F0F2F8", maxWidth: "480px" }}>
+            Ready to build something worth showing?
           </h2>
-          <p className="rivr-body mb-8 fade-up" style={{ transitionDelay: "0.1s" }}>
-            We're selective about the projects we take on — which means yours gets our full attention.
-          </p>
-          <Link href="/contact">
-            <button className="rivr-btn-primary fade-up" style={{ transitionDelay: "0.2s" }}>
-              Get in Touch
-              <ArrowRight size={14} />
-            </button>
-          </Link>
+          <div className="flex flex-wrap justify-center gap-3 fade-up" style={{ transitionDelay: "0.2s" }}>
+            <Link href="/contact">
+              <button className="rivr-btn-primary">Start a Project <ArrowRight size={14} /></button>
+            </Link>
+            <Link href="/work">
+              <button className="rivr-btn-ghost-light">View Our Work</button>
+            </Link>
+          </div>
         </div>
       </section>
     </div>

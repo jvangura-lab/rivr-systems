@@ -51,10 +51,10 @@ export default function Contact() {
 
   const inputStyle = (field: string) => ({
     width: "100%",
-    background: focused === field ? "rgba(77,255,191,0.04)" : "rgba(255,255,255,0.03)",
-    border: `1px solid ${focused === field ? "rgba(77,255,191,0.4)" : "rgba(255,255,255,0.08)"}`,
+    background: focused === field ? "rgba(79,70,229,0.04)" : "#F9FAFB",
+    border: `1px solid ${focused === field ? "rgba(79,70,229,0.5)" : "rgba(0,0,0,0.1)"}`,
     padding: "0.875rem 1rem",
-    color: "#F0F2F8",
+    color: "#111118",
     fontFamily: "'DM Sans', sans-serif",
     fontSize: "0.9rem",
     outline: "none",
@@ -69,13 +69,13 @@ export default function Contact() {
     fontSize: "0.6rem",
     letterSpacing: "0.12em",
     textTransform: "uppercase" as const,
-    color: "rgba(240,242,248,0.4)",
+    color: "#9CA3AF",
   };
 
   return (
-    <div className="relative pt-20" style={{ background: "#030305" }}>
+    <div>
       {/* ─── PAGE HERO ─── */}
-      <section className="relative min-h-[50vh] flex items-center overflow-hidden">
+      <section className="rivr-dark-section relative min-h-[50vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20">
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, 4], fov: 60 }}
@@ -90,28 +90,23 @@ export default function Contact() {
         <div
           className="absolute inset-0 z-1 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #030305 80%)",
+            background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #0F0F14 80%)",
           }}
         />
 
         <div className="container relative z-10 py-20">
-          <div className="rivr-label mb-6 fade-up flex items-center gap-3">
-            <span className="glow-rule" style={{ width: "30px" }} />
-            Contact
-          </div>
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Contact</div>
           <h1
-            className="rivr-display mb-8 fade-up"
-            style={{ fontSize: "clamp(3rem, 7vw, 7rem)", lineHeight: "0.95", transitionDelay: "0.1s" }}
+            className="rivr-display mb-6 fade-up"
+            style={{ color: "#F0F2F8", transitionDelay: "0.1s", maxWidth: "680px" }}
           >
-            <span style={{ color: "#F0F2F8" }}>Let's build</span>
-            <br />
-            <span className="gradient-text">something</span>
-            <br />
-            <span style={{ color: "#F0F2F8" }}>together.</span>
+            Let's build<br />
+            <span style={{ color: "#818CF8" }}>something</span><br />
+            together.
           </h1>
           <p
-            className="rivr-body text-lg max-w-xl fade-up"
-            style={{ transitionDelay: "0.2s" }}
+            className="rivr-body max-w-xl fade-up"
+            style={{ transitionDelay: "0.2s", color: "rgba(240,242,248,0.65)" }}
           >
             Tell us about your project. We'll respond within one business day with
             our initial thoughts and next steps.
@@ -120,7 +115,7 @@ export default function Contact() {
       </section>
 
       {/* ─── CONTACT FORM + INFO ─── */}
-      <section className="relative z-10 py-24" style={{ background: "#030305" }}>
+      <section className="relative z-10 py-24" style={{ background: "#FFFFFF" }}>
         <div className="container">
           <div className="grid grid-cols-1 lg:grid-cols-5 gap-16">
             {/* Contact info */}
@@ -138,23 +133,23 @@ export default function Contact() {
                 <div
                   className="space-y-6 pt-8 fade-up"
                   style={{
-                    borderTop: "1px solid rgba(255,255,255,0.07)",
+                    borderTop: "1px solid rgba(0,0,0,0.08)",
                     transitionDelay: "0.1s",
                   }}
                 >
                   {[
                     {
-                      icon: <Mail size={14} style={{ color: "#4DFFBF" }} />,
+                      icon: <Mail size={14} style={{ color: "#4F46E5" }} />,
                       label: "Email",
                       value: "hello@rivrsystems.com",
                     },
                     {
-                      icon: <MapPin size={14} style={{ color: "#4DFFBF" }} />,
+                      icon: <MapPin size={14} style={{ color: "#4F46E5" }} />,
                       label: "Location",
                       value: "Remote-first. Worldwide.",
                     },
                     {
-                      icon: <Clock size={14} style={{ color: "#4DFFBF" }} />,
+                      icon: <Clock size={14} style={{ color: "#4F46E5" }} />,
                       label: "Response Time",
                       value: "Within 1 business day",
                     },
@@ -163,8 +158,8 @@ export default function Contact() {
                       <div
                         className="w-8 h-8 flex items-center justify-center flex-shrink-0"
                         style={{
-                          background: "rgba(77,255,191,0.08)",
-                          border: "1px solid rgba(77,255,191,0.15)",
+                          background: "rgba(79,70,229,0.08)",
+                          border: "1px solid rgba(79,70,229,0.15)",
                         }}
                       >
                         {item.icon}
@@ -175,7 +170,7 @@ export default function Contact() {
                           style={{
                             fontFamily: "'DM Sans', sans-serif",
                             fontSize: "0.9rem",
-                            color: "rgba(240,242,248,0.7)",
+                            color: "#374151",
                           }}
                         >
                           {item.value}
@@ -190,7 +185,7 @@ export default function Contact() {
                   className="relative overflow-hidden fade-up"
                   style={{
                     height: "200px",
-                    border: "1px solid rgba(255,255,255,0.07)",
+                    border: "1px solid rgba(0,0,0,0.08)",
                     transitionDelay: "0.2s",
                   }}
                 >
@@ -204,11 +199,11 @@ export default function Contact() {
                   </Canvas>
                   <div
                     className="absolute inset-0 flex items-center justify-center pointer-events-none"
-                    style={{ background: "rgba(3,3,5,0.3)" }}
+                    style={{ background: "rgba(248,249,250,0.7)" }}
                   >
                     <span
                       className="rivr-label text-center"
-                      style={{ fontSize: "0.6rem", color: "rgba(77,255,191,0.5)" }}
+                      style={{ fontSize: "0.6rem", color: "rgba(79,70,229,0.5)" }}
                     >
                       RIVR Systems
                     </span>
@@ -223,23 +218,23 @@ export default function Contact() {
                 <div
                   className="flex flex-col items-center justify-center text-center py-20"
                   style={{
-                    border: "1px solid rgba(77,255,191,0.2)",
-                    background: "rgba(77,255,191,0.03)",
+                    border: "1px solid rgba(79,70,229,0.2)",
+                    background: "rgba(79,70,229,0.03)",
                     minHeight: "500px",
                   }}
                 >
                   <div
                     className="w-16 h-16 flex items-center justify-center mb-6"
                     style={{
-                      background: "rgba(77,255,191,0.1)",
-                      border: "1px solid rgba(77,255,191,0.3)",
+                      background: "rgba(79,70,229,0.1)",
+                      border: "1px solid rgba(79,70,229,0.3)",
                     }}
                   >
-                    <ArrowRight size={24} style={{ color: "#4DFFBF" }} />
+                    <ArrowRight size={24} style={{ color: "#4F46E5" }} />
                   </div>
                   <h3
                     className="rivr-heading text-2xl mb-4"
-                    style={{ color: "#F0F2F8" }}
+                    style={{ color: "#111118" }}
                   >
                     Message received.
                   </h3>
@@ -306,9 +301,10 @@ export default function Contact() {
                           className="px-4 py-2 text-sm transition-all duration-200"
                           style={{
                             fontFamily: "'DM Sans', sans-serif",
-                            background: formState.projectType === type ? "#4DFFBF" : "transparent",
-                            color: formState.projectType === type ? "#030305" : "rgba(240,242,248,0.5)",
-                            border: `1px solid ${formState.projectType === type ? "#4DFFBF" : "rgba(255,255,255,0.1)"}`,
+                            background: formState.projectType === type ? "#4F46E5" : "transparent",
+                            color: formState.projectType === type ? "#FFFFFF" : "#6B7280",
+                            border: `1px solid ${formState.projectType === type ? "#4F46E5" : "rgba(0,0,0,0.1)"}`,
+                            borderRadius: "2px",
                             fontWeight: formState.projectType === type ? 500 : 400,
                           }}
                         >
@@ -330,9 +326,10 @@ export default function Contact() {
                           className="px-4 py-2 text-sm transition-all duration-200"
                           style={{
                             fontFamily: "'DM Sans', sans-serif",
-                            background: formState.budget === budget ? "#4DFFBF" : "transparent",
-                            color: formState.budget === budget ? "#030305" : "rgba(240,242,248,0.5)",
-                            border: `1px solid ${formState.budget === budget ? "#4DFFBF" : "rgba(255,255,255,0.1)"}`,
+                            background: formState.budget === budget ? "#4F46E5" : "transparent",
+                            color: formState.budget === budget ? "#FFFFFF" : "#6B7280",
+                            border: `1px solid ${formState.budget === budget ? "#4F46E5" : "rgba(0,0,0,0.1)"}`,
+                            borderRadius: "2px",
                             fontWeight: formState.budget === budget ? 500 : 400,
                           }}
                         >
@@ -371,7 +368,7 @@ export default function Contact() {
                     style={{
                       fontFamily: "'Space Mono', monospace",
                       fontSize: "0.6rem",
-                      color: "rgba(240,242,248,0.2)",
+                      color: "#9CA3AF",
                       letterSpacing: "0.05em",
                     }}
                   >

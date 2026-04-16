@@ -107,9 +107,9 @@ export default function Work() {
     : projects.filter(p => p.tags.includes(activeFilter));
 
   return (
-    <div className="relative pt-20" style={{ background: "#030305" }}>
+    <div>
       {/* ─── PAGE HERO ─── */}
-      <section className="relative min-h-[50vh] flex items-center overflow-hidden">
+      <section className="rivr-dark-section relative min-h-[50vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20">
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, 4], fov: 60 }}
@@ -123,26 +123,22 @@ export default function Work() {
         <div
           className="absolute inset-0 z-1 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #030305 80%)",
+            background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #0F0F14 80%)",
           }}
         />
 
         <div className="container relative z-10 py-20">
-          <div className="rivr-label mb-6 fade-up flex items-center gap-3">
-            <span className="glow-rule" style={{ width: "30px" }} />
-            Selected Work
-          </div>
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Selected Work</div>
           <h1
-            className="rivr-display mb-8 fade-up"
-            style={{ fontSize: "clamp(3rem, 7vw, 7rem)", lineHeight: "0.95", transitionDelay: "0.1s" }}
+            className="rivr-display mb-6 fade-up"
+            style={{ color: "#F0F2F8", transitionDelay: "0.1s", maxWidth: "680px" }}
           >
-            <span style={{ color: "#F0F2F8" }}>Work that</span>
-            <br />
-            <span className="gradient-text">speaks first.</span>
+            Work that<br />
+            <span style={{ color: "#818CF8" }}>speaks first.</span>
           </h1>
           <p
-            className="rivr-body text-lg max-w-xl fade-up"
-            style={{ transitionDelay: "0.2s" }}
+            className="rivr-body max-w-xl fade-up"
+            style={{ transitionDelay: "0.2s", color: "rgba(240,242,248,0.65)" }}
           >
             A curated selection of projects across industries. Every one of these
             started with a conversation — and ended with results.
@@ -154,9 +150,9 @@ export default function Work() {
       <section
         className="relative z-10 py-6 sticky top-16 md:top-20"
         style={{
-          background: "rgba(3,3,5,0.95)",
+          background: "rgba(255,255,255,0.95)",
           backdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(255,255,255,0.06)",
+          borderBottom: "1px solid rgba(0,0,0,0.07)",
           zIndex: 30,
         }}
       >
@@ -170,9 +166,9 @@ export default function Work() {
                 style={{
                   fontFamily: "'DM Sans', sans-serif",
                   fontWeight: activeFilter === cat ? 500 : 400,
-                  color: activeFilter === cat ? "#030305" : "rgba(240,242,248,0.5)",
-                  background: activeFilter === cat ? "#4DFFBF" : "transparent",
-                  border: `1px solid ${activeFilter === cat ? "#4DFFBF" : "rgba(255,255,255,0.1)"}`,
+                  color: activeFilter === cat ? "#FFFFFF" : "#6B7280",
+                  background: activeFilter === cat ? "#4F46E5" : "transparent",
+                  border: `1px solid ${activeFilter === cat ? "#4F46E5" : "rgba(0,0,0,0.1)"}`,
                   letterSpacing: "0.02em",
                 }}
               >
@@ -184,7 +180,7 @@ export default function Work() {
       </section>
 
       {/* ─── PROJECT GRID ─── */}
-      <section className="relative z-10 py-16" style={{ background: "#030305" }}>
+      <section className="relative z-10 py-16" style={{ background: "#FFFFFF" }}>
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {filtered.map((project, i) => (
@@ -235,10 +231,10 @@ export default function Work() {
 
                   <div>
                     <h3
-                      className="rivr-heading mb-3 transition-colors duration-300 group-hover:text-[#4DFFBF]"
+                      className="rivr-heading mb-3 transition-colors duration-300 group-hover:text-[#4F46E5]"
                       style={{
                         fontSize: project.featured ? "clamp(2rem, 4vw, 3rem)" : "1.5rem",
-                        color: "#F0F2F8",
+                        color: "#111118",
                       }}
                     >
                       {project.title}
@@ -254,8 +250,8 @@ export default function Work() {
                       <div
                         className="inline-flex items-center gap-2 px-3 py-1"
                         style={{
-                          background: "rgba(77,255,191,0.1)",
-                          border: "1px solid rgba(77,255,191,0.2)",
+                          background: "rgba(79,70,229,0.1)",
+                          border: "1px solid rgba(79,70,229,0.2)",
                         }}
                       >
                         <span className="rivr-label" style={{ fontSize: "0.6rem" }}>
@@ -265,7 +261,7 @@ export default function Work() {
 
                       <div className="flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
                         <span className="rivr-label" style={{ fontSize: "0.6rem" }}>View Case Study</span>
-                        <ExternalLink size={12} style={{ color: "#4DFFBF" }} />
+                        <ExternalLink size={12} style={{ color: "#4F46E5" }} />
                       </div>
                     </div>
                   </div>
@@ -275,7 +271,7 @@ export default function Work() {
                 <div
                   className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
                   style={{
-                    background: "radial-gradient(ellipse at bottom left, rgba(77,255,191,0.08) 0%, transparent 70%)",
+                    background: "radial-gradient(ellipse at bottom left, rgba(79,70,229,0.08) 0%, transparent 70%)",
                   }}
                 />
               </div>
@@ -295,7 +291,7 @@ export default function Work() {
         className="relative z-10 py-24"
         style={{
           borderTop: "1px solid rgba(255,255,255,0.06)",
-          background: "#080810",
+          background: "#F8F9FA",
         }}
       >
         <div className="container text-center">

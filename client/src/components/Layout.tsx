@@ -57,7 +57,7 @@ export default function Layout({ children }: LayoutProps) {
       if (ring) {
         ring.style.width = "56px";
         ring.style.height = "56px";
-        ring.style.borderColor = "rgba(77, 255, 191, 0.8)";
+        ring.style.borderColor = "rgba(79, 70, 229, 0.8)";
         ring.style.marginLeft = "-12px";
         ring.style.marginTop = "-12px";
       }
@@ -66,7 +66,7 @@ export default function Layout({ children }: LayoutProps) {
       if (ring) {
         ring.style.width = "32px";
         ring.style.height = "32px";
-        ring.style.borderColor = "rgba(77, 255, 191, 0.5)";
+        ring.style.borderColor = "rgba(79, 70, 229, 0.5)";
         ring.style.marginLeft = "0px";
         ring.style.marginTop = "0px";
       }
@@ -102,7 +102,7 @@ export default function Layout({ children }: LayoutProps) {
   }, []);
 
   return (
-    <div className="relative min-h-screen" style={{ background: "#030305" }}>
+    <div className="relative min-h-screen" style={{ background: "#FFFFFF" }}>
       {/* Noise texture overlay */}
       <div className="noise-overlay" />
 

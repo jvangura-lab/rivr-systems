@@ -1,7 +1,7 @@
 /*
- * RIVR Systems — Prototypes Page
- * Design: "Signal" — Precision Noir Minimalism
- * Industry prototype showcases with visual mockups across sectors
+ * RIVR Systems — Prototypes Page v2
+ * Design: "Signal" Light — White bg, Electric Indigo accent, mobile-first
+ * Cyberflow-style browser mockup cards with real generated website preview images
  */
 
 import { useState } from "react";
@@ -10,272 +10,164 @@ import { Link } from "wouter";
 import ParticleField from "@/components/three/ParticleField";
 import FloatingOrb from "@/components/three/FloatingOrb";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
-import { ArrowRight, Monitor, ExternalLink } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
+
+const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663380625231/TBJwZVmhumQGWNn9Rqz7yD";
 
 const industries = [
-  "All",
-  "Finance",
-  "Healthcare",
-  "Technology",
-  "Real Estate",
-  "E-Commerce",
-  "Creative",
-  "Legal",
-  "Hospitality",
-];
-
-const prototypes = [
   {
     industry: "Finance",
-    title: "Apex Wealth Management",
-    desc: "Premium wealth management portal with dark mode dashboard, interactive charts, and client onboarding flow.",
-    tags: ["Dashboard", "Dark Theme", "Data Viz"],
-    palette: ["#0A1628", "#1E3A5F", "#4DFFBF"],
-    mockupBg: "linear-gradient(135deg, #0a1628 0%, #1e3a5f 50%, #0a1628 100%)",
-    elements: ["Navigation", "Hero", "Services", "Dashboard Preview", "Contact"],
+    title: "Meridian Capital",
+    tagline: "Wealth Management",
+    desc: "A premium digital presence for a mid-market investment firm. Elevated trust signals, dark editorial aesthetic, and conversion-optimized layout.",
+    tags: ["Web Design", "Development", "Branding"],
+    img: `${CDN}/proto-finance_59211e3a.jpg`,
+    url: "meridian-capital.com",
+    result: "+340% qualified leads",
   },
   {
     industry: "Healthcare",
-    title: "Solaris Telehealth",
-    desc: "Patient-first telehealth platform with appointment booking, provider profiles, and HIPAA-compliant design.",
-    tags: ["Clean", "Trust", "Conversion"],
-    palette: ["#0D1A0D", "#1A3320", "#4DFFBF"],
-    mockupBg: "linear-gradient(135deg, #0d1a0d 0%, #1a3320 50%, #0d1a0d 100%)",
-    elements: ["Hero", "How It Works", "Providers", "Booking", "Testimonials"],
+    title: "Solaris Health",
+    tagline: "Telehealth Platform",
+    desc: "Patient-facing web platform designed for trust and clarity. Clean information hierarchy, accessible design, and 2.1s load time.",
+    tags: ["Development", "Web Design"],
+    img: `${CDN}/proto-healthcare_2d1e2ce9.jpg`,
+    url: "solarishealth.io",
+    result: "2.1s load time",
   },
   {
     industry: "Technology",
-    title: "Nexus AI Platform",
-    desc: "SaaS platform landing page with animated product demo, pricing tiers, and developer documentation preview.",
-    tags: ["SaaS", "Animation", "Developer"],
-    palette: ["#0D0D1A", "#1A1A3A", "#4DFFBF"],
-    mockupBg: "linear-gradient(135deg, #0d0d1a 0%, #1a1a3a 50%, #0d0d1a 100%)",
-    elements: ["Hero", "Features", "Demo", "Pricing", "API Docs"],
+    title: "Nexus Labs",
+    tagline: "Deep Tech Startup",
+    desc: "Interactive 3D product showcase for a deep-tech startup. WebGL-powered, scroll-driven storytelling that converts complex technology into compelling narrative.",
+    tags: ["Motion & 3D", "Development"],
+    img: `${CDN}/proto-tech_1e39762a.jpg`,
+    url: "nexuslabs.dev",
+    result: "4.8★ client rating",
   },
   {
     industry: "Real Estate",
-    title: "Pinnacle Properties",
-    desc: "Luxury real estate showcase with immersive property galleries, virtual tour integration, and lead capture.",
-    tags: ["Luxury", "Gallery", "3D Tours"],
-    palette: ["#1A1408", "#2A2010", "#4DFFBF"],
-    mockupBg: "linear-gradient(135deg, #1a1408 0%, #2a2010 50%, #1a1408 100%)",
-    elements: ["Hero", "Featured Properties", "Virtual Tours", "Agents", "Contact"],
+    title: "Apex Properties",
+    tagline: "Luxury Real Estate",
+    desc: "High-end property showcase with immersive photography, interactive floor plans, and a lead capture system that converts serious buyers.",
+    tags: ["Web Design", "Development"],
+    img: `${CDN}/proto-realestate_1d20f1eb.jpg`,
+    url: "apexproperties.com",
+    result: "+180% inquiries",
   },
   {
     industry: "E-Commerce",
-    title: "Meridian Goods",
-    desc: "High-end e-commerce experience with editorial product photography, seamless checkout, and brand storytelling.",
-    tags: ["Editorial", "Commerce", "Brand"],
-    palette: ["#1A0A0A", "#2A1010", "#4DFFBF"],
-    mockupBg: "linear-gradient(135deg, #1a0a0a 0%, #2a1010 50%, #1a0a0a 100%)",
-    elements: ["Hero", "Collections", "Product Detail", "Cart", "Brand Story"],
+    title: "Crest Commerce",
+    tagline: "Premium Retail",
+    desc: "A luxury e-commerce experience with editorial photography, seamless checkout, and a brand identity system built for longevity.",
+    tags: ["Web Design", "Development", "Branding"],
+    img: `${CDN}/proto-ecommerce_f4e15f32.jpg`,
+    url: "crestcommerce.co",
+    result: "+220% conversion",
   },
   {
     industry: "Creative",
-    title: "Forge Design Studio",
-    desc: "Portfolio website for a creative studio with bold typography, full-screen project showcases, and cursor effects.",
-    tags: ["Bold", "Portfolio", "Interactive"],
-    palette: ["#0A0A1A", "#141428", "#4DFFBF"],
-    mockupBg: "linear-gradient(135deg, #0a0a1a 0%, #141428 50%, #0a0a1a 100%)",
-    elements: ["Hero", "Work Grid", "Case Studies", "About", "Contact"],
+    title: "Forge Studio",
+    tagline: "Creative & Branding",
+    desc: "Bold, confident brand identity and website for a boutique creative studio. Unmistakably theirs — from mark to motion.",
+    tags: ["Branding", "Web Design"],
+    img: `${CDN}/proto-creative_dcb663ca.jpg`,
+    url: "forgestudio.co",
+    result: "Full brand system",
   },
   {
     industry: "Legal",
-    title: "Crest Law Group",
-    desc: "Professional law firm website with practice area detail, attorney profiles, and consultation booking.",
-    tags: ["Professional", "Trust", "Clean"],
-    palette: ["#0F0F14", "#1A1A24", "#4DFFBF"],
-    mockupBg: "linear-gradient(135deg, #0f0f14 0%, #1a1a24 50%, #0f0f14 100%)",
-    elements: ["Hero", "Practice Areas", "Attorneys", "Results", "Contact"],
+    title: "Vantage Law Group",
+    tagline: "Corporate Law Firm",
+    desc: "A modern legal website that balances authority with approachability. Clear practice area navigation and a consultation funnel that works.",
+    tags: ["Web Design", "Development"],
+    img: `${CDN}/proto-legal_57acf2c4.jpg`,
+    url: "vantagelaw.com",
+    result: "+95% consultations",
   },
   {
     industry: "Hospitality",
-    title: "Orbit Hotel & Spa",
-    desc: "Boutique hotel website with immersive room galleries, dining experiences, and seamless reservation flow.",
-    tags: ["Luxury", "Immersive", "Booking"],
-    palette: ["#14100A", "#241C10", "#4DFFBF"],
-    mockupBg: "linear-gradient(135deg, #14100a 0%, #241c10 50%, #14100a 100%)",
-    elements: ["Hero", "Rooms", "Dining", "Amenities", "Reservations"],
+    title: "The Meridian Hotel",
+    tagline: "Luxury Hotel & Resort",
+    desc: "An immersive hotel website with cinematic visuals, room configurator, and direct booking integration that reduced OTA dependency by 40%.",
+    tags: ["Web Design", "Development", "Motion & 3D"],
+    img: `${CDN}/proto-hospitality_b43db4d3.jpg`,
+    url: "meridianhotel.com",
+    result: "-40% OTA dependency",
   },
 ];
 
-// Browser mockup component
-function BrowserMockup({ prototype }: { prototype: typeof prototypes[0] }) {
-  return (
-    <div
-      className="relative overflow-hidden"
-      style={{
-        borderRadius: "8px",
-        border: "1px solid rgba(255,255,255,0.1)",
-        background: "#0a0a0f",
-      }}
-    >
-      {/* Browser chrome */}
-      <div
-        className="flex items-center gap-2 px-4 py-3"
-        style={{
-          background: "rgba(255,255,255,0.04)",
-          borderBottom: "1px solid rgba(255,255,255,0.06)",
-        }}
-      >
-        <div className="flex gap-1.5">
-          <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#FF5F57" }} />
-          <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#FEBC2E" }} />
-          <div className="w-2.5 h-2.5 rounded-full" style={{ background: "#28C840" }} />
-        </div>
-        <div
-          className="flex-1 mx-4 px-3 py-1 text-xs"
-          style={{
-            background: "rgba(255,255,255,0.05)",
-            borderRadius: "4px",
-            fontFamily: "'Space Mono', monospace",
-            color: "rgba(240,242,248,0.25)",
-            fontSize: "0.6rem",
-          }}
-        >
-          rivrsystems.com/{prototype.title.toLowerCase().replace(/\s+/g, "-")}
-        </div>
-      </div>
-
-      {/* Mock website content */}
-      <div
-        className="relative overflow-hidden"
-        style={{ height: "200px", background: prototype.mockupBg }}
-      >
-        {/* Mini particle canvas */}
-        <div className="absolute inset-0 opacity-40">
-          <Canvas
-            camera={{ position: [0, 0, 3], fov: 50 }}
-            gl={{ antialias: false, alpha: true }}
-            style={{ background: "transparent" }}
-          >
-            <ParticleField count={150} size={0.02} mouseInfluence={0} />
-          </Canvas>
-        </div>
-
-        {/* Mock UI elements */}
-        <div className="absolute inset-0 p-4 flex flex-col justify-between">
-          {/* Mock nav */}
-          <div className="flex items-center justify-between">
-            <div className="w-16 h-2 rounded" style={{ background: "rgba(255,255,255,0.2)" }} />
-            <div className="flex gap-2">
-              {[1, 2, 3, 4].map(j => (
-                <div key={j} className="w-8 h-1.5 rounded" style={{ background: "rgba(255,255,255,0.1)" }} />
-              ))}
-            </div>
-          </div>
-
-          {/* Mock hero text */}
-          <div>
-            <div className="w-3/4 h-4 rounded mb-2" style={{ background: "rgba(255,255,255,0.25)" }} />
-            <div className="w-1/2 h-3 rounded mb-3" style={{ background: "rgba(255,255,255,0.12)" }} />
-            <div className="w-1/3 h-2 rounded mb-4" style={{ background: "rgba(255,255,255,0.08)" }} />
-            <div
-              className="w-24 h-6 rounded"
-              style={{ background: "#4DFFBF", opacity: 0.8 }}
-            />
-          </div>
-
-          {/* Color palette dots */}
-          <div className="flex items-center gap-2">
-            {prototype.palette.map((color, k) => (
-              <div
-                key={k}
-                className="w-4 h-4 rounded-full border"
-                style={{
-                  background: color,
-                  borderColor: "rgba(255,255,255,0.2)",
-                }}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+const allFilters = ["All", "Web Design", "Development", "Branding", "Motion & 3D"];
 
 export default function Prototypes() {
   useScrollReveal();
   useRevealOnMount(300);
-  const [activeIndustry, setActiveIndustry] = useState("All");
+  const [activeFilter, setActiveFilter] = useState("All");
 
-  const filtered = activeIndustry === "All"
-    ? prototypes
-    : prototypes.filter(p => p.industry === activeIndustry);
+  const filtered = activeFilter === "All"
+    ? industries
+    : industries.filter(p => p.tags.includes(activeFilter));
 
   return (
-    <div className="relative pt-20" style={{ background: "#030305" }}>
-      {/* ─── PAGE HERO ─── */}
-      <section className="relative min-h-[55vh] flex items-center overflow-hidden">
+    <div>
+      {/* ─── HERO (dark) ─── */}
+      <section className="rivr-dark-section relative min-h-[55vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20">
         <div className="absolute inset-0 z-0">
-          <Canvas
-            camera={{ position: [0, 0, 4], fov: 60 }}
-            gl={{ antialias: true, alpha: true }}
-            style={{ background: "transparent" }}
-          >
-            <ParticleField count={1000} size={0.01} mouseInfluence={0.2} />
-            <FloatingOrb radius={1.2} position={[-3, 0.5, -2]} speed={0.3} amplitude={0.15} />
-            <FloatingOrb radius={0.6} position={[3.5, -0.5, -1]} speed={0.5} amplitude={0.2} color="#ffffff" />
+          <Canvas camera={{ position: [0, 0, 4], fov: 60 }} gl={{ antialias: true, alpha: true }}>
+            <ParticleField count={700} size={0.009} color="#4F46E5" />
+            <FloatingOrb radius={1.3} position={[3, 0.5, -1.5]} speed={0.3} amplitude={0.12} color="#818CF8" />
           </Canvas>
         </div>
         <div
           className="absolute inset-0 z-1 pointer-events-none"
-          style={{
-            background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #030305 80%)",
-          }}
+          style={{ background: "radial-gradient(ellipse 90% 80% at 30% 60%, transparent 0%, #0F0F14 100%)" }}
         />
-
-        <div className="container relative z-10 py-20">
-          <div className="rivr-label mb-6 fade-up flex items-center gap-3">
-            <span className="glow-rule" style={{ width: "30px" }} />
-            Industry Prototypes
-          </div>
+        <div className="container relative z-10 pt-28">
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Prototype Showcase</div>
           <h1
-            className="rivr-display mb-8 fade-up"
-            style={{ fontSize: "clamp(3rem, 7vw, 7rem)", lineHeight: "0.95", transitionDelay: "0.1s" }}
+            className="rivr-display mb-6 fade-up"
+            style={{ color: "#F0F2F8", transitionDelay: "0.1s", maxWidth: "700px" }}
           >
-            <span style={{ color: "#F0F2F8" }}>Built for</span>
-            <br />
-            <span className="gradient-text">every industry.</span>
+            Every site is built<br />
+            from <span style={{ color: "#818CF8", fontStyle: "italic" }}>scratch.</span>
           </h1>
           <p
-            className="rivr-body text-lg max-w-xl fade-up"
-            style={{ transitionDelay: "0.2s" }}
+            className="rivr-body max-w-lg fade-up"
+            style={{ transitionDelay: "0.2s", color: "rgba(240,242,248,0.65)" }}
           >
-            Explore our prototype library — a showcase of what's possible across
-            industries. Each one demonstrates our approach to design, performance, and storytelling.
+            No templates. Each design is custom-crafted for the client's industry and brand.
+            Here's a sample of what's possible across 8 industries.
           </p>
         </div>
       </section>
 
       {/* ─── FILTER BAR ─── */}
       <section
-        className="relative z-10 py-6 sticky top-16 md:top-20"
+        className="py-5 sticky top-16 md:top-20 z-30"
         style={{
-          background: "rgba(3,3,5,0.95)",
+          background: "rgba(255,255,255,0.95)",
           backdropFilter: "blur(20px)",
-          borderBottom: "1px solid rgba(255,255,255,0.06)",
-          zIndex: 30,
+          borderBottom: "1px solid rgba(0,0,0,0.07)",
         }}
       >
         <div className="container">
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
-            {industries.map((ind) => (
+            {allFilters.map((tag) => (
               <button
-                key={ind}
-                onClick={() => setActiveIndustry(ind)}
-                className="flex-shrink-0 px-4 py-2 text-sm transition-all duration-300"
+                key={tag}
+                onClick={() => setActiveFilter(tag)}
+                className="flex-shrink-0 px-4 py-1.5 text-xs transition-all duration-300"
                 style={{
                   fontFamily: "'DM Sans', sans-serif",
-                  fontWeight: activeIndustry === ind ? 500 : 400,
-                  color: activeIndustry === ind ? "#030305" : "rgba(240,242,248,0.5)",
-                  background: activeIndustry === ind ? "#4DFFBF" : "transparent",
-                  border: `1px solid ${activeIndustry === ind ? "#4DFFBF" : "rgba(255,255,255,0.1)"}`,
+                  fontWeight: activeFilter === tag ? 600 : 400,
+                  color: activeFilter === tag ? "#FFFFFF" : "#6B7280",
+                  background: activeFilter === tag ? "#4F46E5" : "transparent",
+                  border: `1px solid ${activeFilter === tag ? "#4F46E5" : "rgba(0,0,0,0.1)"}`,
                   letterSpacing: "0.02em",
+                  borderRadius: "2px",
                 }}
               >
-                {ind}
+                {tag}
               </button>
             ))}
           </div>
@@ -283,98 +175,107 @@ export default function Prototypes() {
       </section>
 
       {/* ─── PROTOTYPE GRID ─── */}
-      <section className="relative z-10 py-16" style={{ background: "#030305" }}>
+      <section className="py-14 md:py-20" style={{ background: "#FFFFFF" }}>
         <div className="container">
-          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-10">
             {filtered.map((proto, i) => (
               <div
                 key={proto.title}
                 className="group fade-up"
-                style={{ transitionDelay: `${(i % 3) * 0.1}s` }}
+                style={{ transitionDelay: `${(i % 4) * 0.08}s` }}
               >
-                {/* Browser mockup */}
-                <div className="mb-5 transition-transform duration-500 group-hover:-translate-y-2">
-                  <BrowserMockup prototype={proto} />
+                {/* Browser Mockup */}
+                <div className="browser-mockup mb-4">
+                  {/* Chrome bar */}
+                  <div className="browser-chrome">
+                    <div className="browser-dot" style={{ background: "#FF5F57" }} />
+                    <div className="browser-dot" style={{ background: "#FEBC2E" }} />
+                    <div className="browser-dot" style={{ background: "#28C840" }} />
+                    <div className="browser-url">{proto.url}</div>
+                    <ExternalLink size={10} style={{ color: "#9CA3AF", marginLeft: "0.25rem" }} />
+                  </div>
+                  {/* Screenshot */}
+                  <div
+                    className="relative overflow-hidden"
+                    style={{ height: "240px", background: "#F3F4F6" }}
+                  >
+                    <img
+                      src={proto.img}
+                      alt={`${proto.title} website preview`}
+                      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    {/* Hover overlay */}
+                    <div
+                      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center"
+                      style={{ background: "rgba(79,70,229,0.12)" }}
+                    >
+                      <div
+                        className="px-4 py-2 text-xs font-semibold"
+                        style={{
+                          background: "#4F46E5",
+                          color: "#FFFFFF",
+                          fontFamily: "'Space Mono', monospace",
+                          letterSpacing: "0.08em",
+                          borderRadius: "2px",
+                        }}
+                      >
+                        {proto.result}
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
-                {/* Info */}
-                <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span
-                      className="inline-flex items-center gap-1.5 px-2 py-1"
+                {/* Card info */}
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1.5">
+                      <span className="rivr-label" style={{ fontSize: "0.58rem", color: "#4F46E5" }}>
+                        {proto.industry}
+                      </span>
+                      <span style={{ color: "rgba(0,0,0,0.15)", fontSize: "0.7rem" }}>·</span>
+                      <span className="rivr-label" style={{ fontSize: "0.58rem", color: "#9CA3AF" }}>
+                        {proto.tagline}
+                      </span>
+                    </div>
+                    <h3
+                      className="mb-2 transition-colors duration-300 group-hover:text-[#4F46E5]"
                       style={{
-                        background: "rgba(77,255,191,0.08)",
-                        border: "1px solid rgba(77,255,191,0.2)",
-                        fontFamily: "'Space Mono', monospace",
-                        fontSize: "0.6rem",
-                        color: "#4DFFBF",
-                        letterSpacing: "0.1em",
-                        textTransform: "uppercase",
+                        fontFamily: "'Syne', sans-serif",
+                        fontWeight: 700,
+                        fontSize: "1rem",
+                        color: "#111118",
                       }}
                     >
-                      <Monitor size={9} />
-                      {proto.industry}
-                    </span>
-                    <div className="flex gap-1">
-                      {proto.tags.map((tag, j) => (
+                      {proto.title}
+                    </h3>
+                    <p className="rivr-body" style={{ fontSize: "0.85rem" }}>
+                      {proto.desc}
+                    </p>
+                    {/* Tags */}
+                    <div className="flex flex-wrap gap-1.5 mt-3">
+                      {proto.tags.map((tag) => (
                         <span
-                          key={j}
+                          key={tag}
+                          className="px-2 py-0.5"
                           style={{
-                            fontFamily: "'Space Mono', monospace",
-                            fontSize: "0.55rem",
-                            color: "rgba(240,242,248,0.25)",
-                            letterSpacing: "0.08em",
+                            background: "rgba(79,70,229,0.07)",
+                            color: "#4F46E5",
+                            fontFamily: "'DM Sans', sans-serif",
+                            borderRadius: "2px",
+                            fontSize: "0.72rem",
                           }}
                         >
-                          {j > 0 ? " · " : ""}{tag}
+                          {tag}
                         </span>
                       ))}
                     </div>
                   </div>
-
-                  <h3
-                    className="rivr-heading text-xl mb-2 transition-colors duration-300 group-hover:text-[#4DFFBF]"
-                    style={{ color: "#F0F2F8" }}
-                  >
-                    {proto.title}
-                  </h3>
-                  <p className="rivr-body text-sm mb-4">{proto.desc}</p>
-
-                  {/* Page elements */}
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {proto.elements.map((el, j) => (
-                      <span
-                        key={j}
-                        className="px-2 py-0.5 text-xs"
-                        style={{
-                          background: "rgba(255,255,255,0.04)",
-                          border: "1px solid rgba(255,255,255,0.08)",
-                          fontFamily: "'DM Sans', sans-serif",
-                          color: "rgba(240,242,248,0.4)",
-                        }}
-                      >
-                        {el}
-                      </span>
-                    ))}
-                  </div>
-
-                  <Link href="/contact">
-                    <button
-                      className="flex items-center gap-2 text-sm transition-colors duration-300 hover:text-[#4DFFBF]"
-                      style={{
-                        fontFamily: "'Syne', sans-serif",
-                        fontWeight: 600,
-                        color: "rgba(240,242,248,0.5)",
-                        letterSpacing: "0.03em",
-                        background: "none",
-                        border: "none",
-                        padding: 0,
-                      }}
-                    >
-                      Request This Style
-                      <ExternalLink size={12} />
-                    </button>
-                  </Link>
+                  <ArrowRight
+                    size={16}
+                    className="flex-shrink-0 mt-6 transition-all duration-300 group-hover:translate-x-1"
+                    style={{ color: "#4F46E5" }}
+                  />
                 </div>
               </div>
             ))}
@@ -382,57 +283,29 @@ export default function Prototypes() {
         </div>
       </section>
 
-      {/* ─── CUSTOM REQUEST CTA ─── */}
-      <section
-        className="relative z-10 py-24"
-        style={{
-          borderTop: "1px solid rgba(255,255,255,0.06)",
-          background: "#080810",
-        }}
-      >
-        <div className="container">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="rivr-label mb-6 fade-up">Don't See Your Industry?</div>
-              <h2
-                className="rivr-heading mb-6 fade-up"
-                style={{ fontSize: "clamp(2rem, 4vw, 3rem)", transitionDelay: "0.1s" }}
-              >
-                We build for
-                <br />
-                <span className="rivr-accent">any sector.</span>
-              </h2>
-              <p className="rivr-body mb-8 fade-up" style={{ transitionDelay: "0.2s" }}>
-                These prototypes are just a starting point. Every project we take on is
-                custom-built from the ground up — no templates, no shortcuts.
-              </p>
-              <Link href="/contact">
-                <button className="rivr-btn-primary fade-up" style={{ transitionDelay: "0.3s" }}>
-                  Request a Custom Prototype
-                  <ArrowRight size={14} />
-                </button>
-              </Link>
-            </div>
-
-            <div className="grid grid-cols-2 gap-4">
-              {["Nonprofit", "Education", "Government", "Sports", "Entertainment", "Food & Beverage", "Architecture", "Fashion"].map((sector, i) => (
-                <div
-                  key={i}
-                  className="rivr-card p-4 fade-up"
-                  style={{ transitionDelay: `${i * 0.05}s` }}
-                >
-                  <span
-                    style={{
-                      fontFamily: "'DM Sans', sans-serif",
-                      fontSize: "0.875rem",
-                      color: "rgba(240,242,248,0.5)",
-                    }}
-                  >
-                    {sector}
-                  </span>
-                </div>
-              ))}
-            </div>
+      {/* ─── CTA (dark) ─── */}
+      <section className="rivr-dark-section py-20 md:py-24">
+        <div className="container text-center">
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Your Industry</div>
+          <h2
+            className="rivr-heading mb-5 fade-up mx-auto"
+            style={{ transitionDelay: "0.1s", color: "#F0F2F8", maxWidth: "520px" }}
+          >
+            Don't see your industry?<br />We've built for it.
+          </h2>
+          <p
+            className="rivr-body mb-8 fade-up mx-auto"
+            style={{ transitionDelay: "0.2s", color: "rgba(240,242,248,0.55)", maxWidth: "400px" }}
+          >
+            Every project starts with a conversation. Tell us about your business and we'll show you what's possible.
+          </p>
+          <div className="flex flex-wrap justify-center gap-3 fade-up" style={{ transitionDelay: "0.3s" }}>
+            <Link href="/contact">
+              <button className="rivr-btn-primary">Start a Project <ArrowRight size={14} /></button>
+            </Link>
+            <Link href="/pricing">
+              <button className="rivr-btn-ghost-light">View Pricing</button>
+            </Link>
           </div>
         </div>
       </section>

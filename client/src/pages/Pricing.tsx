@@ -101,9 +101,9 @@ export default function Pricing() {
   const [billingType] = useState<"project">("project");
 
   return (
-    <div className="relative pt-20" style={{ background: "#030305" }}>
+    <div>
       {/* ─── PAGE HERO ─── */}
-      <section className="relative min-h-[55vh] flex items-center overflow-hidden">
+      <section className="rivr-dark-section relative min-h-[55vh] flex flex-col justify-end overflow-hidden pb-16 md:pb-20">
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, 4], fov: 60 }}
@@ -117,28 +117,22 @@ export default function Pricing() {
         <div
           className="absolute inset-0 z-1 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #030305 80%)",
+            background: "radial-gradient(ellipse 90% 90% at 50% 50%, transparent 0%, #0F0F14 80%)",
           }}
         />
 
         <div className="container relative z-10 py-20">
-          <div className="rivr-label mb-6 fade-up flex items-center gap-3">
-            <span className="glow-rule" style={{ width: "30px" }} />
-            Pricing
-          </div>
+          <div className="rivr-label mb-4 fade-up" style={{ color: "#818CF8" }}>Pricing</div>
           <h1
-            className="rivr-display mb-8 fade-up"
-            style={{ fontSize: "clamp(3rem, 7vw, 7rem)", lineHeight: "0.95", transitionDelay: "0.1s" }}
+            className="rivr-display mb-6 fade-up"
+            style={{ color: "#F0F2F8", transitionDelay: "0.1s", maxWidth: "680px" }}
           >
-            <span style={{ color: "#F0F2F8" }}>Transparent</span>
-            <br />
-            <span className="gradient-text">pricing.</span>
-            <br />
-            <span style={{ color: "#F0F2F8" }}>Real value.</span>
+            Transparent pricing.<br />
+            <span style={{ color: "#818CF8" }}>Real value.</span>
           </h1>
           <p
-            className="rivr-body text-lg max-w-xl fade-up"
-            style={{ transitionDelay: "0.2s" }}
+            className="rivr-body max-w-xl fade-up"
+            style={{ transitionDelay: "0.2s", color: "rgba(240,242,248,0.65)" }}
           >
             No hidden fees, no surprise invoices. Every engagement starts with a clear scope
             and a price you can plan around.
@@ -147,7 +141,7 @@ export default function Pricing() {
       </section>
 
       {/* ─── PRICING CARDS ─── */}
-      <section className="relative z-10 py-24" style={{ background: "#030305" }}>
+      <section className="relative z-10 py-24" style={{ background: "#FFFFFF" }}>
         <div className="container">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {plans.map((plan, i) => (
@@ -157,11 +151,11 @@ export default function Pricing() {
                 style={{
                   transitionDelay: `${i * 0.1}s`,
                   border: plan.highlight
-                    ? "1px solid rgba(77,255,191,0.4)"
-                    : "1px solid rgba(255,255,255,0.07)",
+                    ? "1px solid rgba(79,70,229,0.35)"
+                    : "1px solid rgba(0,0,0,0.08)",
                   background: plan.highlight
-                    ? "rgba(14,14,26,0.95)"
-                    : "rgba(8,8,16,0.8)",
+                    ? "#4F46E5"
+                    : "#FFFFFF",
                   padding: "2.5rem",
                   transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
                 }}
@@ -171,7 +165,7 @@ export default function Pricing() {
                   <div
                     className="absolute inset-0 pointer-events-none"
                     style={{
-                      boxShadow: "0 0 60px rgba(77,255,191,0.08), inset 0 0 60px rgba(77,255,191,0.03)",
+                      boxShadow: "0 0 60px rgba(79,70,229,0.08), inset 0 0 60px rgba(79,70,229,0.03)",
                     }}
                   />
                 )}
@@ -182,11 +176,11 @@ export default function Pricing() {
                     <span
                       className="px-3 py-1 text-xs"
                       style={{
-                        background: plan.highlight ? "#4DFFBF" : "rgba(255,255,255,0.08)",
-                        color: plan.highlight ? "#030305" : "rgba(240,242,248,0.5)",
+                        background: plan.highlight ? "rgba(255,255,255,0.2)" : "rgba(79,70,229,0.07)",
+                        color: plan.highlight ? "#FFFFFF" : "#4F46E5",
                         fontFamily: "'Space Mono', monospace",
                         letterSpacing: "0.1em",
-                        textTransform: "uppercase",
+                        textTransform: "uppercase" as const,
                         fontSize: "0.6rem",
                       }}
                     >
@@ -197,7 +191,7 @@ export default function Pricing() {
 
                 <h3
                   className="rivr-heading text-2xl mb-2"
-                  style={{ color: plan.highlight ? "#4DFFBF" : "#F0F2F8" }}
+                  style={{ color: plan.highlight ? "#FFFFFF" : "#111118" }}
                 >
                   {plan.name}
                 </h3>
@@ -217,7 +211,7 @@ export default function Pricing() {
                         style={{
                           fontFamily: "'Space Mono', monospace",
                           fontSize: "0.7rem",
-                          color: "rgba(240,242,248,0.3)",
+                          color: plan.highlight ? "rgba(255,255,255,0.6)" : "#9CA3AF",
                         }}
                       >
                         / project
@@ -227,13 +221,13 @@ export default function Pricing() {
                     <div>
                       <span
                         className="rivr-heading"
-                        style={{ fontSize: "clamp(2rem, 4vw, 2.5rem)", color: "#4DFFBF" }}
+                        style={{ fontSize: "clamp(2rem, 4vw, 2.5rem)", color: "#4F46E5" }}
                       >
                         Custom
                       </span>
                       <p
                         className="rivr-body text-xs mt-1"
-                        style={{ color: "rgba(240,242,248,0.4)" }}
+                        style={{ color: "#9CA3AF" }}
                       >
                         Scoped to your project
                       </p>
@@ -244,7 +238,7 @@ export default function Pricing() {
                 {/* CTA */}
                 <Link href="/contact">
                   <button
-                    className={plan.highlight ? "rivr-btn-primary w-full justify-center mb-8" : "rivr-btn-ghost w-full justify-center mb-8"}
+                    className={plan.highlight ? "rivr-btn-ghost-light w-full justify-center mb-8" : "rivr-btn-primary w-full justify-center mb-8"}
                   >
                     {plan.price.project ? "Get Started" : "Request a Quote"}
                     <ArrowRight size={14} />
@@ -254,9 +248,9 @@ export default function Pricing() {
                 {/* Features */}
                 <div
                   className="pt-6"
-                  style={{ borderTop: "1px solid rgba(255,255,255,0.07)" }}
+                  style={{ borderTop: "1px solid rgba(0,0,0,0.08)" }}
                 >
-                  <p className="rivr-label mb-4" style={{ fontSize: "0.6rem", color: "rgba(240,242,248,0.3)" }}>
+                  <p className="rivr-label mb-4" style={{ fontSize: "0.6rem", color: plan.highlight ? "rgba(255,255,255,0.5)" : "#9CA3AF" }}>
                     Included
                   </p>
                   <ul className="space-y-3">
@@ -264,12 +258,12 @@ export default function Pricing() {
                       <li key={j} className="flex items-center gap-3">
                         {feature ? (
                           <>
-                            <Check size={12} style={{ color: "#4DFFBF", flexShrink: 0 }} />
+                            <Check size={12} style={{ color: "#4F46E5", flexShrink: 0 }} />
                             <span
                               style={{
                                 fontFamily: "'DM Sans', sans-serif",
                                 fontSize: "0.875rem",
-                                color: "rgba(240,242,248,0.65)",
+                                color: plan.highlight ? "rgba(255,255,255,0.85)" : "#4B5563",
                               }}
                             >
                               {feature}
@@ -277,12 +271,12 @@ export default function Pricing() {
                           </>
                         ) : (
                           <>
-                            <Minus size={12} style={{ color: "rgba(255,255,255,0.15)", flexShrink: 0 }} />
+                            <Minus size={12} style={{ color: plan.highlight ? "rgba(255,255,255,0.2)" : "rgba(0,0,0,0.15)", flexShrink: 0 }} />
                             <span
                               style={{
                                 fontFamily: "'DM Sans', sans-serif",
                                 fontSize: "0.875rem",
-                                color: "rgba(240,242,248,0.2)",
+                                color: plan.highlight ? "rgba(255,255,255,0.3)" : "rgba(0,0,0,0.25)",
                               }}
                             >
                               Not included
@@ -300,7 +294,7 @@ export default function Pricing() {
       </section>
 
       {/* ─── COMPARISON TABLE ─── */}
-      <section className="relative z-10 py-24" style={{ background: "#080810" }}>
+      <section className="relative z-10 py-24" style={{ background: "#F8F9FA" }}>
         <div className="container">
           <div className="rivr-label mb-6 fade-up">Feature Comparison</div>
           <h2
@@ -315,13 +309,13 @@ export default function Pricing() {
           <div className="overflow-x-auto">
             <table className="w-full fade-up" style={{ transitionDelay: "0.2s" }}>
               <thead>
-                <tr style={{ borderBottom: "1px solid rgba(255,255,255,0.07)" }}>
+                <tr style={{ borderBottom: "1px solid rgba(0,0,0,0.08)" }}>
                   <th
                     className="text-left pb-4 pr-8"
                     style={{
                       fontFamily: "'Space Mono', monospace",
                       fontSize: "0.65rem",
-                      color: "rgba(240,242,248,0.3)",
+                      color: "#9CA3AF",
                       fontWeight: 400,
                       letterSpacing: "0.1em",
                       textTransform: "uppercase",
@@ -336,7 +330,7 @@ export default function Pricing() {
                       style={{
                         fontFamily: "'Syne', sans-serif",
                         fontSize: "0.875rem",
-                        color: plan.highlight ? "#4DFFBF" : "#F0F2F8",
+                        color: plan.highlight ? "#FFFFFF" : "#111118",
                         fontWeight: 700,
                       }}
                     >
@@ -349,14 +343,14 @@ export default function Pricing() {
                 {featureComparison.map((row, i) => (
                   <tr
                     key={i}
-                    style={{ borderBottom: "1px solid rgba(255,255,255,0.04)" }}
+                    style={{ borderBottom: "1px solid rgba(0,0,0,0.08)" }}
                   >
                     <td
                       className="py-4 pr-8"
                       style={{
                         fontFamily: "'DM Sans', sans-serif",
                         fontSize: "0.875rem",
-                        color: "rgba(240,242,248,0.6)",
+                        color: "#4B5563",
                       }}
                     >
                       {row.feature}
@@ -364,15 +358,15 @@ export default function Pricing() {
                     {[row.launchpad, row.signature, row.flagship].map((val, j) => (
                       <td key={j} className="py-4 px-4 text-center">
                         {val === true ? (
-                          <Check size={14} className="mx-auto" style={{ color: "#4DFFBF" }} />
+                          <Check size={14} className="mx-auto" style={{ color: "#4F46E5" }} />
                         ) : val === false ? (
-                          <Minus size={14} className="mx-auto" style={{ color: "rgba(255,255,255,0.15)" }} />
+                          <Minus size={14} className="mx-auto" style={{ color: "rgba(0,0,0,0.2)" }} />
                         ) : (
                           <span
                             style={{
                               fontFamily: "'DM Sans', sans-serif",
                               fontSize: "0.75rem",
-                              color: "rgba(240,242,248,0.5)",
+                              color: "#6B7280",
                             }}
                           >
                             {val}
@@ -389,7 +383,7 @@ export default function Pricing() {
       </section>
 
       {/* ─── ADD-ONS ─── */}
-      <section className="relative z-10 py-24" style={{ background: "#030305" }}>
+      <section className="relative z-10 py-24" style={{ background: "#FFFFFF" }}>
         <div className="container">
           <div className="rivr-label mb-6 fade-up">Add-Ons</div>
           <h2
@@ -411,13 +405,13 @@ export default function Pricing() {
                 <div className="flex items-start justify-between mb-3">
                   <h3
                     className="rivr-heading text-lg"
-                    style={{ color: "#F0F2F8" }}
+                    style={{ color: "#111118" }}
                   >
                     {addon.name}
                   </h3>
                   <span
                     className="rivr-label flex-shrink-0 ml-4"
-                    style={{ fontSize: "0.65rem", color: "#4DFFBF" }}
+                    style={{ fontSize: "0.65rem", color: "#4F46E5" }}
                   >
                     {addon.price}
                   </span>
@@ -430,7 +424,7 @@ export default function Pricing() {
       </section>
 
       {/* ─── CTA ─── */}
-      <section className="relative z-10 py-32 overflow-hidden" style={{ background: "#080810" }}>
+      <section className="relative z-10 py-32 overflow-hidden" style={{ background: "#F8F9FA" }}>
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, 4], fov: 60 }}
