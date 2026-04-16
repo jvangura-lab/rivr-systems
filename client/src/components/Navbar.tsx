@@ -1,13 +1,14 @@
 /*
- * RIVR Systems — Navbar v3
- * Design: "Signal" Light — Always white/frosted, no dark hero mode
- * Routes: /work removed, /our-work added
- * Font: Barlow Condensed for logo
+ * RIVR Systems — Navbar v4
+ * Design: "Signal" Light — Always white/frosted
+ * Logo: 3D rotating "RIVR." via inline Canvas
  */
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, lazy, Suspense } from "react";
 import { Link, useLocation } from "wouter";
 import { Menu, X } from "lucide-react";
+
+const NavLogo3D = lazy(() => import("@/components/three/NavLogo3D"));
 
 const navLinks = [
   { href: "/about", label: "About" },
@@ -17,6 +18,24 @@ const navLinks = [
   { href: "/process", label: "Process" },
   { href: "/contact", label: "Contact" },
 ];
+
+/* Flat fallback logo — shown while 3D loads or on very slow devices */
+function FlatLogo() {
+  return (
+    <span
+      style={{
+        fontFamily: "'Barlow Condensed', sans-serif",
+        fontWeight: 800,
+        fontSize: "1.15rem",
+        letterSpacing: "0.08em",
+        textTransform: "uppercase",
+        color: "#111118",
+      }}
+    >
+      RIVR<span style={{ color: "#4F46E5" }}>.</span>
+    </span>
+  );
+}
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
@@ -34,7 +53,6 @@ export default function Navbar() {
     window.scrollTo(0, 0);
   }, [location]);
 
-  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => { document.body.style.overflow = ""; };
@@ -56,35 +74,12 @@ export default function Navbar() {
         <div className="container">
           <div className="flex items-center justify-between h-14 md:h-16">
 
-            {/* Logo */}
+            {/* 3D Logo */}
             <Link href="/">
-              <div className="flex items-center gap-2.5 group">
-                <div className="relative w-7 h-7">
-                  <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                    <path
-                      d="M4 8 L14 8 Q22 8 22 14 Q22 20 14 20 L10 20 L20 28"
-                      stroke="#4F46E5"
-                      strokeWidth="2.5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      fill="none"
-                    />
-                    <circle cx="22" cy="14" r="2" fill="#4F46E5" opacity="0.7" />
-                  </svg>
-                </div>
-                <span
-                  style={{
-                    fontFamily: "'Barlow Condensed', sans-serif",
-                    fontWeight: 800,
-                    fontSize: "1.15rem",
-                    letterSpacing: "0.08em",
-                    textTransform: "uppercase",
-                    color: "#111118",
-                    transition: "color 0.3s",
-                  }}
-                >
-                  RIVR<span style={{ color: "#4F46E5" }}>.</span>
-                </span>
+              <div className="flex items-center group" style={{ height: 36 }}>
+                <Suspense fallback={<FlatLogo />}>
+                  <NavLogo3D width={110} height={36} />
+                </Suspense>
               </div>
             </Link>
 
@@ -151,18 +146,7 @@ export default function Navbar() {
       >
         {/* Close button */}
         <div className="flex justify-between items-center px-5 h-14 border-b" style={{ borderColor: "rgba(0,0,0,0.07)" }}>
-          <span
-            style={{
-              fontFamily: "'Barlow Condensed', sans-serif",
-              fontWeight: 800,
-              fontSize: "1.1rem",
-              letterSpacing: "0.08em",
-              textTransform: "uppercase",
-              color: "#111118",
-            }}
-          >
-            RIVR<span style={{ color: "#4F46E5" }}>.</span>
-          </span>
+          <FlatLogo />
           <button
             onClick={() => setMenuOpen(false)}
             style={{ color: "#4B5563" }}

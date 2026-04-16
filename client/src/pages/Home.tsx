@@ -12,7 +12,6 @@ import ParticleField from "@/components/three/ParticleField";
 import WireframeGrid from "@/components/three/WireframeGrid";
 import FloatingOrb from "@/components/three/FloatingOrb";
 import FluidMesh from "@/components/three/FluidMesh";
-import RivrLogo3D from "@/components/three/RivrLogo3D";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
 import { useIsMobile } from "@/hooks/useMobile";
 import { ArrowRight, ChevronDown, TrendingUp, Search, Globe, Zap, Shield, Eye, Code2, Layers } from "lucide-react";
@@ -232,21 +231,14 @@ export default function Home() {
             gl={{ antialias: true, alpha: true }}
             style={{ background: "transparent" }}
           >
-            <WireframeGrid color="#4F46E5" opacity={0.08} />
-            <ParticleField count={isMobile ? 300 : 700} size={0.007} color="#4F46E5" />
-            {/* RIVR logo — centered on mobile, right-shifted on desktop */}
-            <RivrLogo3D
-              color="#4F46E5"
-              position={isMobile ? [0, -0.2, -0.5] : [1.6, 0, -1.2]}
-              scale={isMobile ? 0.4 : 0.65}
-              rotationSpeed={0.25}
-            />
-            {/* Orbs — centered on mobile */}
+            <WireframeGrid color="#4F46E5" opacity={0.06} />
+            <ParticleField count={isMobile ? 200 : 600} size={0.006} color="#4F46E5" />
+            {/* Single orb — centered and pushed back on mobile, right-shifted on desktop */}
             <FloatingOrb
-              radius={isMobile ? 0.6 : 1.0}
-              position={isMobile ? [0, 1.2, -1] : [2.4, 0.3, -1]}
+              radius={isMobile ? 0.5 : 1.0}
+              position={isMobile ? [0, 0.8, -2] : [2.4, 0.3, -1]}
               speed={0.28}
-              amplitude={0.1}
+              amplitude={0.08}
               color="#4F46E5"
             />
             {!isMobile && (
