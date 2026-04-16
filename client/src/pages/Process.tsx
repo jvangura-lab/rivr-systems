@@ -17,11 +17,11 @@ const steps = [
   {
     num: "01",
     phase: "Discovery",
-    duration: "Week 1",
-    title: "We listen before we lead.",
-    desc: "Every great project starts with deep understanding. We immerse ourselves in your business, your audience, and your goals. We ask uncomfortable questions — the ones that reveal what you actually need, not just what you asked for.",
+    duration: "",
+    title: "We understand",
+    desc: "Every great project starts with deep understanding. We immerse ourselves in your business, your audience, and your goals. We understand where your issues currently lie and create detailed scope of the solution.",
     activities: [
-      "Stakeholder interviews",
+      "Conversational Call",
       "Competitive landscape analysis",
       "User research & persona development",
       "Technical audit of existing systems",
@@ -31,27 +31,27 @@ const steps = [
   {
     num: "02",
     phase: "Strategy",
-    duration: "Week 2",
+    duration: "",
     title: "Clarity before creativity.",
-    desc: "We translate insights into a clear strategic direction. Information architecture, content strategy, and technical planning all happen here — before a single pixel is designed. This is where we prevent expensive mistakes.",
+    desc: "We translate insights into a clear strategic direction. Information architecture, content strategy, and technical prototypes all happen here. This is where we prevent expensive mistakes.",
     activities: [
       "Information architecture",
       "Content strategy & copywriting brief",
       "Technical stack selection",
       "Project roadmap & timeline",
-      "Design direction presentation",
+      "Prototype design",
     ],
   },
   {
     num: "03",
     phase: "Design",
-    duration: "Weeks 3–5",
+    duration: "",
     title: "Where vision becomes visual.",
-    desc: "We design in high fidelity from day one. No low-res mockups, no placeholder content. You see exactly what you're getting — and we iterate until it's right. Every interaction, every animation, every state is considered.",
+    desc: "We design in high fidelity, according to plan. You see exactly what you're getting, and we revise until it's right. Every interaction, every animation, every state is considered.",
     activities: [
-      "Moodboard & style exploration",
-      "Component library creation",
-      "Full-page design in Figma",
+      "Design & style exploration",
+      "3d motion creation",
+      "Full-site design",
       "Responsive breakpoint design",
       "Prototype & interaction design",
     ],
@@ -61,7 +61,7 @@ const steps = [
     phase: "Build",
     duration: "Weeks 5–10",
     title: "Precision engineering.",
-    desc: "We build exactly what was designed — no shortcuts, no 'close enough.' Performance is baked in from the start: optimized assets, clean code, and rigorous testing across devices and browsers.",
+    desc: "Performance is measured: optimized assets, clean code, and rigorous testing across devices and browsers.",
     activities: [
       "Component development",
       "3D & animation implementation",
@@ -73,15 +73,15 @@ const steps = [
   {
     num: "05",
     phase: "Launch",
-    duration: "Week 11",
+    duration: "",
     title: "Deployed with confidence.",
-    desc: "Launch day is not the end — it's the beginning. We handle deployment, DNS configuration, analytics setup, and post-launch monitoring. We stay close for the first 30 days to ensure everything performs as expected.",
+    desc: "Launch day is not the end, it's the beginning. We handle deployment, DNS configuration, analytics setup, and post-launch monitoring. We stay close during our retainer period to ensure everything performs as expected.",
     activities: [
       "Staging environment review",
       "Performance benchmarking",
       "SEO & analytics configuration",
       "Production deployment",
-      "30-day post-launch support",
+      "Integrated Workflows",
     ],
   },
 ];
@@ -89,19 +89,19 @@ const steps = [
 const faqs = [
   {
     q: "How long does a typical project take?",
-    a: "Most projects run 8–12 weeks from kickoff to launch. Complex builds with custom 3D or extensive functionality may take longer. We'll give you a precise timeline during discovery.",
+    a: "Most projects run 1-3 weeks from kickoff to launch. Complex builds with custom 3D or extensive functionality may take longer. We'll give you a precise timeline during discovery. We want to ensure quality over fast turnovers.",
   },
   {
     q: "Do you work with clients remotely?",
-    a: "Entirely. Our team is distributed and we've built a remote-first process that keeps communication tight and projects moving. We use async video updates, weekly syncs, and shared project boards.",
+    a: "Entirely. Our team is distributed and we've built a remote-first process that keeps communication tight and projects moving. We create and manage project plan on calls, and send weekly reports during our retainer period. ",
   },
   {
     q: "What if I need changes after launch?",
-    a: "All projects include 30 days of post-launch support. For ongoing work, we offer retainer packages that give you priority access to our team.",
+    a: "All projects include a post-launch support period. For ongoing work, we offer retainer packages that give you priority access to our team.",
   },
   {
     q: "Can I be involved in the design process?",
-    a: "Absolutely — we prefer it. We share work early and often, and we build in structured feedback rounds at every phase. Your input makes the work better.",
+    a: "Absolutely, we prefer it. We share work early and often, and we build in structured feedback rounds at every phase. Your input makes the work better.",
   },
 ];
 
@@ -143,8 +143,7 @@ export default function Process() {
             className="rivr-body max-w-xl fade-up"
             style={{ transitionDelay: "0.2s" }}
           >
-            A repeatable, battle-tested process that delivers exceptional results —
-            every time, for every client.
+            A process that delivers performance and exceptional results for every client.
           </p>
         </div>
       </section>
