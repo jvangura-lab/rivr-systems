@@ -17,8 +17,8 @@ const services = [
   {
     num: "01",
     title: "Web Design",
-    tagline: "Interfaces that feel inevitable.",
-    desc: "We design digital experiences that are as functional as they are beautiful. Every layout, every interaction, every micro-animation is considered from the perspective of your user — and your business goals.",
+    tagline: "Interfaces that work harder.",
+    desc: "We design digital experiences that are as functional as they are beautiful. Every layout, every interaction, every micro animation is considered from the perspective of your user and your business goals.",
     deliverables: [
       "UX Research & Strategy",
       "Wireframing & Prototyping",
@@ -33,7 +33,7 @@ const services = [
     num: "02",
     title: "Development",
     tagline: "Code that performs at every level.",
-    desc: "We build with modern frameworks and obsess over performance. Fast load times, clean architecture, and scalable codebases that your team can actually maintain. We don't just ship — we engineer.",
+    desc: "We engineer with modern frameworks and obsess over performance. Fast load times, clean architecture, and scalable codebases.",
     deliverables: [
       "React / Next.js Development",
       "Three.js & WebGL",
@@ -47,8 +47,8 @@ const services = [
   {
     num: "03",
     title: "Branding",
-    tagline: "Identity that communicates before you speak.",
-    desc: "A brand is more than a logo. It's the sum of every impression you make. We build cohesive identity systems — from mark to motion — that give your brand a consistent, memorable presence across every touchpoint.",
+    tagline: "Identity that communicates.",
+    desc: "A brand is more than a logo. It's the sum of every impression you make. We build cohesive identity systems, from mark to motion, that give your brand a consistent, memorable presence across every touchpoint.",
     deliverables: [
       "Brand Strategy",
       "Logo & Mark Design",
@@ -63,7 +63,7 @@ const services = [
     num: "04",
     title: "Motion & 3D",
     tagline: "Experiences that breathe.",
-    desc: "Static is forgettable. We use animation and spatial design to create experiences that feel alive — particle systems, fluid meshes, scroll-driven storytelling, and cinematic transitions that make your brand unforgettable.",
+    desc: "Static is forgettable. We use animation and spatial design to create experiences that feel alive: particle systems, fluid meshes, scroll-driven storytelling, and cinematic transitions that make your brand unforgettable.",
     deliverables: [
       "Three.js / WebGL Scenes",
       "GSAP Animations",
@@ -116,14 +116,13 @@ export default function Services() {
             style={{ color: "#111118", transitionDelay: "0.1s", maxWidth: "680px" }}
           >
             Full-spectrum<br />
-            <span style={{ color: "#4F46E5" }}>digital craft.</span>
+            <span style={{ color: "#4F46E5" }}>of our digital craft.</span>
           </h1>
           <p
             className="rivr-body max-w-xl fade-up"
             style={{ transitionDelay: "0.2s" }}
           >
-            From brand identity to live 3D experiences — everything under one roof,
-            executed by specialists who care about the outcome.
+            From brand identity to live 3D experiences, everything executed by specialists who care about the outcome.
           </p>
         </div>
       </section>
@@ -276,8 +275,7 @@ export default function Services() {
             className="rivr-body max-w-md mx-auto mb-10 fade-up"
             style={{ transitionDelay: "0.2s" }}
           >
-            We'll listen to what you're trying to achieve and recommend the right approach —
-            no pressure, no pitch.
+            We'll listen to what you're trying to achieve and give you the right approach.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 fade-up" style={{ transitionDelay: "0.3s" }}>
             <Link href="/contact">
