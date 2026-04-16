@@ -231,24 +231,22 @@ export default function Home() {
           className="absolute inset-0 z-0"
         >
           <Canvas
-            camera={{ position: [0, 0, isMobile ? 5 : 4], fov: isMobile ? 50 : 60 }}
-            gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
+            camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }}
+            gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
             style={{ background: "transparent" }}
-            dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
+            dpr={Math.min(window.devicePixelRatio, 2)}
           >
             <WireframeGrid color="#4F46E5" opacity={0.06} />
-            <ParticleField count={isMobile ? 120 : 400} size={0.006} color="#4F46E5" />
+            <ParticleField count={isMobile ? 250 : 400} size={0.006} color="#4F46E5" />
             <FloatingOrb
-              radius={isMobile ? 0.5 : 1.0}
-              detail={2}
-              position={isMobile ? [0, 0.8, -2] : [2.4, 0.3, -1]}
+              radius={isMobile ? 0.7 : 1.0}
+              detail={3}
+              position={isMobile ? [0.8, 0.6, -1] : [2.4, 0.3, -1]}
               speed={0.28}
               amplitude={0.08}
               color="#4F46E5"
             />
-            {!isMobile && (
-              <FloatingOrb radius={0.5} detail={2} position={[-2.6, -0.8, -0.5]} speed={0.45} amplitude={0.16} color="#818CF8" />
-            )}
+            <FloatingOrb radius={isMobile ? 0.35 : 0.5} detail={3} position={isMobile ? [-0.8, -0.5, -0.5] : [-2.6, -0.8, -0.5]} speed={0.45} amplitude={0.16} color="#818CF8" />
           </Canvas>
         </div>
 
@@ -767,15 +765,15 @@ export default function Home() {
       <section className="relative overflow-hidden py-20 md:py-28" style={{ background: "#F5F4FF" }}>
         <div className="absolute inset-0 z-0">
           <Canvas
-            camera={{ position: [0, 0, isMobile ? 4 : 3], fov: 50 }}
-            gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
-            dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
+            camera={{ position: [0, 0, 3], fov: 50 }}
+            gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+            dpr={Math.min(window.devicePixelRatio, 2)}
           >
             <WireframeGrid color="#4F46E5" opacity={0.07} />
-            <ParticleField count={isMobile ? 80 : 200} size={0.007} color="#4F46E5" />
+            <ParticleField count={isMobile ? 150 : 200} size={0.007} color="#4F46E5" />
             <FloatingOrb
-              radius={isMobile ? 0.5 : 0.7}
-              detail={2}
+              radius={isMobile ? 0.55 : 0.7}
+              detail={3}
               position={isMobile ? [0, 0.5, -0.5] : [2.5, 0.5, -1]}
               speed={0.35}
               amplitude={0.12}

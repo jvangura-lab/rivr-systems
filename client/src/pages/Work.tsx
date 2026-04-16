@@ -113,12 +113,12 @@ export default function Work() {
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, 4], fov: 60 }}
-            gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
-            dpr={Math.min(window.devicePixelRatio, 1.5)}
+            gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+            dpr={Math.min(window.devicePixelRatio, 2)}
             style={{ background: "transparent" }}
           >
             <ParticleField count={350} size={0.01} mouseInfluence={0.2} />
-            <FloatingOrb radius={1.5} detail={2} position={[3.5, 0, -2]} speed={0.3} amplitude={0.15} />
+            <FloatingOrb radius={1.5} detail={3} position={[3.5, 0, -2]} speed={0.3} amplitude={0.15} />
           </Canvas>
         </div>
         <div

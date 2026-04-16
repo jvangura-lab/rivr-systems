@@ -1,12 +1,12 @@
 /*
- * RIVR Systems — Wireframe Grid 3D Component v2
+ * RIVR Systems — Wireframe Grid 3D Component v3
  * Seamless infinite-scroll grid with no visible loop restart.
- * Uses two stacked grids that leapfrog each other for continuity.
- * Viewport-aware sizing ensures full coverage on desktop + mobile.
+ * Uses window.innerWidth (not R3F viewport) for true full-screen coverage.
+ * Works identically on mobile and desktop — same quality, scaled to fit.
  */
 
-import { useRef, useMemo } from "react";
-import { useFrame, useThree } from "@react-three/fiber";
+import { useRef, useMemo, useEffect, useState } from "react";
+import { useFrame } from "@react-three/fiber";
 import * as THREE from "three";
 
 interface WireframeGridProps {
@@ -25,13 +25,28 @@ export default function WireframeGrid({
   opacity = 0.08,
 }: WireframeGridProps) {
   const groupRef = useRef<THREE.Group>(null);
-  const { viewport } = useThree();
 
-  // Scale grid to always exceed viewport width with generous margin
+  // Use actual window dimensions for coverage — not R3F viewport units
+  // R3F viewport is in Three.js world units and depends on camera FOV/distance,
+  // so it doesn't reliably map to CSS pixels on wide monitors.
+  const [winWidth, setWinWidth] = useState(() => window.innerWidth);
+
+  useEffect(() => {
+    const onResize = () => setWinWidth(window.innerWidth);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  // Convert window pixel width to approximate Three.js world units.
+  // Camera is at z=4, fov=60 → visible width at z=0 ≈ 2 * tan(30°) * 4 ≈ 4.62 units per 100% viewport.
+  // We use a generous multiplier to ensure coverage at any camera distance.
+  const worldUnitsPerPixel = 0.0055; // empirically tuned for fov=60, z=4
+  const minWorldWidth = winWidth * worldUnitsPerPixel;
+
+  // Grid size: always wider than the viewport with extra margin, never smaller than prop
   const gridSize = useMemo(() => {
-    const minSize = Math.max(size, viewport.width * 1.6, 24);
-    return minSize;
-  }, [size, viewport.width]);
+    return Math.max(size, minWorldWidth * 1.4, 28);
+  }, [size, minWorldWidth]);
 
   // Cell spacing — one full cell is the seamless repeat unit
   const cellSpacing = gridSize / divisions;
@@ -59,29 +74,13 @@ export default function WireframeGrid({
     return grid;
   }, [gridSize, divisions, color, opacity]);
 
-  // Clone grids for the leapfrog pair
-  const grid1b = useMemo(() => {
-    const g = grid1.clone();
-    (g.material as THREE.LineBasicMaterial).transparent = true;
-    return g;
-  }, [grid1]);
-
-  const grid2b = useMemo(() => {
-    const g = grid2.clone();
-    (g.material as THREE.LineBasicMaterial).transparent = true;
-    return g;
-  }, [grid2]);
-
   useFrame((state) => {
     if (!groupRef.current) return;
     const time = state.clock.elapsedTime * speed;
 
     // Smooth continuous scroll: position moves forward, wraps at cellSpacing
-    // Using fract-like approach: offset = time mod cellSpacing
+    // Since the grid is periodic at cellSpacing intervals, the wrap is invisible
     const offset = ((time % cellSpacing) + cellSpacing) % cellSpacing;
-
-    // Both grid copies share the same offset — since the grid is periodic
-    // at cellSpacing intervals, the wrap is invisible
     groupRef.current.position.z = offset;
   });
 

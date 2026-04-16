@@ -19,8 +19,8 @@ export default function NotFound() {
       <div className="absolute inset-0 z-0">
         <Canvas
           camera={{ position: [0, 0, 4], fov: 60 }}
-          gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
-          dpr={Math.min(window.devicePixelRatio, 1.5)}
+          gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+          dpr={Math.min(window.devicePixelRatio, 2)}
           style={{ background: "transparent" }}
         >
           <ParticleField count={300} size={0.012} mouseInfluence={0.3} />

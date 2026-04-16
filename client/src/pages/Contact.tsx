@@ -1,7 +1,7 @@
 /*
  * RIVR Systems — Contact Page
  * Design: "Signal" — Precision Noir Minimalism
- * Interactive contact form with 3D particle background
+ * Interactive contact form connected to Formspree endpoint: https://formspree.io/f/mpqovyvp
  */
 
 import { useState } from "react";
@@ -11,7 +11,9 @@ import FloatingOrb from "@/components/three/FloatingOrb";
 import FluidMesh from "@/components/three/FluidMesh";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
 import { useIsMobile } from "@/hooks/useMobile";
-import { ArrowRight, Mail, MapPin, Clock } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Clock, Loader2 } from "lucide-react";
+
+const FORMSPREE_URL = "https://formspree.io/f/mpqovyvp";
 
 const projectTypes = [
   "Web Design",
@@ -44,11 +46,43 @@ export default function Contact() {
     message: "",
   });
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setSubmitting(true);
+    setError(null);
+
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: formState.name,
+          email: formState.email,
+          company: formState.company || "(not provided)",
+          projectType: formState.projectType || "(not specified)",
+          budget: formState.budget || "(not specified)",
+          message: formState.message,
+        }),
+      });
+
+      if (res.ok) {
+        setSubmitted(true);
+      } else {
+        const data = await res.json().catch(() => ({}));
+        setError(
+          (data as { error?: string }).error ||
+          "Something went wrong. Please try again or email us directly."
+        );
+      }
+    } catch {
+      setError("Network error. Please check your connection and try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const inputStyle = (field: string) => ({
@@ -81,13 +115,13 @@ export default function Contact() {
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }}
-            gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
-            dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
+            gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+            dpr={Math.min(window.devicePixelRatio, 2)}
             style={{ background: "transparent" }}
           >
-            <FluidMesh wireframe={true} width={isMobile ? 6 : 10} height={isMobile ? 4 : 7} segments={isMobile ? 20 : 40} amplitude={0.15} color="#4F46E5" />
-            <ParticleField count={isMobile ? 100 : 250} size={0.007} color="#4F46E5" mouseInfluence={0.15} />
-            <FloatingOrb radius={isMobile ? 0.7 : 1.2} detail={2} position={isMobile ? [0, 0.5, -1] : [3.5, 0, -2]} speed={0.3} amplitude={0.15} color="#4F46E5" />
+            <FluidMesh wireframe={true} width={isMobile ? 6 : 10} height={isMobile ? 4 : 7} segments={isMobile ? 30 : 40} amplitude={0.15} color="#4F46E5" />
+            <ParticleField count={isMobile ? 200 : 250} size={0.007} color="#4F46E5" mouseInfluence={0.15} />
+            <FloatingOrb radius={isMobile ? 0.7 : 1.2} detail={3} position={isMobile ? [0, 0.5, -1] : [3.5, 0, -2]} speed={0.3} amplitude={0.15} color="#4F46E5" />
           </Canvas>
         </div>
         <div
@@ -192,12 +226,12 @@ export default function Contact() {
                 >
                   <Canvas
                     camera={{ position: [0, 0, 3], fov: 50 }}
-                    gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
-                    dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
+                    gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+                    dpr={Math.min(window.devicePixelRatio, 2)}
                     style={{ background: "transparent" }}
                   >
-                    <FloatingOrb radius={0.8} detail={2} position={[0, 0, 0]} speed={0.4} amplitude={0.2} color="#4F46E5" />
-                    <ParticleField count={isMobile ? 80 : 150} size={0.015} mouseInfluence={0.5} />
+                    <FloatingOrb radius={0.8} detail={3} position={[0, 0, 0]} speed={0.4} amplitude={0.2} color="#4F46E5" />
+                    <ParticleField count={isMobile ? 120 : 150} size={0.015} mouseInfluence={0.5} />
                   </Canvas>
                   <div
                     className="absolute inset-0 flex items-center justify-center pointer-events-none"
@@ -360,10 +394,42 @@ export default function Contact() {
                     />
                   </div>
 
-                  <button type="submit" className="rivr-btn-primary w-full justify-center">
-                    Send Message
-                    <ArrowRight size={14} />
+                  {/* Error message */}
+                  {error && (
+                    <div
+                      style={{
+                        padding: "0.875rem 1rem",
+                        background: "rgba(239,68,68,0.06)",
+                        border: "1px solid rgba(239,68,68,0.25)",
+                        fontFamily: "'DM Sans', sans-serif",
+                        fontSize: "0.85rem",
+                        color: "#DC2626",
+                      }}
+                    >
+                      {error}
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="rivr-btn-primary w-full justify-center"
+                    style={{ opacity: submitting ? 0.7 : 1, cursor: submitting ? "not-allowed" : "pointer" }}
+                  >
+                    {submitting ? (
+                      <>
+                        <Loader2 size={14} style={{ animation: "spin 1s linear infinite" }} />
+                        Sending…
+                      </>
+                    ) : (
+                      <>
+                        Send Message
+                        <ArrowRight size={14} />
+                      </>
+                    )}
                   </button>
+
+                  <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
 
                   <p
                     className="text-center"

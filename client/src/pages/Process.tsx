@@ -117,12 +117,12 @@ export default function Process() {
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }}
-            gl={{ antialias: !isMobile, alpha: true, powerPreference: "high-performance" }}
-            dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
+            gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+            dpr={Math.min(window.devicePixelRatio, 2)}
             style={{ background: "transparent" }}
           >
-            <WireframeGrid size={24} divisions={isMobile ? 12 : 22} speed={0.4} color="#4F46E5" opacity={0.12} />
-            <ParticleField count={isMobile ? 100 : 250} size={0.008} color="#4F46E5" mouseInfluence={0.1} />
+            <WireframeGrid size={24} divisions={isMobile ? 20 : 22} speed={0.4} color="#4F46E5" opacity={0.12} />
+            <ParticleField count={isMobile ? 200 : 250} size={0.008} color="#4F46E5" mouseInfluence={0.1} />
           </Canvas>
         </div>
         <div
@@ -286,12 +286,12 @@ export default function Process() {
         <div className="absolute inset-0 z-0">
           <Canvas
             camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 60 }}
-            gl={{ antialias: false, alpha: true, powerPreference: "high-performance" }}
-            dpr={isMobile ? 1 : Math.min(window.devicePixelRatio, 1.5)}
+            gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
+            dpr={Math.min(window.devicePixelRatio, 2)}
             style={{ background: "transparent" }}
           >
-            <FloatingOrb radius={isMobile ? 1 : 1.5} detail={2} position={[0, 0, -1]} speed={0.25} amplitude={0.18} color="#4F46E5" />
-            <ParticleField count={isMobile ? 80 : 250} size={0.01} mouseInfluence={0.4} />
+            <FloatingOrb radius={isMobile ? 1 : 1.5} detail={3} position={[0, 0, -1]} speed={0.25} amplitude={0.18} color="#4F46E5" />
+            <ParticleField count={isMobile ? 180 : 250} size={0.01} mouseInfluence={0.4} />
           </Canvas>
         </div>
         <div
