@@ -11,16 +11,15 @@ import FloatingOrb from "@/components/three/FloatingOrb";
 import FluidMesh from "@/components/three/FluidMesh";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
 import { useIsMobile } from "@/hooks/useMobile";
-import { ArrowRight, Mail, MapPin, Clock, Loader2 } from "lucide-react";
+import { ArrowRight, Mail, MapPin, Clock, Loader2, Sparkles, Check, X } from "lucide-react";
+import { trpc } from "@/lib/trpc";
 
 const FORMSPREE_URL = "https://formspree.io/f/mpqovyvp";
 
 const projectTypes = [
-  "Web Design",
-  "Branding",
-  "Full Project",
-  "Retainer",
-  "Not Sure Yet",
+  "Start Up",
+  "Growth",
+  "Enterprise",
 ];
 
 const budgets = [
@@ -47,6 +46,38 @@ export default function Contact() {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [focused, setFocused] = useState<string | null>(null);
+
+  // AI text enhancer state
+  const [enhancedPreview, setEnhancedPreview] = useState<string | null>(null);
+  const [enhanceError, setEnhanceError] = useState<string | null>(null);
+
+  const enhanceMutation = trpc.contact.enhanceMessage.useMutation({
+    onSuccess: (data) => {
+      setEnhancedPreview(data.enhanced);
+      setEnhanceError(null);
+    },
+    onError: (err) => {
+      setEnhanceError(err.message || "Enhancement failed. Please try again.");
+    },
+  });
+
+  const handleEnhance = () => {
+    setEnhancedPreview(null);
+    setEnhanceError(null);
+    enhanceMutation.mutate({ message: formState.message });
+  };
+
+  const acceptEnhancement = () => {
+    if (enhancedPreview) {
+      setFormState(s => ({ ...s, message: enhancedPreview }));
+      setEnhancedPreview(null);
+    }
+  };
+
+  const discardEnhancement = () => {
+    setEnhancedPreview(null);
+    setEnhanceError(null);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -370,16 +401,51 @@ export default function Contact() {
                     </div>
                   </div>
 
-                  {/* Message */}
-                  {/* TODO: Add an AI text enhancer bot that will enhance users text to be more clear and descriptive. */}
+                  {/* Message + AI Enhancer */}
                   <div>
-                    <label style={labelStyle}>Tell Us About Your Project *</label>
+                    <div className="flex items-center justify-between mb-2">
+                      <label style={labelStyle}>Tell Us About Your Project *</label>
+                      {formState.message.trim().length >= 30 && !enhancedPreview && (
+                        <button
+                          type="button"
+                          onClick={handleEnhance}
+                          disabled={enhanceMutation.isPending}
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            gap: "5px",
+                            background: enhanceMutation.isPending ? "rgba(79,70,229,0.06)" : "rgba(79,70,229,0.08)",
+                            border: "1px solid rgba(79,70,229,0.25)",
+                            borderRadius: "3px",
+                            padding: "4px 10px",
+                            fontFamily: "'Space Mono', monospace",
+                            fontSize: "0.58rem",
+                            letterSpacing: "0.08em",
+                            textTransform: "uppercase" as const,
+                            color: "#4F46E5",
+                            cursor: enhanceMutation.isPending ? "not-allowed" : "pointer",
+                            transition: "all 0.2s",
+                            opacity: enhanceMutation.isPending ? 0.7 : 1,
+                          }}
+                        >
+                          {enhanceMutation.isPending ? (
+                            <><Loader2 size={10} style={{ animation: "spin 1s linear infinite" }} /> Enhancing…</>
+                          ) : (
+                            <><Sparkles size={10} /> Enhance with AI</>
+                          )}
+                        </button>
+                      )}
+                    </div>
+
                     <textarea
                       required
                       rows={6}
                       placeholder="Describe your project, goals, timeline, and any specific requirements..."
                       value={formState.message}
-                      onChange={e => setFormState(s => ({ ...s, message: e.target.value }))}
+                      onChange={e => {
+                        setFormState(s => ({ ...s, message: e.target.value }));
+                        if (enhancedPreview) setEnhancedPreview(null);
+                      }}
                       onFocus={() => setFocused("message")}
                       onBlur={() => setFocused(null)}
                       style={{
@@ -388,6 +454,128 @@ export default function Contact() {
                         minHeight: "150px",
                       }}
                     />
+
+                    {/* AI Enhancement error */}
+                    {enhanceError && (
+                      <div
+                        style={{
+                          marginTop: "0.5rem",
+                          padding: "0.75rem 1rem",
+                          background: "rgba(239,68,68,0.06)",
+                          border: "1px solid rgba(239,68,68,0.2)",
+                          fontFamily: "'DM Sans', sans-serif",
+                          fontSize: "0.8rem",
+                          color: "#DC2626",
+                        }}
+                      >
+                        {enhanceError}
+                      </div>
+                    )}
+
+                    {/* AI Enhancement preview panel */}
+                    {enhancedPreview && (
+                      <div
+                        style={{
+                          marginTop: "0.75rem",
+                          border: "1px solid rgba(79,70,229,0.3)",
+                          borderRadius: "4px",
+                          overflow: "hidden",
+                          animation: "fadeSlideIn 0.25s ease",
+                        }}
+                      >
+                        {/* Panel header */}
+                        <div
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "space-between",
+                            padding: "0.6rem 1rem",
+                            background: "rgba(79,70,229,0.06)",
+                            borderBottom: "1px solid rgba(79,70,229,0.15)",
+                          }}
+                        >
+                          <div style={{ display: "flex", alignItems: "center", gap: "6px" }}>
+                            <Sparkles size={11} style={{ color: "#4F46E5" }} />
+                            <span
+                              style={{
+                                fontFamily: "'Space Mono', monospace",
+                                fontSize: "0.58rem",
+                                letterSpacing: "0.1em",
+                                textTransform: "uppercase" as const,
+                                color: "#4F46E5",
+                              }}
+                            >
+                              AI Enhanced Version
+                            </span>
+                          </div>
+                          <div style={{ display: "flex", gap: "6px" }}>
+                            <button
+                              type="button"
+                              onClick={acceptEnhancement}
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "4px",
+                                padding: "4px 10px",
+                                background: "#4F46E5",
+                                border: "none",
+                                borderRadius: "3px",
+                                fontFamily: "'Space Mono', monospace",
+                                fontSize: "0.58rem",
+                                letterSpacing: "0.08em",
+                                textTransform: "uppercase" as const,
+                                color: "#FFFFFF",
+                                cursor: "pointer",
+                              }}
+                            >
+                              <Check size={10} /> Accept
+                            </button>
+                            <button
+                              type="button"
+                              onClick={discardEnhancement}
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "4px",
+                                padding: "4px 10px",
+                                background: "transparent",
+                                border: "1px solid rgba(0,0,0,0.15)",
+                                borderRadius: "3px",
+                                fontFamily: "'Space Mono', monospace",
+                                fontSize: "0.58rem",
+                                letterSpacing: "0.08em",
+                                textTransform: "uppercase" as const,
+                                color: "#6B7280",
+                                cursor: "pointer",
+                              }}
+                            >
+                              <X size={10} /> Discard
+                            </button>
+                          </div>
+                        </div>
+                        {/* Enhanced text preview */}
+                        <div
+                          style={{
+                            padding: "1rem",
+                            background: "#FAFBFF",
+                            fontFamily: "'DM Sans', sans-serif",
+                            fontSize: "0.875rem",
+                            color: "#374151",
+                            lineHeight: 1.7,
+                            whiteSpace: "pre-wrap",
+                          }}
+                        >
+                          {enhancedPreview}
+                        </div>
+                      </div>
+                    )}
+
+                    <style>{`
+                      @keyframes fadeSlideIn {
+                        from { opacity: 0; transform: translateY(-6px); }
+                        to { opacity: 1; transform: translateY(0); }
+                      }
+                    `}</style>
                   </div>
 
                   {/* Error message */}
