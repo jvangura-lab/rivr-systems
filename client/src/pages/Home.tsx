@@ -15,6 +15,7 @@ import FloatingOrb from "@/components/three/FloatingOrb";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
 import { useIsMobile } from "@/hooks/useMobile";
 import { ArrowRight, ChevronDown, TrendingUp, Search, Zap, Shield, Eye, Code2, Layers } from "lucide-react";
+import { QuickInquiryModal } from "@/components/QuickInquiryModal";
 
 const CDN = "https://d2xsxph8kpxj0f.cloudfront.net/310519663380625231/TBJwZVmhumQGWNn9Rqz7yD";
 
@@ -186,6 +187,7 @@ export default function Home() {
   const scrollRef = useRef(0);
   const heroRef = useRef<HTMLDivElement>(null);
   const [hoveredWork, setHoveredWork] = useState<number | null>(null);
+  const [inquiryModalOpen, setInquiryModalOpen] = useState(false);
 
   // RAF-throttled scroll handler — no React state updates per scroll event
   useEffect(() => {
@@ -718,9 +720,7 @@ export default function Home() {
             Join us for a short conversation about what you're building and how we can help.
           </p>
           <div className="flex flex-wrap justify-center items-center gap-3 fade-up" style={{ transitionDelay: "0.3s" }}>
-            <Link href="/contact">
-              <button className="rivr-btn-primary">Start a Project <ArrowRight size={14} /></button>
-            </Link>
+            <button className="rivr-btn-primary" onClick={() => setInquiryModalOpen(true)}>Start a Project <ArrowRight size={14} /></button>
             <Link href="/pricing">
               <button className="rivr-btn-ghost">View Pricing</button>
             </Link>
@@ -730,6 +730,9 @@ export default function Home() {
 
       {/* Global keyframes for CSS decorations */}
       <style>{`@keyframes icoSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
+
+      {/* Quick Inquiry Modal */}
+      <QuickInquiryModal open={inquiryModalOpen} onOpenChange={setInquiryModalOpen} />
     </div>
   );
 }

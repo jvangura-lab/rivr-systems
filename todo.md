@@ -37,7 +37,7 @@
 ## Future Enhancements
 - [ ] Add real team photos (replace Jonas and Thor initials)
 - [x] Implement Open Graph meta tags for social sharing
-- [ ] Create quick-inquiry modal on homepage
+- [x] Create quick-inquiry modal on homepage
 - [ ] Implement analytics tracking
 - [ ] Add blog/case studies section
 - [ ] Create video testimonials

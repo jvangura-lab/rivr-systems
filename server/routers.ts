@@ -21,6 +21,43 @@ export const appRouter = router({
   }),
 
   contact: router({
+    submit: publicProcedure
+      .input(
+        z.object({
+          name: z.string().min(2).max(100),
+          email: z.string().email(),
+          company: z.string().max(100).optional().default(""),
+          projectType: z.string().min(1),
+          budget: z.string().min(1),
+          message: z.string().min(10).max(4000),
+        })
+      )
+      .mutation(async ({ input }) => {
+        const FORMSPREE_URL = "https://formspree.io/f/mpqovyvp";
+        
+        try {
+          const res = await fetch(FORMSPREE_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              name: input.name,
+              email: input.email,
+              company: input.company || "(not provided)",
+              projectType: input.projectType,
+              budget: input.budget,
+              message: input.message,
+            }),
+          });
+
+          if (!res.ok) {
+            throw new Error("Formspree submission failed");
+          }
+
+          return { success: true, message: "Inquiry received" };
+        } catch (error) {
+          throw new Error("Failed to process inquiry. Please try again.");
+        }
+      }),
     enhanceMessage: publicProcedure
       .input(z.object({ message: z.string().min(10).max(4000) }))
       .mutation(async ({ input }) => {
