@@ -79,6 +79,8 @@ export default function Contact() {
     setEnhanceError(null);
   };
 
+  const notifyOwnerMutation = trpc.system.notifyOwner.useMutation();
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
@@ -100,6 +102,11 @@ export default function Contact() {
 
       if (res.ok) {
         setSubmitted(true);
+        // Notify owner of new form submission
+        notifyOwnerMutation.mutate({
+          title: `New Contact Form Submission from ${formState.name}`,
+          content: `Project Type: ${formState.projectType || "Not specified"}\nBudget: ${formState.budget || "Not specified"}\nCompany: ${formState.company || "Not provided"}\nEmail: ${formState.email}\n\nMessage:\n${formState.message}`,
+        });
       } else {
         const data = await res.json().catch(() => ({}));
         setError(
