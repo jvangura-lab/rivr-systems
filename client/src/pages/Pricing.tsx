@@ -36,7 +36,7 @@ const plans = [
     highlight: false,
   },
   {
-    name: "Signature",
+    name: "Scale",
     badge: "Most Popular" as string | null,
     desc: "For growing brands that demand a premium digital presence.",
     price: "$1,500",
@@ -59,7 +59,7 @@ const plans = [
     highlight: true,
   },
   {
-    name: "Flagship",
+    name: "Enterprise",
     badge: "Enterprise" as string | null,
     desc: "For enterprises and ambitious brands with no ceiling.",
     price: "Custom",
@@ -83,17 +83,17 @@ const plans = [
 ];
 
 const comparisonRows = [
-  { feature: "Custom Design", launchpad: true as boolean | string, signature: true as boolean | string, flagship: true as boolean | string },
-  { feature: "Responsive Development", launchpad: true, signature: true, flagship: true },
-  { feature: "CMS Integration", launchpad: true, signature: true, flagship: true },
-  { feature: "SEO Optimization", launchpad: "Basic", signature: "Advanced", flagship: "Full Strategy" },
-  { feature: "GSAP Animations", launchpad: false, signature: true, flagship: true },
-  { feature: "Three.js / WebGL", launchpad: false, signature: "Accents", flagship: "Full scenes" },
-  { feature: "Performance Audit", launchpad: false, signature: true, flagship: true },
-  { feature: "Analytics Setup", launchpad: false, signature: true, flagship: true },
-  { feature: "Post-Launch Support", launchpad: "30-day revision", signature: "60-day revision", flagship: "custom revision plan" },
-  { feature: "Dedicated PM", launchpad: false, signature: false, flagship: true },
-  { feature: "Retainer Option", launchpad: false, signature: true, flagship: true },
+  { feature: "Custom Design", launchpad: true as boolean | string, scale: true as boolean | string, enterprise: true as boolean | string },
+  { feature: "Responsive Development", launchpad: true, scale: true, enterprise: true },
+  { feature: "CMS Integration", launchpad: true, scale: true, enterprise: true },
+  { feature: "SEO Optimization", launchpad: "Basic", scale: "Advanced", enterprise: "Full Strategy" },
+  { feature: "GSAP Animations", launchpad: false, scale: true, enterprise: true },
+  { feature: "Three.js / WebGL", launchpad: false, scale: "Accents", enterprise: "Full scenes" },
+  { feature: "Performance Audit", launchpad: false, scale: true, enterprise: true },
+  { feature: "Analytics Setup", launchpad: false, scale: true, enterprise: true },
+  { feature: "Post-Launch Support", launchpad: "30-day revision", scale: "60-day revision", enterprise: "custom revision plan" },
+  { feature: "Dedicated PM", launchpad: false, scale: false, enterprise: true },
+  { feature: "Retainer Option", launchpad: false, scale: true, enterprise: true },
 ];
 
 const addons = [
@@ -370,7 +370,7 @@ export default function Pricing() {
                   >
                     Feature
                   </th>
-                  {(["Launchpad", "Signature", "Flagship"] as const).map((col) => (
+                  {(["Launchpad", "Scale", "Enterprise"] as const).map((col) => (
                     <th
                       key={col}
                       style={{
@@ -381,7 +381,7 @@ export default function Pricing() {
                         fontSize: "0.95rem",
                         letterSpacing: "0.04em",
                         textTransform: "uppercase",
-                        color: col === "Signature" ? "#4F46E5" : "#111118",
+                        color: col === "Scale" ? "#4F46E5" : "#111118",
                         width: "20%",
                       }}
                     >
@@ -413,10 +413,10 @@ export default function Pricing() {
                       <CellValue val={row.launchpad} />
                     </td>
                     <td style={{ textAlign: "center", padding: "0.875rem 0.5rem" }}>
-                      <CellValue val={row.signature} />
+                      <CellValue val={row.scale} />
                     </td>
                     <td style={{ textAlign: "center", padding: "0.875rem 0.5rem" }}>
-                      <CellValue val={row.flagship} />
+                      <CellValue val={row.enterprise} />
                     </td>
                   </tr>
                 ))}
