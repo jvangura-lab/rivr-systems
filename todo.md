@@ -21,6 +21,8 @@
 - [x] Create Chatbot page component
 - [x] Add Chatbot route to navigation
 - [x] Write comprehensive chatbot tests (13 tests passing)
+- [x] Replace chatbot widget with link button to Chatbot page
+- [x] Update hero headline from "Argument" to "investment"
 
 ## Chatbot Features
 - [x] Knowledge base with company info, services, pricing, process, FAQ
@@ -33,6 +35,8 @@
 - [x] Chatbot page component with full UI
 - [x] Navigation integration
 - [x] Comprehensive test coverage (24 tests passing)
+- [x] Floating button replaced with link to Chatbot page
+- [x] Eliminated redundant widget with incorrect knowledge base
 
 ## Future Enhancements
 - [ ] Add real team photos (replace Jonas and Thor initials)
