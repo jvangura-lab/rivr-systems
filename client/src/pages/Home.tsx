@@ -271,7 +271,7 @@ export default function Home() {
             <h1 className="rivr-display mb-6 fade-up" style={{ color: "#111118", transitionDelay: "0.2s" }}>
               Your Website Is<br />
               Your Strongest<br />
-              <span style={{ color: "#4F46E5" }}>Argument.</span>
+              <span style={{ color: "#4F46E5" }}>investment.</span>
             </h1>
 
             <p className="rivr-body mb-10 fade-up max-w-lg" style={{ transitionDelay: "0.35s", fontSize: "1rem" }}>
