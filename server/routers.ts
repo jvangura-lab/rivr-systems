@@ -1,9 +1,10 @@
-import { COOKIE_NAME } from "@shared/const";
 import { getSessionCookieOptions } from "./_core/cookies";
+import { COOKIE_NAME } from "@shared/const";
 import { invokeLLM } from "./_core/llm";
 import { systemRouter } from "./_core/systemRouter";
 import { publicProcedure, router } from "./_core/trpc";
 import { z } from "zod";
+import { CHATBOT_SYSTEM_PROMPT, CHATBOT_KNOWLEDGE_BASE } from "./chatbot-knowledge-base";
 
 export const appRouter = router({
     // if you need to use socket.io, read and register route in server/_core/index.ts, all api should start with '/api/' so that the gateway can route correctly
@@ -49,6 +50,93 @@ export const appRouter = router({
         }
 
         return { enhanced: enhanced.trim() };
+      }),
+  }),
+
+  chatbot: router({
+    chat: publicProcedure
+      .input(
+        z.object({
+          messages: z.array(
+            z.object({
+              role: z.enum(["system", "user", "assistant"]),
+              content: z.string(),
+            })
+          ),
+        })
+      )
+      .mutation(async ({ input }) => {
+        // Build the knowledge base context
+        const knowledgeBaseContext = `
+KNOWLEDGE BASE - RIVR Systems Information:
+
+Company: ${CHATBOT_KNOWLEDGE_BASE.company.name}
+Tagline: ${CHATBOT_KNOWLEDGE_BASE.company.tagline}
+Mission: ${CHATBOT_KNOWLEDGE_BASE.company.mission}
+Location: ${CHATBOT_KNOWLEDGE_BASE.company.location}
+Contact: ${CHATBOT_KNOWLEDGE_BASE.company.contactEmail}
+Response Time: ${CHATBOT_KNOWLEDGE_BASE.company.responseTime}
+Team: ${CHATBOT_KNOWLEDGE_BASE.company.team}
+
+Core Principles:
+${CHATBOT_KNOWLEDGE_BASE.corePrinciples.map((p, i) => `${i + 1}. ${p}`).join("\n")}
+
+Services:
+${Object.values(CHATBOT_KNOWLEDGE_BASE.services)
+  .map(
+    (s) =>
+      `- ${s.name}: ${s.description}\n  Deliverables: ${s.deliverables.join(", ")}`
+  )
+  .join("\n")}
+
+Pricing Packages:
+${Object.values(CHATBOT_KNOWLEDGE_BASE.pricing)
+  .map(
+    (p) => {
+      const excludesText = "excludes" in p && p.excludes ? `\nExcludes: ${p.excludes.join(", ")}` : "";
+      const badgeText = "badge" in p && p.badge ? `(${p.badge})` : "";
+      return `${p.name} ${badgeText}: ${p.price} ${p.unit}\n${p.description}\nIncludes: ${p.includes.join(", ")}${excludesText}`;
+    }
+  )
+  .join("\n\n")}
+
+Add-Ons:
+${CHATBOT_KNOWLEDGE_BASE.addOns.map((a) => `- ${a.name} (${a.price}): ${a.description}`).join("\n")}
+
+Process:
+${Object.values(CHATBOT_KNOWLEDGE_BASE.process)
+  .map((p) => `${p.name}: ${p.description}`)
+  .join("\n")}
+
+FAQ:
+${CHATBOT_KNOWLEDGE_BASE.faq.map((f) => `Q: ${f.question}\nA: ${f.answer}`).join("\n\n")}
+
+Contact Information:
+Email: ${CHATBOT_KNOWLEDGE_BASE.contactInfo.email}
+Location: ${CHATBOT_KNOWLEDGE_BASE.contactInfo.location}
+Response Time: ${CHATBOT_KNOWLEDGE_BASE.contactInfo.responseTime}
+Project Types: ${CHATBOT_KNOWLEDGE_BASE.contactInfo.projectTypes.join(", ")}
+Budget Ranges: ${CHATBOT_KNOWLEDGE_BASE.contactInfo.budgetRanges.join(", ")}
+`;
+
+        // Combine system prompt with knowledge base
+        const systemMessage = `${CHATBOT_SYSTEM_PROMPT}\n\n${knowledgeBaseContext}`;
+
+        // Invoke the LLM with the user's messages
+        const result = await invokeLLM({
+          messages: [
+            { role: "system", content: systemMessage },
+            ...input.messages.filter((m) => m.role !== "system"),
+          ],
+          maxTokens: 1000,
+        });
+
+        const response = result.choices[0]?.message?.content;
+        if (typeof response !== "string" || !response.trim()) {
+          throw new Error("Chatbot response failed — no content returned");
+        }
+
+        return { response: response.trim() };
       }),
   }),
 });
