@@ -107,7 +107,7 @@ export default function ChatbotPage() {
 
             {/* Info Box */}
             <div className="mt-8 p-6 bg-blue-50 border border-blue-200 rounded-lg">
-              <h3 className="font-semibold text-foreground mb-2">💡 Pro Tip</h3>
+
               <p className="text-sm text-muted-foreground">
                 For detailed project discussions or to get a custom quote, please{" "}
                 <Link href="/contact">
