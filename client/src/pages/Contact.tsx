@@ -17,16 +17,16 @@ import { trpc } from "@/lib/trpc";
 const FORMSPREE_URL = "https://formspree.io/f/mpqovyvp";
 
 const projectTypes = [
-  "Start Up",
-  "Growth",
+  "Launchpad",
+  "Scale",
   "Enterprise",
 ];
 
 const budgets = [
-  "Under $500",
-  "$500-$1,000",
-  "$1,000 – $2,000",
-  "$2,000+",
+  "$500",
+  "$500-$1,500",
+  "$1,500 – $3,000",
+  "$3,000-$10,000+",
   "Let's Discuss",
 ];
 
