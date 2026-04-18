@@ -6,10 +6,8 @@
 
 import { useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import ParticleField from "@/components/three/ParticleField";
-import FloatingOrb from "@/components/three/FloatingOrb";
-import FluidMesh from "@/components/three/FluidMesh";
-import WireframeGrid from "@/components/three/WireframeGrid";
+import FlowingRibbon from "@/components/three/FlowingRibbon";
+import SoftGlow from "@/components/three/SoftGlow";
 import { useScrollReveal, useRevealOnMount } from "@/hooks/useScrollReveal";
 import { useIsMobile } from "@/hooks/useMobile";
 import { ArrowRight, Mail, MapPin, Clock, Loader2, Sparkles, Check, X } from "lucide-react";
@@ -147,96 +145,122 @@ export default function Contact() {
 
   return (
     <div>
-      {/* ─── PAGE HERO (light with side 3D motion) ─── */}
+      {/* ─── PAGE HERO — light, flowing ribbons ─── */}
       <section
-        className="relative w-full min-h-screen flex flex-col justify-center overflow-hidden"
-        style={{ background: "#FFFFFF" }}
+        className="relative w-full flex flex-col justify-center overflow-hidden"
+        style={{
+          background: "#FFFFFF",
+          minHeight: "100svh",
+        }}
       >
-        {/* 3D Motion canvas — positioned right side, non-intrusive */}
-        <div
-          className="absolute inset-0 z-0 pointer-events-none"
-          style={{
-            left: "auto",
-            right: 0,
-            width: isMobile ? "100%" : "60%",
-            opacity: 0.4,
-          }}
-        >
+        {/* Full-bleed 3D canvas — flowing ribbons + soft glow */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
           <Canvas
-            camera={{ position: [0, 0, isMobile ? 4 : 3.5], fov: 60 }}
+            camera={{ position: [0, 0, isMobile ? 5 : 4], fov: 55 }}
             gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-            dpr={Math.min(window.devicePixelRatio, 2)}
+            dpr={Math.min(window.devicePixelRatio, 1.5)}
             style={{ background: "transparent" }}
           >
-            {/* Gentle particle drift */}
-            <ParticleField count={isMobile ? 100 : 150} size={0.005} color="#4F46E5" mouseInfluence={0.05} />
-            {/* Flowing liquid geometry */}
-            <FluidMesh wireframe={false} width={isMobile ? 4 : 6} height={isMobile ? 3 : 4} segments={isMobile ? 20 : 25} amplitude={0.1} color="#4F46E5" />
-            {/* Morphing floating orb */}
-            <FloatingOrb radius={isMobile ? 0.6 : 1.0} detail={3} position={isMobile ? [0.5, 0, -1] : [1.5, 0.2, -1.2]} speed={0.25} amplitude={0.08} color="#4F46E5" />
+            {/* Flowing ribbon strands — organic, drifting curves */}
+            <FlowingRibbon
+              strands={isMobile ? 4 : 6}
+              color="#4F46E5"
+              speed={0.3}
+              spread={isMobile ? 2.0 : 2.8}
+              opacity={0.35}
+              position={[0, 0, 0]}
+            />
+            {/* Second layer — lighter, offset for depth */}
+            <FlowingRibbon
+              strands={isMobile ? 3 : 4}
+              color="#818CF8"
+              speed={0.22}
+              spread={isMobile ? 1.8 : 2.4}
+              opacity={0.2}
+              tubeRadius={0.012}
+              position={[0, 0, -1]}
+            />
+            {/* Ambient glow dots */}
+            <SoftGlow
+              count={isMobile ? 15 : 25}
+              color="#4F46E5"
+              size={isMobile ? 0.04 : 0.06}
+              spread={isMobile ? 2.5 : 3.5}
+              speed={0.15}
+            />
           </Canvas>
         </div>
 
-        {/* Soft gradient fade on right edge */}
+        {/* Soft white overlay on text area for legibility */}
         <div
-          className="absolute right-0 top-0 bottom-0 z-1 pointer-events-none"
+          className="absolute inset-0 z-1 pointer-events-none"
           style={{
-            width: isMobile ? "0%" : "40%",
-            background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,1) 100%)",
+            background: isMobile
+              ? "linear-gradient(180deg, rgba(255,255,255,0.85) 0%, rgba(255,255,255,0.6) 40%, rgba(255,255,255,0.3) 100%)"
+              : "linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.75) 35%, rgba(255,255,255,0.1) 65%, transparent 100%)",
           }}
         />
 
-        {/* Hero content — left side */}
-        <div className="container relative z-10 py-20 md:py-24 max-w-2xl">
-          <div
-            className="rivr-label mb-4 fade-up"
-            style={{ color: "#4F46E5", transitionDelay: "0.05s" }}
-          >
-            Contact
-          </div>
-          <h1
-            className="rivr-display mb-6 fade-up"
-            style={{
-              color: "#111118",
-              transitionDelay: "0.12s",
-              maxWidth: "600px",
-            }}
-          >
-            Let's build.
-          </h1>
-          <p
-            className="rivr-body max-w-lg fade-up"
-            style={{ transitionDelay: "0.22s", color: "#4B5563", fontSize: "1rem" }}
-          >
-            Tell us about your project. We'll respond within one business day with
-            our recommendations and next steps.
-          </p>
-
-          {/* Scroll cue */}
-          <div
-            className="absolute bottom-8 left-8 md:left-1/2 md:-translate-x-1/2 flex flex-col items-center gap-2 fade-up"
-            style={{ transitionDelay: "0.35s" }}
-          >
-            <span
+        {/* Hero content */}
+        <div className="container relative z-10 py-24 md:py-32">
+          <div className="max-w-xl">
+            <div
+              className="rivr-label mb-4 fade-up flex items-center gap-3"
+              style={{ color: "#4F46E5", transitionDelay: "0.05s" }}
+            >
+              <span
+                style={{
+                  display: "inline-block",
+                  width: "2rem",
+                  height: "1px",
+                  background: "#4F46E5",
+                }}
+              />
+              Contact
+            </div>
+            <h1
+              className="rivr-display mb-6 fade-up"
               style={{
-                fontFamily: "'Space Mono', monospace",
-                fontSize: "0.55rem",
-                letterSpacing: "0.15em",
-                color: "rgba(79,70,229,0.5)",
-                textTransform: "uppercase",
+                color: "#111118",
+                transitionDelay: "0.12s",
               }}
             >
-              Scroll
-            </span>
-            <div
-              style={{
-                width: "1px",
-                height: "1.5rem",
-                background: "linear-gradient(to bottom, rgba(79,70,229,0.6), transparent)",
-                animation: "pulse 2s ease-in-out infinite",
-              }}
-            />
+              Let's build.
+            </h1>
+            <p
+              className="rivr-body fade-up"
+              style={{ transitionDelay: "0.22s", color: "#4B5563", fontSize: "1rem", maxWidth: "28rem" }}
+            >
+              Tell us about your project. We'll respond within one business day with
+              our recommendations and next steps.
+            </p>
           </div>
+        </div>
+
+        {/* Scroll cue */}
+        <div
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 fade-up"
+          style={{ transitionDelay: "0.35s" }}
+        >
+          <span
+            style={{
+              fontFamily: "'Space Mono', monospace",
+              fontSize: "0.55rem",
+              letterSpacing: "0.15em",
+              color: "rgba(79,70,229,0.5)",
+              textTransform: "uppercase",
+            }}
+          >
+            Scroll
+          </span>
+          <div
+            style={{
+              width: "1px",
+              height: "1.5rem",
+              background: "linear-gradient(to bottom, rgba(79,70,229,0.5), transparent)",
+              animation: "pulse 2s ease-in-out infinite",
+            }}
+          />
         </div>
       </section>
 
@@ -317,11 +341,11 @@ export default function Contact() {
                   <Canvas
                     camera={{ position: [0, 0, 3], fov: 50 }}
                     gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
-                    dpr={Math.min(window.devicePixelRatio, 2)}
+                    dpr={Math.min(window.devicePixelRatio, 1.5)}
                     style={{ background: "transparent" }}
                   >
-                    <FloatingOrb radius={0.8} detail={3} position={[0, 0, 0]} speed={0.4} amplitude={0.2} color="#4F46E5" />
-                    <ParticleField count={isMobile ? 120 : 150} size={0.015} mouseInfluence={0.5} />
+                    <FlowingRibbon strands={3} color="#4F46E5" speed={0.3} spread={1.2} opacity={0.3} tubeRadius={0.012} />
+                    <SoftGlow count={10} color="#4F46E5" size={0.04} spread={1.5} speed={0.15} />
                   </Canvas>
                   <div
                     className="absolute inset-0 flex items-center justify-center pointer-events-none"
