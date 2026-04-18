@@ -22,6 +22,8 @@ const Pricing = lazy(() => import("./pages/Pricing"));
 const Contact = lazy(() => import("./pages/Contact"));
 const Process = lazy(() => import("./pages/Process"));
 const Chatbot = lazy(() => import("./pages/Chatbot"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Minimal page loader
@@ -92,6 +94,8 @@ function Router() {
             <Route path="/contact" component={Contact} />
             <Route path="/process" component={Process} />
             <Route path="/chatbot" component={Chatbot} />
+            <Route path="/privacy-policy" component={PrivacyPolicy} />
+            <Route path="/cookie-policy" component={CookiePolicy} />
             <Route path="/404" component={NotFound} />
             <Route component={NotFound} />
           </Switch>

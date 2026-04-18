@@ -124,6 +124,33 @@ export default function Footer() {
           >
             © 2025 RIVR Systems. All rights reserved.
           </p>
+          <div className="flex items-center gap-4">
+            <Link href="/privacy-policy">
+              <span
+                className="text-xs transition-colors duration-300 hover:text-[#4F46E5]"
+                style={{
+                  fontFamily: "'Space Mono', monospace",
+                  color: "#9CA3AF",
+                  cursor: "pointer",
+                }}
+              >
+                Privacy Policy
+              </span>
+            </Link>
+            <span style={{ color: "#D1D5DB" }}>•</span>
+            <Link href="/cookie-policy">
+              <span
+                className="text-xs transition-colors duration-300 hover:text-[#4F46E5]"
+                style={{
+                  fontFamily: "'Space Mono', monospace",
+                  color: "#9CA3AF",
+                  cursor: "pointer",
+                }}
+              >
+                Cookie Policy
+              </span>
+            </Link>
+          </div>
           <p
             className="text-xs"
             style={{

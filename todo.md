@@ -38,11 +38,15 @@
 - [x] Floating button replaced with link to Chatbot page
 - [x] Eliminated redundant widget with incorrect knowledge base
 
+## Compliance & Legal
+- [x] Create Privacy Policy page with full disclosure
+- [x] Create Cookie Policy page with cookie inventory
+- [x] Disclose Umami analytics tracking in policies
+- [x] Add Privacy Policy and Cookie Policy links to footer
+- [x] Document all cookies and localStorage usage
+
 ## Future Enhancements
 - [ ] Add real team photos (replace Jonas and Thor initials)
-- [x] Implement Open Graph meta tags for social sharing
-- [x] Create quick-inquiry modal on homepage
-- [ ] Implement analytics tracking
 - [ ] Add blog/case studies section
 - [ ] Create video testimonials
 - [ ] Implement dark mode toggle
