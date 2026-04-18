@@ -119,7 +119,7 @@ export default function PrivacyPolicy() {
               <li><strong>Right to Opt-Out:</strong> You can opt out of marketing communications and analytics tracking.</li>
             </ul>
             <p className="mt-4">
-              To exercise any of these rights, please contact us at hello@rivrsystems.com with your request.
+              To exercise any of these rights, please contact us at jonas@rivrsystems.com with your request.
             </p>
           </section>
 
@@ -151,7 +151,7 @@ export default function PrivacyPolicy() {
             </p>
             <div className="mt-4 p-4 bg-muted rounded-lg">
               <p><strong>RIVR Systems</strong></p>
-              <p>Email: hello@rivrsystems.com</p>
+              <p>Email: jonas@rivrsystems.com</p>
               <p>Website: rivrsystems.com</p>
             </div>
           </section>

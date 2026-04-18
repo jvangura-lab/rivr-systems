@@ -164,7 +164,7 @@ export default function CookiePolicy() {
             </p>
             <div className="mt-4 p-4 bg-muted rounded-lg">
               <p><strong>RIVR Systems</strong></p>
-              <p>Email: hello@rivrsystems.com</p>
+              <p>Email: jonas@rivrsystems.com</p>
               <p>Website: rivrsystems.com</p>
             </div>
           </section>
