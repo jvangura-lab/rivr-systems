@@ -147,88 +147,66 @@ export default function Contact() {
 
   return (
     <div>
-      {/* ─── PAGE HERO (dark cinematic) ─── */}
+      {/* ─── PAGE HERO (light with side 3D motion) ─── */}
       <section
-        className="relative min-h-[72vh] flex flex-col justify-center overflow-hidden"
-        style={{ background: "#07070F" }}
+        className="relative w-full min-h-screen flex flex-col justify-center overflow-hidden"
+        style={{ background: "#FFFFFF" }}
       >
-        {/* Deep space 3D canvas */}
-        <div className="absolute inset-0 z-0">
+        {/* 3D Motion canvas — positioned right side, non-intrusive */}
+        <div
+          className="absolute inset-0 z-0 pointer-events-none"
+          style={{
+            left: "auto",
+            right: 0,
+            width: isMobile ? "100%" : "60%",
+            opacity: 0.4,
+          }}
+        >
           <Canvas
-            camera={{ position: [0, 0, isMobile ? 5 : 4.5], fov: 65 }}
-            gl={{ antialias: true, alpha: false, powerPreference: "high-performance" }}
+            camera={{ position: [0, 0, isMobile ? 4 : 3.5], fov: 60 }}
+            gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
             dpr={Math.min(window.devicePixelRatio, 2)}
             style={{ background: "transparent" }}
           >
-            {/* Dense star-like particle field */}
-            <ParticleField count={isMobile ? 500 : 900} size={0.004} color="#818CF8" mouseInfluence={0.08} />
-            {/* Fluid wireframe mesh — deep indigo */}
-            <FluidMesh wireframe={true} width={isMobile ? 8 : 14} height={isMobile ? 5 : 8} segments={isMobile ? 40 : 60} amplitude={0.22} color="#4F46E5" />
-            {/* Large glowing orb — right side */}
-            <FloatingOrb radius={isMobile ? 1.0 : 1.8} detail={4} position={isMobile ? [1.2, 0.3, -1.5] : [3.8, 0.2, -2.5]} speed={0.18} amplitude={0.12} color="#6366F1" />
-            {/* Small accent orb — left */}
-            <FloatingOrb radius={isMobile ? 0.35 : 0.55} detail={3} position={isMobile ? [-1.4, -0.8, -0.5] : [-3.2, -1.2, -0.5]} speed={0.38} amplitude={0.2} color="#A5B4FC" />
-            {/* Wireframe grid landscape */}
-            <WireframeGrid color="#4F46E5" opacity={0.07} />
+            {/* Gentle particle drift */}
+            <ParticleField count={isMobile ? 100 : 150} size={0.005} color="#4F46E5" mouseInfluence={0.05} />
+            {/* Flowing liquid geometry */}
+            <FluidMesh wireframe={false} width={isMobile ? 4 : 6} height={isMobile ? 3 : 4} segments={isMobile ? 20 : 25} amplitude={0.1} color="#4F46E5" />
+            {/* Morphing floating orb */}
+            <FloatingOrb radius={isMobile ? 0.6 : 1.0} detail={3} position={isMobile ? [0.5, 0, -1] : [1.5, 0.2, -1.2]} speed={0.25} amplitude={0.08} color="#4F46E5" />
           </Canvas>
         </div>
 
-        {/* Radial vignette — dark edges, bright center */}
+        {/* Soft gradient fade on right edge */}
         <div
-          className="absolute inset-0 z-1 pointer-events-none"
+          className="absolute right-0 top-0 bottom-0 z-1 pointer-events-none"
           style={{
-            background: "radial-gradient(ellipse 80% 70% at 50% 50%, transparent 20%, rgba(7,7,15,0.55) 70%, rgba(7,7,15,0.92) 100%)",
+            width: isMobile ? "0%" : "40%",
+            background: "linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,1) 100%)",
           }}
         />
 
-        {/* Horizontal scan line accent */}
-        <div
-          className="absolute left-0 right-0 z-2 pointer-events-none"
-          style={{
-            top: "50%",
-            height: "1px",
-            background: "linear-gradient(90deg, transparent 0%, rgba(79,70,229,0.18) 20%, rgba(99,102,241,0.35) 50%, rgba(79,70,229,0.18) 80%, transparent 100%)",
-          }}
-        />
-
-        {/* Hero content */}
-        <div className="container relative z-10 py-24 md:py-32">
+        {/* Hero content — left side */}
+        <div className="container relative z-10 py-20 md:py-24 max-w-2xl">
           <div
-            className="rivr-label mb-5 fade-up flex items-center gap-3"
-            style={{ color: "#818CF8", transitionDelay: "0.05s" }}
+            className="rivr-label mb-4 fade-up"
+            style={{ color: "#4F46E5", transitionDelay: "0.05s" }}
           >
-            <span
-              style={{
-                display: "inline-block",
-                width: "2rem",
-                height: "1px",
-                background: "#4F46E5",
-              }}
-            />
             Contact
           </div>
           <h1
             className="rivr-display mb-6 fade-up"
             style={{
-              color: "#F9FAFB",
+              color: "#111118",
               transitionDelay: "0.12s",
-              maxWidth: "700px",
-              textShadow: "0 0 80px rgba(99,102,241,0.25)",
+              maxWidth: "600px",
             }}
           >
-            Let's{" "}
-            <span
-              style={{
-                color: "#818CF8",
-                textShadow: "0 0 40px rgba(129,140,248,0.5)",
-              }}
-            >
-              build.
-            </span>
+            Let's build.
           </h1>
           <p
-            className="rivr-body max-w-xl fade-up"
-            style={{ transitionDelay: "0.22s", color: "rgba(249,250,251,0.65)", fontSize: "1rem" }}
+            className="rivr-body max-w-lg fade-up"
+            style={{ transitionDelay: "0.22s", color: "#4B5563", fontSize: "1rem" }}
           >
             Tell us about your project. We'll respond within one business day with
             our recommendations and next steps.
@@ -236,15 +214,15 @@ export default function Contact() {
 
           {/* Scroll cue */}
           <div
-            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 fade-up"
-            style={{ transitionDelay: "0.4s" }}
+            className="absolute bottom-8 left-8 md:left-1/2 md:-translate-x-1/2 flex flex-col items-center gap-2 fade-up"
+            style={{ transitionDelay: "0.35s" }}
           >
             <span
               style={{
                 fontFamily: "'Space Mono', monospace",
                 fontSize: "0.55rem",
                 letterSpacing: "0.15em",
-                color: "rgba(129,140,248,0.5)",
+                color: "rgba(79,70,229,0.5)",
                 textTransform: "uppercase",
               }}
             >
@@ -253,7 +231,7 @@ export default function Contact() {
             <div
               style={{
                 width: "1px",
-                height: "2rem",
+                height: "1.5rem",
                 background: "linear-gradient(to bottom, rgba(79,70,229,0.6), transparent)",
                 animation: "pulse 2s ease-in-out infinite",
               }}
