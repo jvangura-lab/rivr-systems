@@ -24,6 +24,11 @@ const Process = lazy(() => import("./pages/Process"));
 const Chatbot = lazy(() => import("./pages/Chatbot"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const CookiePolicy = lazy(() => import("./pages/CookiePolicy"));
+const HeroParallaxPreview = lazy(() =>
+  import("./components/ui/hero-parallax-demo").then((m) => ({
+    default: m.HeroParallaxDemo,
+  }))
+);
 const NotFound = lazy(() => import("./pages/NotFound"));
 
 // Minimal page loader
@@ -96,6 +101,7 @@ function Router() {
             <Route path="/chatbot" component={Chatbot} />
             <Route path="/privacy-policy" component={PrivacyPolicy} />
             <Route path="/cookie-policy" component={CookiePolicy} />
+            <Route path="/hero-parallax" component={HeroParallaxPreview} />
             <Route path="/404" component={NotFound} />
             <Route component={NotFound} />
           </Switch>
