@@ -1,13 +1,7 @@
 import { HeroParallax } from "@/components/ui/hero-parallax";
 
 export function HeroParallaxDemo() {
-  return (
-    <div className="min-h-screen w-full">
-      <div className="absolute top-0 left-0 w-full">
-        <HeroParallax products={products} />
-      </div>
-    </div>
-  );
+  return <HeroParallax products={products} />;
 }
 
 export const products = [
